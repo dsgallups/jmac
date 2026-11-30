@@ -81,6 +81,11 @@ The user's product decisions. Teams treat **Decided** items as requirements. For
 ## Decided (2026-11-29)
 
 - **jmac does not move itself to Applications; it asks for a drag.** The attended downloaded-copy run (WP-4.5.7, 0.4.0 from `5dcb10f`, macOS 27.2.1) showed that 0.4.0's "Move to Applications" moved the app but macOS kept running it from its temporary place for downloaded apps, and that only the user's own move in Finder ended that. Core first proposed a design with several states and a measurement of Finder drags. The user: "like cmon this is overengineered. just tell them to drag it into the applications folder." So the self-move is removed, and a copy running from the temporary place gets one note, "Drag jmac to Applications" (Not Now / Show in Finder) (MILESTONES WP-4.5.8, contract-changes "M4.5: WP-4.5.8"). Hard rule 3 is unchanged: jmac never adds, strips or rewrites the quarantine attribute.
+- **One repository from here on: `dsgallups/jmac`.** After 0.4.0 was published, Core proposed keeping the plan of 2026-11-26: daily work in the private `dsgallups/wintomac`, and one snapshot commit per release in the public repository. The user: "i dont understand the point of maintaining two repos." Asked whether to work in the public repository alone, the user answered: "one repo". So:
+  - `main` continues on top of the public 0.4.0 commit, and `origin` is `dsgallups/jmac`. Every pushed commit, message, author and tag is public. Each push is still on the user's own word, by explicit refspec.
+  - `dsgallups/wintomac` stays private and is no longer maintained. It is the archive of the history before 0.4.0, which can never be published (a session token and account ids in an early log file, a personal address on every commit).
+  - No branch from that history is merged into `main`; unfinished work from it is carried over as new commits. The maintainer's checkout has a `pre-push` hook that refuses a push to `dsgallups/jmac` holding old history or a personal address.
+  - This replaces, in "Decided (2026-11-26)": "The private `dsgallups/wintomac` ... stays the development repository" and "Later releases add snapshot commits on top".
 
 ## Open
 

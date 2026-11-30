@@ -7,10 +7,10 @@ How a jmac release is cut and published: the version, the stub archive, `cargo x
   - **Pushing is its own step (section 6), on its own explicit word from the user.** The word that cuts a release (sections 1 to 5, all local) does not cover a push.
   - The first release also waits for the privacy audit (WP-4.5.4), the user's choice on it, and the repository being made public.
   - Every release needs mingw-w64's runtime notices (`COPYING.MinGW-w64-runtime.txt`) on the build machine (section 0); `cargo xtask release` refuses to build without them. This Mac has the pinned single file, downloaded on the user's word of 2026-11-27.
-- **Which repository is public is not decided yet.** The user is choosing between publishing the existing repository, rewriting its history, and a fresh public repository with a squashed history: see DECISIONS for the public repository. Until that is recorded, this runbook names it with placeholders and picks none:
-  - `<public-remote>`: the git remote of the public repository;
-  - `<owner>/jmac`: its GitHub name, as `SHIPPED_LOCATION` holds it (`REPO` in section 1). The app checks that repository for updates, so a release anywhere else is never announced.
-- **What a release is.** Two assets on GitHub Releases of the repository the app checks for updates (`<owner>/jmac`, `SHIPPED_LOCATION` in `crates/wintomac-core/src/services/update.rs`; see DECISIONS for the public repository), under the tag `v<version>`:
+- **One repository.** `dsgallups/jmac` on GitHub is public and is the development repository (DECISIONS "Decided (2026-11-29)"); in the maintainer's checkout it is the remote `origin`. The app checks it for updates (`SHIPPED_LOCATION`, `REPO` in section 1), so a release anywhere else is never announced.
+  - Everything pushed is public: the files, every commit message, and the author, committer and tagger of every commit and tag. Commit and tag with a GitHub no-reply address.
+  - The maintainer's checkout also holds the private history from before 0.4.0 (the branch `archive-pre-0.4.0`, the remote `wintomac` and the older work branches). None of it is ever pushed to `origin`, and no branch from it is merged into `main`: its changes are carried over as new commits. The `pre-push` hook in that checkout refuses such a push; never pass `--no-verify`.
+- **What a release is.** Two assets on GitHub Releases of the repository the app checks for updates (`dsgallups/jmac`, `SHIPPED_LOCATION` in `crates/wintomac-core/src/services/update.rs`), under the tag `v<version>`:
   - `jmac-<version>-arm64.zip`: the ad hoc signed `jmac.app`, not notarized (the Apple Developer Program stays a 2027 decision);
   - `SHA256SUMS`.
   - There is no DMG, no updater feed and no Homebrew tap.
@@ -60,7 +60,7 @@ The update check compares the running build's `CARGO_PKG_VERSION` with semantic-
 
 ```sh
 V=0.4.0   # the new version
-# <owner>/jmac: the release repository, as the app's update check knows it
+# dsgallups/jmac: the release repository, as the app's update check knows it
 # (`SHIPPED_LOCATION`). See DECISIONS for the public repository: it must be the one REPO names.
 REPO="$(sed -n 's/^ *repo: "\(.*\)",$/\1/p' crates/wintomac-core/src/services/update.rs)"
 test "$(printf '%s\n' "$REPO" | wc -l)" -eq 1 && test -n "$REPO"
@@ -170,13 +170,13 @@ git tag -a "v$V" -m "jmac $V"
 
 ## 6. Push: its own step, on the user's explicit word
 
-The user's word for the release (sections 1 to 5) does not cover this step. Ask for the push separately, naming what is pushed (the branch and the tag) and where (`<public-remote>`; see DECISIONS for the public repository), and wait for an explicit yes.
+The user's word for the release (sections 1 to 5) does not cover this step. Ask for the push separately, naming what is pushed (the branch and the tag) and where (`origin`, the public `dsgallups/jmac`), and wait for an explicit yes.
 
-- **Explicit refspecs only.** Push each ref by name, as `git push <public-remote> <ref>:<ref>`. Never `--all`, `--mirror`, `--tags` or a bare `git push`: the privacy audit found unmerged local branches that must never be published.
+- **Explicit refspecs only.** Push each ref by name, as `git push origin <ref>:<ref>`. Never `--all`, `--mirror`, `--tags` or a bare `git push`: the maintainer's checkout holds private branches that must never be published.
 - Check what will go before pushing, then push the release commit's branch and the tag:
 
 ```sh
-REMOTE='<public-remote>'   # the public repository's remote, once DECISIONS records it
+REMOTE=origin   # the public dsgallups/jmac
 git remote get-url "$REMOTE"
 git log --oneline -1 "v$V^{commit}"
 git push "$REMOTE" main:main
@@ -184,11 +184,11 @@ git push "$REMOTE" "refs/tags/v$V:refs/tags/v$V"
 ```
 
 - Nothing else is pushed in this step: no other branch and no other tag.
-- If DECISIONS records a fresh public repository with a squashed history, the refs pushed are that history's, not this checkout's `main`, and this step is rewritten for it before the first push.
+- The `pre-push` hook checks both pushes (no history from before 0.4.0, no-reply identities only). If it refuses, fix the commit or the tag; do not bypass it.
 
 ## 7. Publish: `gh release create`
 
-On the user's word for publishing, after the push. Write the notes to a file first (section 8), then upload both assets to `<owner>/jmac` (`REPO`, from `SHIPPED_LOCATION`; see DECISIONS for the public repository):
+On the user's word for publishing, after the push. Write the notes to a file first (section 8), then upload both assets to `dsgallups/jmac` (`REPO`, from `SHIPPED_LOCATION`):
 
 ```sh
 REL_DIR="$(dirname "$Z")"
@@ -212,7 +212,7 @@ Requires macOS 15 or later (macOS 15 is untested; tested on macOS 26).
 
 ## Install
 1. Download `jmac-<version>-arm64.zip` below. Only download jmac from
-   https://github.com/<owner>/jmac/releases (write out the repository `REPO` names).
+   https://github.com/dsgallups/jmac/releases (write out the repository `REPO` names).
 2. Optional: check the download. In Terminal, in the folder with both files:
    `shasum -a 256 -c SHA256SUMS` must print `jmac-<version>-arm64.zip: OK`.
 3. Double-click the zip, then move `jmac.app` to your Applications folder.

@@ -1,0 +1,30 @@
+---
+source: crates/wtm-plan/tests/selection.rs
+expression: render(& p)
+---
+runtime=runtime/sikarugir-11.0_1 sync=msync
+launch_model=plain program=D:\app.exe args=[]
+chain[0]=wined3d-gl why=global driver=- switch=[] env-only <- chosen
+chain[1]=wined3d-vk why=global driver=moltenvk-1.4.2 switch=[] env-only
+env HOME=/Users/test
+env USER=test
+env LOGNAME=test
+env TMPDIR=/Users/test/tmp
+env LANG=en_US.UTF-8
+env PATH=$DATA/artifacts/runtimes/sikarugir-11.0_1-67e29fb3/wswine.bundle/bin:/usr/bin:/bin:/usr/sbin:/sbin
+env WINEPREFIX=$DATA/prefixes/g-app-67e29fb3/pfx
+env WINESERVER=$DATA/artifacts/runtimes/sikarugir-11.0_1-67e29fb3/wswine.bundle/bin/wineserver
+env WINEDEBUG=err+all,fixme-all
+env WINEDLLOVERRIDES=opengl32=n;winedbg.exe,winemenubuilder.exe=d
+env WINEMSYNC=1
+env SikarugirAppWine11=1
+env WINEARCH=wow64
+env DYLD_FALLBACK_LIBRARY_PATH=$DATA/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486/Wine Devel.app/Contents/Resources/wine/lib:$DATA/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486/Wine Devel.app/Contents/Resources/wine/lib/GStreamer.framework/Libraries:/usr/lib
+env WINE_D3D_CONFIG=renderer=gl
+env WINEDLLPATH=$DATA/artifacts/renderers/winemetalgl-3.9.0-1c17a7f4/winemetalgl-3.9.0-x86_64/module
+env VK_DRIVER_FILES=$DATA/artifacts/renderers/moltenvk-1.4.2-f95765a6/MoltenVK/MoltenVK/dynamic/dylib/macOS/MoltenVK_icd.json
+op {"op":"link","name":"opengl32","arch":"x64","target":"$DATA/artifacts/renderers/winemetalgl-3.9.0-1c17a7f4/winemetalgl-3.9.0-x86_64/module/x86_64-windows/opengl32.dll","target_sha256":null}
+op {"op":"link","name":"winemetalgl","arch":"x64","target":"$DATA/artifacts/renderers/winemetalgl-3.9.0-1c17a7f4/winemetalgl-3.9.0-x86_64/module/x86_64-windows/winemetalgl.dll","target_sha256":null}
+op {"op":"link","name":"opengl32","arch":"x86","target":"$DATA/artifacts/renderers/winemetalgl-3.9.0-1c17a7f4/winemetalgl-3.9.0-x86_64/module/i386-windows/opengl32.dll","target_sha256":null}
+op {"op":"link","name":"winemetalgl","arch":"x86","target":"$DATA/artifacts/renderers/winemetalgl-3.9.0-1c17a7f4/winemetalgl-3.9.0-x86_64/module/i386-windows/winemetalgl.dll","target_sha256":null}
+probation=true wine_debug=err+all,fixme-all qos=UserInteractive

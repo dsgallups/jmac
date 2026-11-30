@@ -1,0 +1,27 @@
+/target
+.DS_Store
+*.profraw
+
+# app (WP-0.6)
+/app/node_modules/
+/app/build/
+/app/.svelte-kit/
+/app/src-tauri/binaries/
+/app/src-tauri/resources/
+/app/src-tauri/target/
+
+# test programs are built by `cargo xtask testapps`
+/testapps/bin/
+
+# spikes
+spikes/testapps/bin/
+spikes/**/target/
+spikes/**/node_modules/
+spikes/**/*.lsof
+spikes/**/raw/
+spikes/**/*.gamelog
+spikes/runtime/results/q1*.log
+# spike result logs and captures stay on disk but out of the tracked tree (spikes/RESULTS.md); xtask reads the v2 summary, so it stays tracked
+spikes/*/results/**
+!spikes/*/results/**/
+!spikes/graphics/results/v2/summary.tsv

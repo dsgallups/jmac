@@ -1,0 +1,45 @@
+# Spooky's Jump Scare Mansion (356670), an acceptance title (research 05 §4.1 #2): Direct3D 8,
+# GameMaker 8, 32-bit, 300 MB, Steam achievements. The D3D8 row (wined3d-GL → wined3d-Vulkan;
+# D3DMetal has no D3D8) applies with WP-3.9's wined3d-GL frame cap (R30), and the M2 Steamworks
+# direct-launch check uses it. M3 exit criterion 3: it plays in the Steam prefix with "Spooky's…"
+# in the Dock. Rev 2 (WP-3.4) states the routing and launch; the rating is the M3 sitting's
+# provisional verdict (the [[tested]] row below).
+schema = 1
+id = "spookys-jump-scare-mansion"
+title = "Spooky's Jump Scare Mansion"
+license = "CC0-1.0"
+rev = 2
+rating = "bronze"
+
+[match]
+steam_appids = [356670]
+
+[runtime]
+# Steamworks (its achievements need `steam_api.dll` [I: the M2 scan confirms]): the launch gates
+# on the Windows client in the Steam prefix (§12.2 step 8).
+needs_steam_client = true
+
+[steam]
+# Spawned directly in the Steam prefix: WP-2.3's direct-launch check runs exactly this.
+launch = "direct"
+
+[known_issues]
+flags = ["32bit-only"]
+notes = "32-bit Direct3D 8 (GameMaker 8): wined3d-GL first, capped at the display's refresh rate (R30). D3DMetal has no D3D8 path."
+
+# The user's verdict on the M3 sitting's run (2026-11-08, docs/ATTENDED_QUEUE.md row 20).
+# Very slow in play on wined3d-gl (Direct3D 8); about 1 min on 'Now Loading…'. A faster D3D8 path
+# (DXVK >= 2.4 d3d8) is a follow-up.
+# Provisional: short sessions, trackpad and keyboard only.
+[[tested]]
+date = 2026-11-08
+wintomac = "0.1.0"
+wine = "sikarugir-11.0_1"
+backend = "wined3d-gl"
+macos = "26.6.2"
+hw = "M4 Max"
+rating = "bronze"
+
+[sources]
+protondb = "https://www.protondb.com/app/356670"
+pcgamingwiki = "https://www.pcgamingwiki.com/wiki/Spooky%27s_Jump_Scare_Mansion"

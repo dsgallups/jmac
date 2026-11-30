@@ -1,0 +1,17 @@
+{
+  "schema": 2,
+  "appid": 3000002,
+  "name": "Fixture Old Mac Game",
+  "oslist": ["macos", "linux"],
+  "installdir": "FixtureOldMac",
+  "buildids": { "public": 100 },
+  "cloud": false,
+  "auto_cloud": false,
+  "windows_exe": null,
+  "change_number": 1,
+  "fetched_at": 1793000000,
+  "depots": [
+    { "depot": 3000012, "oslist": ["macos"], "osarch": 32 },
+    { "depot": 3000013, "oslist": ["linux"], "osarch": 64 }
+  ]
+}

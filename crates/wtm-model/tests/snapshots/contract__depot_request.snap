@@ -1,0 +1,17 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: r
+---
+{
+  "appid": 588430,
+  "platform": "windows",
+  "arch": "x86_64",
+  "dest": "/Users/test/Library/Application Support/wintomac-dev/home/steam/library/steamapps/common/Fallout Shelter",
+  "dlc": [
+    1000001,
+    1000002
+  ],
+  "language": "english",
+  "branch": "beta",
+  "manifest_only": false
+}

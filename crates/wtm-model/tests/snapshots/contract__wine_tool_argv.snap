@@ -1,0 +1,45 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: argv
+---
+[
+  [
+    "wineboot",
+    "-i"
+  ],
+  [
+    "wineboot",
+    "-u"
+  ],
+  [
+    "reg",
+    "import",
+    "C:\\windows\\temp\\wintomac-x.reg"
+  ],
+  [
+    "reg",
+    "query",
+    "HKEY_CURRENT_USER\\Software\\Valve\\Steam\\ActiveProcess",
+    "/v",
+    "ActiveUser"
+  ],
+  [
+    "winetricks",
+    "-q",
+    "vcrun2022"
+  ],
+  [
+    "taskkill",
+    "/im",
+    "FalloutShelter.exe"
+  ],
+  [
+    "cmd",
+    "/c",
+    "exit"
+  ],
+  [
+    "C:\\windows\\system32\\notepad.exe",
+    "/?"
+  ]
+]

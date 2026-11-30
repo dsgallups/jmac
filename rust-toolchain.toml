@@ -1,0 +1,6 @@
+# Pinned toolchain (ARCHITECTURE §3.1; S05 verified the stack on rustc 1.99).
+[toolchain]
+channel = "1.99"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
+targets = ["aarch64-apple-darwin"]

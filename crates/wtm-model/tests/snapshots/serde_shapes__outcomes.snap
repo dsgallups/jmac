@@ -1,0 +1,37 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: outcomes
+---
+[
+  {
+    "kind": "cleanExit",
+    "code": 0
+  },
+  {
+    "kind": "crash",
+    "code": -11,
+    "signature": null
+  },
+  {
+    "kind": "noWindow"
+  },
+  {
+    "kind": "hung"
+  },
+  {
+    "kind": "stoppedByUser"
+  },
+  {
+    "kind": "launcherHandoff"
+  },
+  {
+    "kind": "needsLauncher",
+    "launcher": "ubisoft-connect"
+  },
+  {
+    "kind": "steamNotReady"
+  },
+  {
+    "kind": "orphaned"
+  }
+]

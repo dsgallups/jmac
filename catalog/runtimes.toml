@@ -1,0 +1,145 @@
+# Wine runtimes (ARCHITECTURE §6, §8.2). Owner after M0: Runtime team (WP-0.5 seeded it).
+#
+# Every archive is pinned by size and sha256; the values come from spikes/INVENTORY.md and were
+# re-hashed from $DEV/downloads on 2026-11-02. `unpacked_size` is the sum of the regular-file sizes
+# in the archive listing (the 1.5× expansion cap of §8.1 step 4 is measured against it).
+# A requirement's `subpath` is relative to the provider artifact's root; layout paths after `root`
+# are relative to `root`.
+schema = 1
+
+# The global default of `runtime.drives` for game prefixes (§9.4, §23): "open" puts `z:` back for
+# every game no recipe or user layer pins (R9's flag). The Steam prefix has its own flag,
+# `steam_prefix.drives` in steam.toml.
+[defaults]
+drives = "scoped"
+
+# CX lane, primary: every game and the Steam prefix (§8.2). Not self-contained: its .so files
+# dlopen freetype, gnutls, SDL2, the Vulkan loader and GStreamer from the Gcenx 11.21 lib/
+# [M S01 Q1, S02 §8]. Needs `SikarugirAppWine11=1` or ntdll _exit(1)s [M S01].
+[[runtime]]
+id = "runtime/sikarugir-11.0_1"
+name = "Sikarugir 11.0 engine"
+version = "11.0_1"
+lane = "cx"
+flavor = { kind = "crossover-derived", cx = "26" }
+translator = { kind = "rosetta2" }
+unix_arch = "x86_64"
+min_macos = "15.0"
+onboarding = true
+archive = { format = "tar.xz", size = 167322744, unpacked_size = 766115662, sha256 = "67e29fb3d74f363af39c69ba11f9b13a79812c5db07cf4748672658e4a200a0e", urls = ["https://github.com/Sikarugir-App/Engines/releases/download/v1.0/WS12WineSikarugir11.0_1.tar.xz"], verification = "upstream-digest" }
+layout = { root = "wswine.bundle", bin = "bin", loader = "lib/wine/x86_64-unix/wine", ntdll = "lib/wine/x86_64-unix/ntdll.so", wineserver = "bin/wineserver", lib_wine = "lib/wine" }
+# `WINEARCH = "wow64"` (every runtime here): a 32-bit program runs in the process wintomac spawns
+# (in-process WoW64), so a game keeps its shim's identity. Without it ntdll's
+# `get_alternate_wineloader` names `lib/wine/i386-unix/wine`, which these new-WoW64-only builds
+# lack, and the first process re-launches the program as `start.exe /exec <exe>`: the game then
+# runs in a child exec'ed from `x86_64-unix/wine`, outside the shim, and the Dock and Cmd+Tab say
+# "wine" (M3 sitting row 37: Spooky's, Alien Swarm). Only ntdll (that check; `wow64` is a valid
+# value on a 64-bit install) and wineserver (a new prefix only, where `wow64` is the 64-bit
+# default) read it; each ntdll.so here carries the `wow64` string.
+env = { SikarugirAppWine11 = "1", WINEARCH = "wow64" }
+# dlopens libvulkan.1 (a loader), so VK_DRIVER_FILES selects MoltenVK 1.4.2; without it there is
+# no ICD at all ("instance lacks VK_KHR_surface") [M S01 Q1, S02 §8].
+vulkan = { hosting = "loader", icd_required = true }
+
+[runtime.caps]
+msync = true
+# WINEDLLPATH_{DXMT,DXVK,D9VK,D3DMETAL,CNCD} are true prepends; DXMT, DXVK and D9VK were proven,
+# D3DMETAL and CNCD only seen in ntdll's strings [M S01 Q4, S02 §8].
+cx_prepend_vars = ["DXMT", "DXVK", "D9VK", "D3DMETAL", "CNCD"]
+macdrv_functions = true
+winebus = ["sdl2", "iohid"]                 # SDL2 dlopened from the provider [M S04 §4]
+gl_core_requires_forward_compat = true      # 3.2+ core without the forward-compatible bit fails [M S02 §8]
+# Media Foundation plays MP4 and WMV only with the provider's GStreamer directory on the dylib
+# path (the `extra_subpaths` below) [M WP-0R.2, CCR-0R.2-1].
+gstreamer = true
+self_contained = false
+wow64_wined3d_stable = true                 # CX lanes 12/12 clean [M S01 Q3/Q6]
+# kernelbase appends ` --in-process-gpu` to a process whose path holds `\Tools\Launcher.exe`, which
+# is what makes Valve's window draw; the Steam lane requires it. winecx-gptk 4.8.1 and wine-devel
+# 11.21 have neither string (runtime_facts checks it) [M M2 sitting 2026-11-04].
+webhelper_in_process_gpu = true
+
+[[runtime.requires]]
+role = "dylib-provider"
+artifact = "runtime/gcenx-wine-devel-11.21"
+subpath = "Wine Devel.app/Contents/Resources/wine/lib"
+extra_subpaths = ["Wine Devel.app/Contents/Resources/wine/lib/GStreamer.framework/Libraries"]   # winegstreamer's libgst* [M WP-0R.2]
+env = "DYLD_FALLBACK_LIBRARY_PATH"
+append = ["/usr/lib"]
+must_reach = ["wine", "wineserver"]
+
+[runtime.provenance]
+licence = "LGPL-2.1-or-later"
+redistributable = false
+source = { status = "missing", note = "built from Gcenx wine-private (S03); corresponding source not located (research 01 §8)" }
+
+# Upstream lane: the dylib provider for Sikarugir, bisecting, and recipe-selected DXVK titles
+# (§8.2). Self-contained (GStreamer 1.28.1, MoltenVK 1.4.0, SDL2, gnutls in its lib/). No msync, no
+# macdrv_functions, so it cannot host DXMT or D3DMetal [M S01 Q5, S02 §6]. 32-bit wined3d crashed
+# 12 of 26 runs [M S01 Q6].
+[[runtime]]
+id = "runtime/gcenx-wine-devel-11.21"
+name = "Gcenx 11.21 engine"
+version = "11.21"
+lane = "upstream"
+flavor = { kind = "upstream" }
+translator = { kind = "rosetta2" }
+unix_arch = "x86_64"
+min_macos = "15.0"
+onboarding = true
+archive = { format = "tar.xz", size = 225612636, unpacked_size = 1030425629, sha256 = "9909b486657e10ab66c7279371ae1f990345b596b3b1b3a0cf21f28af24fa0ce", urls = ["https://github.com/Gcenx/macOS_Wine_builds/releases/download/11.21/wine-devel-11.21-osx64.tar.xz"], verification = "upstream-digest" }
+layout = { root = "Wine Devel.app/Contents/Resources/wine", bin = "bin", loader = "lib/wine/x86_64-unix/wine", ntdll = "lib/wine/x86_64-unix/ntdll.so", wineserver = "bin/wineserver", lib_wine = "lib/wine" }
+env = { WINEARCH = "wow64" }                # 32-bit programs in process (see Sikarugir's entry)
+# Its own loader finds the bundled MoltenVK 1.4.0, which breaks every 32-bit Vulkan path, so the
+# 1.4.2 ICD is always set explicitly [M S02 §2].
+vulkan = { hosting = "loader", icd_required = true }
+
+[runtime.caps]
+msync = false
+cx_prepend_vars = []
+macdrv_functions = false
+winebus = ["sdl2", "iohid"]                 # SDL2 bundled [M S04 §4]
+gl_core_requires_forward_compat = false     # 3.2+ core contexts accepted [M S02 §8]
+gstreamer = "yes"                           # bundled GStreamer.framework mapped during wineboot [M S01 Q1]
+self_contained = true
+wow64_wined3d_stable = false
+
+[runtime.provenance]
+licence = "LGPL-2.1-or-later"
+redistributable = true
+source = { status = "published", urls = ["https://gitlab.winehq.org/wine/wine/-/tree/wine-11.21", "https://github.com/Gcenx/macports-wine"] }
+
+# CX lane, fallback on macOS 26+ only: `wine`, `wineserver` and `winemac.so` are minos 26.0
+# [M INVENTORY #3]. Self-contained (MoltenVK 1.4.2 linked directly, GStreamer + ffmpeg); no
+# WINEDLLPATH_* variables, so renderers use PrefixLink and D3DMetal a RuntimeClone (§8.2);
+# installed on demand. winebus has no SDL ("SDL support not compiled in") [M S04 §4].
+[[runtime]]
+id = "runtime/dappermint-winecx-gptk-4.8.1"
+name = "GPTK 4.8.1 engine"
+version = "4.8.1"
+lane = "cx"
+flavor = { kind = "crossover-derived", cx = "26.3" }
+translator = { kind = "rosetta2" }
+unix_arch = "x86_64"
+min_macos = "26.0"
+archive = { format = "tar.gz", size = 458712088, unpacked_size = 1336828258, sha256 = "e8b23bafa4e41be6c8ad468581bc92b86758bfd13c6fb4091585a33a4ec257d7", urls = ["https://github.com/dappermint/winecx-gptk/releases/download/runtime-v4.8.1/Libraries.tar.gz"], verification = "upstream-digest" }
+layout = { root = "Libraries/Wine", bin = "bin", loader = "lib/wine/x86_64-unix/wine", ntdll = "lib/wine/x86_64-unix/ntdll.so", wineserver = "bin/wineserver", lib_wine = "lib/wine" }
+env = { WINEARCH = "wow64" }                # 32-bit programs in process (see Sikarugir's entry)
+# No Vulkan loader: win32u/winevulkan load libMoltenVK.dylib directly, so VK_DRIVER_FILES has no
+# effect [M INVENTORY #3].
+vulkan = { hosting = "direct-moltenvk" }
+
+[runtime.caps]
+msync = true
+cx_prepend_vars = []
+macdrv_functions = true
+winebus = ["iohid"]
+gl_core_requires_forward_compat = false     # GL 3.3 core x64/x86 PASS [M S02 §7]
+gstreamer = "yes"                           # GStreamer + ffmpeg mapped during wineboot [M S01 Q1]
+self_contained = true
+wow64_wined3d_stable = true
+
+[runtime.provenance]
+licence = "LGPL-2.1-or-later"
+redistributable = false
+source = { status = "missing", note = "no licence file or source pointer in the release; licence to be clarified (INVENTORY #3)" }

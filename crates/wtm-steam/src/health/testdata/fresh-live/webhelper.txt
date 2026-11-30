@@ -1,0 +1,3 @@
+[2026-11-01 19:32:08] SP DesktopLoginWindow_uid0: STARTUP LoadEnd t=5.883 +29.3ms from create
+[2026-11-01 19:32:08] SP DesktopLoginWindow_uid0: STARTUP ResourceHandler calls=0 total=0.0ms max=0.0ms
+[2026-11-01 19:32:08] SP DesktopLoginWindow_uid0-'Sign in to': WasHidden 0: (0, 0) 700x440

@@ -1,0 +1,12 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+appid=588430
+api=d3d11
+bitness=x64
+engine=unity
+drm=steamworks
+redists=vcredist-2015-x64
+manifest_only=true

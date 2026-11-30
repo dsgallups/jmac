@@ -1,0 +1,12 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+imported=2
+skipped=6
+unknown=1
+installed=8
+elapsed_ms=31800
+artifact[0]=runtime/gcenx-wine-devel-11.21
+artifact[1]=component/depotdownloader-3.4.0

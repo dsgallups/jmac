@@ -1,0 +1,34 @@
+[2026-11-01 19:50:13] Startup - updater built Oct 21 2026 14:10:53
+[2026-11-01 19:50:13] Startup - Steam Client launched with: "C:\Program Files (x86)\Steam\steam.exe" -overridepackageurl http://127.0.0.1:18080/ -cef-disable-gpu -cef-disable-gpu-compositing -no-cef-sandbox -cef-enable-debugging
+[2026-11-01 19:50:13] Windows 10.0.19045.0, 0, 2, 0, 1, 28 
+[2026-11-01 19:50:13] Loading cached metrics from disk (C:\Program Files (x86)\Steam\package\steam_client_metrics.bin)
+[2026-11-01 19:50:13] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-11-01 19:50:13] Using the following download hosts for Public, Realm steamglobal
+[2026-11-01 19:50:13] 1. http://127.0.0.1:18080, /, Realm 'steamglobal', weight was 999, source = '-overridepackageurl'
+[2026-11-01 19:50:13] 2. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-11-01 19:50:13] Checking for update on startup
+[2026-11-01 19:50:13] Checking for available updates...
+[2026-11-01 19:50:13] Downloading manifest: http://127.0.0.1:18080/steam_client_win64
+[2026-11-01 19:50:13] Manifest download: send request
+[2026-11-01 19:50:13] Manifest download: waiting for download to finish
+[2026-11-01 19:50:13] Manifest download: finished
+[2026-11-01 19:50:13] Downloaded new manifest: /steam_client_win64 version 1791918634, installed version 0, existing pending version 0
+[2026-11-01 19:50:13] Package file steamui_websrc_all.zip.vz.b5e3049b293bba61b67b93fee0fe9eea62a817a9_28679890 missing or incorrect size
+[2026-11-01 19:50:13] Package file public_all.zip.vz.fad74034d307ee2b036f775df839bf9e6ad48b7b_24182960 missing or incorrect size
+[2026-11-01 19:50:13] Add pending download: http://127.0.0.1:18080/steamui_websrc_all.zip.vz.b5e3049b293bba61b67b93fee0fe9eea62a817a9_28679890
+[2026-11-01 19:50:13] Manifest download: send request
+[2026-11-01 19:50:13] Add pending download: http://127.0.0.1:18080/public_all.zip.vz.fad74034d307ee2b036f775df839bf9e6ad48b7b_24182960
+[2026-11-01 19:50:13] Manifest download: send request
+[2026-11-01 19:50:14] Downloading update (76,332 of 91,330 KB)...
+[2026-11-01 19:50:14] Downloading update (91,330 of 91,330 KB)...
+[2026-11-01 19:50:14] Download complete.
+[2026-11-01 19:50:14] Saving metrics to disk (C:\Program Files (x86)\Steam\package\steam_client_metrics.bin)
+[2026-11-01 19:50:14] uninstalled manifest found in C:\Program Files (x86)\Steam\package\steam_client_win64 (1).
+[2026-11-01 19:50:14] Found pending update
+[2026-11-01 19:50:14] Installing update...
+[2026-11-01 19:50:14] Extracting package...
+[2026-11-01 19:50:19] Installing update...
+[2026-11-01 19:50:24] Committing NTFS transaction (0 non-transactional backup files)
+[2026-11-01 19:50:24] Cleaning up...
+[2026-11-01 19:50:24] Update complete, launching Steam...
+[2026-11-01 19:50:24] Shutdown

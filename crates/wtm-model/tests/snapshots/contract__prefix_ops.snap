@@ -1,0 +1,98 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: ops
+---
+[
+  {
+    "op": "link",
+    "name": "ddraw",
+    "arch": "x86",
+    "target": "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/renderers/cnc-ddraw-7.1.0.0-0b13ab89/ddraw.dll",
+    "target_sha256": "0101010101010101010101010101010101010101010101010101010101010101"
+  },
+  {
+    "op": "unlink",
+    "name": "d3d12",
+    "arch": "x64"
+  },
+  {
+    "op": "registry",
+    "hive": "user",
+    "key": "Software\\Wine\\Mac Driver",
+    "value": "RetinaMode",
+    "data": {
+      "type": "sz",
+      "value": "y"
+    }
+  },
+  {
+    "op": "registry",
+    "hive": "user",
+    "key": "Control Panel\\Desktop",
+    "value": "LogPixels",
+    "data": null
+  },
+  {
+    "op": "file",
+    "path": "%USERPROFILE%/AppData/LocalLow/Bethesda/FalloutShelter/settings.ini",
+    "format": "ini",
+    "section": "Display",
+    "key": "Fullscreen",
+    "value": "0"
+  },
+  {
+    "op": "drive",
+    "letter": "d",
+    "target": "/Volumes/Games/xonotic"
+  },
+  {
+    "op": "drive",
+    "letter": "z",
+    "target": null
+  },
+  {
+    "op": "user-dirs",
+    "policy": {
+      "kind": "linked-to-home",
+      "which": [
+        "documents"
+      ]
+    }
+  },
+  {
+    "op": "redist",
+    "id": "vcrun2022-x64",
+    "exe": "D:\\_CommonRedist\\vcredist\\2022\\VC_redist.x64.exe",
+    "args": [
+      "/install",
+      "/quiet",
+      "/norestart"
+    ],
+    "done_if": [
+      {
+        "hive": "system",
+        "key": "Software\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64",
+        "value": "Installed",
+        "expect": {
+          "kind": "equals",
+          "data": {
+            "type": "dword",
+            "value": 1
+          }
+        }
+      }
+    ],
+    "deadline": 300000
+  },
+  {
+    "op": "seed",
+    "path": "drive_c/windows/syswow64/ddraw.ini",
+    "template": "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/renderers/cnc-ddraw-7.1.0.0-0b13ab89/ddraw.ini",
+    "section": "ddraw",
+    "set": {
+      "fullscreen": "true",
+      "maintas": "true",
+      "windowed": "true"
+    }
+  }
+]

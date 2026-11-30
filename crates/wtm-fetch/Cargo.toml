@@ -1,0 +1,42 @@
+[package]
+name = "wtm-fetch"
+description = "resumable download, sha256 streaming, mirror failover, safe extraction"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Turns on `fail` failpoints for the T2 chaos tests (`cargo nextest run -p wtm-it --features failpoints`).
+# `wtm_fetch::failpoints` then re-exports `fail`'s configuration functions for the tests.
+failpoints = ["dep:fail", "fail/failpoints", "wtm-store/failpoints"]
+
+[dependencies]
+wtm-model.workspace = true
+wtm-store.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+# Downloads (§8.1 step 2): rustls with the platform verifier (the workspace default features).
+reqwest.workspace = true
+tokio = { workspace = true, features = ["rt", "sync", "time", "macros"] }
+# Safe extraction (§8.1 steps 4–5): tar.xz, tar.gz, tar.zst, tar, zip.
+tar.workspace = true
+liblzma.workspace = true
+flate2.workspace = true
+zstd.workspace = true
+# The workspace entry has no default features (bzip2, lzma, aes, ppmd, …); the store only needs
+# deflate (contract-changes WP-1.1 item 1).
+zip = { workspace = true, features = ["deflate-flate2"] }
+fail = { workspace = true, optional = true }
+
+[dev-dependencies]
+tempfile.workspace = true
+# spec tests parse the repository's catalog/ the way wtm-catalog does.
+toml.workspace = true
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "sync", "time", "macros"] }

@@ -1,0 +1,29 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+game=steam:3000003
+prefix=steam-5f3c2a10-67e29fb3
+runtime=runtime/sikarugir-11.0_1
+steam_route=true
+graphics.chain=
+graphics.chain.layer=global
+graphics.chain.origin=catalog/selection.toml#d3d11
+learned.state=needs_attention
+learned.state.layer=learned
+learned.state.origin=learned#d3d11
+runtime.id=runtime/sikarugir-11.0_1
+runtime.id.layer=global
+runtime.id.origin=catalog/runtimes.toml#runtime.onboarding
+runtime.sync=msync
+runtime.sync.layer=lane
+runtime.sync.origin=catalog/runtimes.toml#runtime.caps.msync
+runtime.retina=true
+runtime.retina.layer=engine:unity
+runtime.retina.origin=recipes/engines/unity.toml#runtime.retina
+runtime.needs_steam_client=true
+runtime.needs_steam_client.layer=learned
+runtime.needs_steam_client.origin=learned#runtime.needs_steam_client
+rejected[0].renderer=d3dmetal
+rejected[0].reason=not_imported

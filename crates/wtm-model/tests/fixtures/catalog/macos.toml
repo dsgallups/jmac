@@ -1,0 +1,7 @@
+# Test fixture (see runtimes.toml).
+schema = 1
+
+[[entry]]
+artifact = "runtime/dappermint-winecx-gptk-4.8.1"
+known_good = ["25G1009"]
+known_broken = [{ build = "24G5000", note = "minos 26.0 binaries" }]

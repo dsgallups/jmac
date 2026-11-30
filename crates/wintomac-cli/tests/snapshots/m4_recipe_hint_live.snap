@@ -1,0 +1,10 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+protondb.tier=untested
+protondb.reports=2
+protondb.snapshot=live
+protondb.source=live
+anticheat.support=not-supported

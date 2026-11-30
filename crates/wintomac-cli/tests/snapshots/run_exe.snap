@@ -1,0 +1,16 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+session=01JC0000000000000000000001
+exe=/Users/fake/testapps/bin/d3d11tri.exe
+renderer=dxmt-0.80
+outcome=clean_exit
+exit_code=0
+focus=cli
+game_mode=identified
+elapsed_ms=2140
+spawn_ms=212
+frames=300
+feature_level=11_1

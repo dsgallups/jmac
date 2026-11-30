@@ -1,0 +1,16 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+signed_in=true
+persona=Fake Player
+keychain_service=io.github.dsgallups.wintomac.steam.dev-fakecore
+client_state=stopped
+downloader=steamroom
+library_folders=1
+app_588430=installed
+app_356670=absent
+app_967460=installed
+app_3000001=absent
+app_3000002=installed

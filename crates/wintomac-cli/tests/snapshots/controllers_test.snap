@@ -1,0 +1,19 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+event[0]=button
+event[0].pad=xinput-0
+event[0].control=a
+event[0].value_milli=1000
+event[1]=button
+event[1].pad=xinput-0
+event[1].control=a
+event[1].value_milli=0
+event[2]=axis
+event[2].pad=xinput-0
+event[2].control=left_x
+event[2].value_milli=-500
+session=01JC0000000000000000000001
+outcome=clean_exit

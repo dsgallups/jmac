@@ -1,0 +1,14 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+game=steam:588430
+recipe=588430
+rev=3
+engine=unity
+rating=gold
+layer[0]=global
+layer[1]=lane
+layer[2]=engine:unity
+layer[3]=recipe:588430@3

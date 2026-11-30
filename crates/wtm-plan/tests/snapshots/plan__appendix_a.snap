@@ -1,0 +1,253 @@
+---
+source: crates/wtm-plan/tests/plan.rs
+expression: shown
+---
+{
+  "plan_version": 1,
+  "kind": {
+    "kind": "game"
+  },
+  "game": "steam:588430",
+  "runtime": {
+    "id": "runtime/sikarugir-11.0_1",
+    "version": "11.0_1",
+    "sha256": "67e29fb3d74f363af39c69ba11f9b13a79812c5db07cf4748672658e4a200a0e"
+  },
+  "translator": {
+    "kind": "rosetta2"
+  },
+  "prefix": "steam-1a2b3c4d-67e29fb3",
+  "sync": "msync",
+  "chain": [
+    {
+      "renderer": "dxmt-0.80",
+      "vulkan_driver": null,
+      "strategy": {
+        "kind": "env-prepend",
+        "var": "DXMT",
+        "dir": "v0.80"
+      },
+      "api_switch": [],
+      "why": {
+        "kind": "learned"
+      }
+    },
+    {
+      "renderer": "dxvk-macos-1.10.3",
+      "vulkan_driver": "moltenvk-1.4.2",
+      "strategy": {
+        "kind": "env-prepend",
+        "var": "DXVK",
+        "dir": "dxvk-macOS-async-v1.10.3-20230507-repack-builtin"
+      },
+      "api_switch": [],
+      "why": {
+        "kind": "global"
+      }
+    }
+  ],
+  "chosen": 0,
+  "rejected": [
+    {
+      "renderer": "d3dmetal",
+      "reason": {
+        "kind": "not-imported"
+      }
+    }
+  ],
+  "launch_model": {
+    "kind": "direct-shim",
+    "bundle": "/Users/test/Library/Application Support/jmac/shims/fallout-shelter-67e29fb3.app"
+  },
+  "program": {
+    "exe": "S:\\SteamLibrary\\steamapps\\common\\Fallout Shelter\\FalloutShelter.exe",
+    "args": [],
+    "cwd": "/Users/test/Library/Application Support/jmac/steam/library/SteamLibrary/steamapps/common/Fallout Shelter"
+  },
+  "env": [
+    {
+      "key": "HOME",
+      "value": "/Users/test",
+      "source": {
+        "kind": "session"
+      },
+      "secret": false
+    },
+    {
+      "key": "USER",
+      "value": "test",
+      "source": {
+        "kind": "session"
+      },
+      "secret": false
+    },
+    {
+      "key": "LOGNAME",
+      "value": "test",
+      "source": {
+        "kind": "session"
+      },
+      "secret": false
+    },
+    {
+      "key": "TMPDIR",
+      "value": "/Users/test/tmp",
+      "source": {
+        "kind": "session"
+      },
+      "secret": false
+    },
+    {
+      "key": "LANG",
+      "value": "en_US.UTF-8",
+      "source": {
+        "kind": "session"
+      },
+      "secret": false
+    },
+    {
+      "key": "PATH",
+      "value": "/Users/test/Library/Application Support/jmac/artifacts/runtimes/sikarugir-11.0_1-67e29fb3/wswine.bundle/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "source": {
+        "kind": "runtime",
+        "artifact": "runtime/sikarugir-11.0_1"
+      },
+      "secret": false
+    },
+    {
+      "key": "WINEPREFIX",
+      "value": "/Users/test/Library/Application Support/jmac/prefixes/steam-1a2b3c4d-67e29fb3/pfx",
+      "source": {
+        "kind": "prefix",
+        "prefix": "steam-1a2b3c4d-67e29fb3"
+      },
+      "secret": false
+    },
+    {
+      "key": "WINESERVER",
+      "value": "/Users/test/Library/Application Support/jmac/artifacts/runtimes/sikarugir-11.0_1-67e29fb3/wswine.bundle/bin/wineserver",
+      "source": {
+        "kind": "runtime",
+        "artifact": "runtime/sikarugir-11.0_1"
+      },
+      "secret": false
+    },
+    {
+      "key": "WINEDEBUG",
+      "value": "-all",
+      "source": {
+        "kind": "plan"
+      },
+      "secret": false
+    },
+    {
+      "key": "WINEDLLOVERRIDES",
+      "value": "d3d10core,d3d11,dxgi=b;winedbg.exe,winemenubuilder.exe=d",
+      "source": {
+        "kind": "renderer",
+        "renderer": "dxmt-0.80"
+      },
+      "secret": false
+    },
+    {
+      "key": "WINEMSYNC",
+      "value": "1",
+      "source": {
+        "kind": "prefix",
+        "prefix": "steam-1a2b3c4d-67e29fb3"
+      },
+      "secret": false
+    },
+    {
+      "key": "SikarugirAppWine11",
+      "value": "1",
+      "source": {
+        "kind": "runtime",
+        "artifact": "runtime/sikarugir-11.0_1"
+      },
+      "secret": false
+    },
+    {
+      "key": "WINEARCH",
+      "value": "wow64",
+      "source": {
+        "kind": "runtime",
+        "artifact": "runtime/sikarugir-11.0_1"
+      },
+      "secret": false
+    },
+    {
+      "key": "DYLD_FALLBACK_LIBRARY_PATH",
+      "value": "/Users/test/Library/Application Support/jmac/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486/Wine Devel.app/Contents/Resources/wine/lib:/Users/test/Library/Application Support/jmac/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486/Wine Devel.app/Contents/Resources/wine/lib/GStreamer.framework/Libraries:/usr/lib",
+      "source": {
+        "kind": "requirement",
+        "artifact": "runtime/gcenx-wine-devel-11.21"
+      },
+      "secret": false
+    },
+    {
+      "key": "WINEDLLPATH_DXMT",
+      "value": "/Users/test/Library/Application Support/jmac/artifacts/renderers/dxmt-0.80-8f260e36/v0.80",
+      "source": {
+        "kind": "renderer",
+        "renderer": "dxmt-0.80"
+      },
+      "secret": false
+    },
+    {
+      "key": "VK_DRIVER_FILES",
+      "value": "/Users/test/Library/Application Support/jmac/artifacts/renderers/moltenvk-1.4.2-f95765a6/MoltenVK/MoltenVK/dynamic/dylib/macOS/MoltenVK_icd.json",
+      "source": {
+        "kind": "renderer",
+        "renderer": "moltenvk-1.4.2"
+      },
+      "secret": false
+    },
+    {
+      "key": "SteamAppId",
+      "value": "588430",
+      "source": {
+        "kind": "steam"
+      },
+      "secret": false
+    },
+    {
+      "key": "SteamGameId",
+      "value": "588430",
+      "source": {
+        "kind": "steam"
+      },
+      "secret": false
+    }
+  ],
+  "prefix_ops": [],
+  "deadlines": {
+    "first_window": 60000,
+    "early_exit": 20000,
+    "exit_grace": 10000,
+    "stop_graceful": 5000,
+    "stop_term": 3000,
+    "tool_default": 120000
+  },
+  "steam": {
+    "appid": 588430,
+    "gate": true,
+    "launch": "direct",
+    "cloud": "via-api"
+  },
+  "qos": "user-interactive",
+  "telemetry": {
+    "hud": false,
+    "hud_log": false,
+    "wine_debug": {
+      "kind": "quiet"
+    },
+    "probation": false
+  },
+  "provenance": {
+    "catalog_rev": "2026-01-01.1",
+    "recipe_rev": "fallout-shelter@1",
+    "artifact_set_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "inputs_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

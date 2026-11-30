@@ -1,0 +1,61 @@
+[package]
+name = "wtm-testkit"
+description = "seam fakes, contract suites, fake wine/wineserver, DirectWineExec, DevArtifacts, host checks, leak sweep, expectations, frontmost-host, and the GUI/wine dev lock helpers shared with xtask"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# The `frontmost-host` AppKit app (ARCHITECTURE §19, R13): off by default so crates that only
+# need the fakes do not compile the extra AppKit bindings.
+frontmost-host = ["dep:objc2", "dep:objc2-foundation", "dep:objc2-app-kit"]
+
+[[bin]]
+name = "fake-wine"
+path = "src/bin/fake-wine.rs"
+
+[[bin]]
+name = "fake-wineserver"
+path = "src/bin/fake-wineserver.rs"
+
+[[bin]]
+name = "frontmost-host"
+path = "src/bin/frontmost-host.rs"
+required-features = ["frontmost-host"]
+
+[dependencies]
+wtm-model.workspace = true
+# The dev lock protocol (`locks` re-exports `wtm_store::devlock`).
+wtm-store.workspace = true
+# Screen lock, memory and activation for `host` and `frontmost-host`: the product's own wrappers,
+# so R13 exercises the product's code (contract-changes "WP-1.4" item 3).
+wtm-sys.workspace = true
+thiserror.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+sha2.workspace = true
+hex.workspace = true
+# A shim bundle's CFBundleExecutable for DirectWineExec (contract-changes "WP-1.4" item 4).
+plist.workspace = true
+# Temp dirs for the fakes' harnesses and fixture trees (every crate's tests use them).
+tempfile.workspace = true
+# The contract runner and DirectWineExec: a current-thread runtime, timers, spawn_blocking.
+tokio = { workspace = true, features = ["rt", "time", "sync", "macros"] }
+# kill(pid, 0) liveness probe for lock owners; killpg for deadline kills; fcntl(F_GETLK) to find a
+# running wineserver through its server-dir lock, as `wineserver -k` does.
+nix = { workspace = true, features = ["signal", "process", "fs"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = { workspace = true, optional = true }
+objc2-foundation = { workspace = true, optional = true, features = ["std", "NSArray", "NSEnumerator", "NSDate", "NSRunLoop", "NSString", "NSObjCRuntime"] }
+objc2-app-kit = { workspace = true, optional = true, features = ["std", "libc", "NSApplication", "NSRunningApplication", "NSWorkspace", "NSEvent", "NSResponder"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "time", "sync", "macros", "test-util"] }

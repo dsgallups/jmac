@@ -1,0 +1,103 @@
+# Copy of crates/wtm-model/tests/fixtures/catalog (WP-0.2) for wtm-testkit::fixtures (WP-0.4); WP-0.5 owns
+# catalog/**. Values follow spikes/INVENTORY.md so the fixture doubles as a schema example.
+schema = 1
+
+[[runtime]]
+id = "runtime/sikarugir-11.0_1"
+version = "11.0_1"
+lane = "cx"
+flavor = { kind = "crossover-derived", cx = "26" }
+translator = { kind = "rosetta2" }
+unix_arch = "x86_64"
+min_macos = "15.0"
+onboarding = true
+archive = { format = "tar.xz", size = 167322744, sha256 = "67e29fb3d74f363af39c69ba11f9b13a79812c5db07cf4748672658e4a200a0e", urls = ["https://github.com/Sikarugir-App/Engines/releases/download/v1.0/WS12WineSikarugir11.0_1.tar.xz"], verification = "upstream-digest" }
+layout = { root = "wswine.bundle", bin = "bin", loader = "lib/wine/x86_64-unix/wine", ntdll = "lib/wine/x86_64-unix/ntdll.so", wineserver = "bin/wineserver", lib_wine = "lib/wine" }
+# As catalog/runtimes.toml: `WINEARCH = "wow64"` keeps a 32-bit program in the spawned process
+# (no `start.exe /exec` hop), so the real-Wine cases run 32-bit programs as the product does.
+env = { SikarugirAppWine11 = "1", WINEARCH = "wow64" }
+vulkan = { hosting = "loader", icd_required = true }
+
+[runtime.caps]
+msync = true
+cx_prepend_vars = ["DXMT", "DXVK", "D9VK", "D3DMETAL", "CNCD"]
+macdrv_functions = true
+winebus = ["sdl2", "iohid"]
+gl_core_requires_forward_compat = true
+# A measured fact may be a boolean (ARCHITECTURE §6); true only together with the provider's
+# GStreamer subpath below [M WP-0R.2, CCR-0R.2-1].
+gstreamer = true
+self_contained = false
+wow64_wined3d_stable = true
+webhelper_in_process_gpu = true
+
+[[runtime.requires]]
+role = "dylib-provider"
+artifact = "runtime/gcenx-wine-devel-11.21"
+subpath = "Wine Devel.app/Contents/Resources/wine/lib"
+extra_subpaths = ["Wine Devel.app/Contents/Resources/wine/lib/GStreamer.framework/Libraries"]   # winegstreamer's libgst* [M WP-0R.2]
+env = "DYLD_FALLBACK_LIBRARY_PATH"
+append = ["/usr/lib"]
+must_reach = ["wine", "wineserver"]
+
+[runtime.provenance]
+licence = "LGPL-2.1-or-later"
+redistributable = false
+source = { status = "missing", note = "built from Gcenx wine-private (S03); corresponding source not located (research 01 §8)" }
+
+[[runtime]]
+id = "runtime/gcenx-wine-devel-11.21"
+version = "11.21"
+lane = "upstream"
+flavor = { kind = "upstream" }
+translator = { kind = "rosetta2" }
+unix_arch = "x86_64"
+min_macos = "15.0"
+onboarding = true
+archive = { format = "tar.xz", size = 225612636, sha256 = "9909b486657e10ab66c7279371ae1f990345b596b3b1b3a0cf21f28af24fa0ce", urls = ["https://github.com/Gcenx/macOS_Wine_builds/releases/download/11.21/wine-devel-11.21-osx64.tar.xz"], verification = "upstream-digest" }
+layout = { root = "Wine Devel.app/Contents/Resources/wine", bin = "bin", loader = "lib/wine/x86_64-unix/wine", ntdll = "lib/wine/x86_64-unix/ntdll.so", wineserver = "bin/wineserver", lib_wine = "lib/wine" }
+env = { WINEARCH = "wow64" }
+vulkan = { hosting = "loader", icd_required = true }
+
+[runtime.caps]
+msync = false
+cx_prepend_vars = []
+macdrv_functions = false
+winebus = ["sdl2", "iohid"]
+gl_core_requires_forward_compat = false
+gstreamer = "yes"
+self_contained = true
+wow64_wined3d_stable = false
+
+[runtime.provenance]
+licence = "LGPL-2.1-or-later"
+redistributable = true
+source = { status = "published", urls = ["https://gitlab.winehq.org/wine/wine/-/tree/wine-11.21"] }
+
+[[runtime]]
+id = "runtime/dappermint-winecx-gptk-4.8.1"
+version = "4.8.1"
+lane = "cx"
+flavor = { kind = "crossover-derived", cx = "26.3" }
+translator = { kind = "rosetta2" }
+unix_arch = "x86_64"
+min_macos = "26.0"
+archive = { format = "tar.gz", size = 458712088, sha256 = "e8b23bafa4e41be6c8ad468581bc92b86758bfd13c6fb4091585a33a4ec257d7", urls = ["https://github.com/dappermint/winecx-gptk/releases/download/runtime-v4.8.1/Libraries.tar.gz"], verification = "upstream-digest" }
+layout = { root = "Libraries/Wine", bin = "bin", loader = "lib/wine/x86_64-unix/wine", ntdll = "lib/wine/x86_64-unix/ntdll.so", wineserver = "bin/wineserver", lib_wine = "lib/wine" }
+env = { WINEARCH = "wow64" }
+vulkan = { hosting = "direct-moltenvk" }
+
+[runtime.caps]
+msync = true
+cx_prepend_vars = []
+macdrv_functions = true
+winebus = ["iohid"]
+gl_core_requires_forward_compat = true
+gstreamer = "yes"
+self_contained = true
+wow64_wined3d_stable = true
+
+[runtime.provenance]
+licence = "LGPL-2.1-or-later"
+redistributable = false
+source = { status = "missing", note = "no licence file in the release; licence to be clarified" }

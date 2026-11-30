@@ -1,0 +1,268 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: c
+---
+{
+  "lane": {
+    "value": {
+      "lane": "cx",
+      "runtime": null
+    },
+    "layer": {
+      "kind": "global"
+    },
+    "origin": {
+      "file": "builtin",
+      "key": "runtime.lane"
+    }
+  },
+  "sync": {
+    "value": "msync",
+    "layer": {
+      "kind": "global"
+    },
+    "origin": {
+      "file": "builtin",
+      "key": "runtime.sync"
+    }
+  },
+  "graphics": {
+    "chains": {
+      "d3d9": {
+        "value": [
+          "wined3d-gl",
+          "wined3d-vk"
+        ],
+        "layer": {
+          "kind": "global"
+        },
+        "origin": {
+          "file": "builtin",
+          "key": "graphics.d3d9"
+        }
+      }
+    },
+    "api_switch": {
+      "value": [],
+      "layer": {
+        "kind": "global"
+      },
+      "origin": {
+        "file": "builtin",
+        "key": "graphics.api_switch"
+      }
+    },
+    "vulkan_driver": {
+      "value": "moltenvk",
+      "layer": {
+        "kind": "global"
+      },
+      "origin": {
+        "file": "builtin",
+        "key": "graphics.vulkan_driver"
+      }
+    },
+    "vendor_override": {
+      "value": null,
+      "layer": {
+        "kind": "global"
+      },
+      "origin": {
+        "file": "builtin",
+        "key": "graphics.vendor_override"
+      }
+    },
+    "max_fps": {
+      "value": null,
+      "layer": {
+        "kind": "global"
+      },
+      "origin": {
+        "file": "builtin",
+        "key": "graphics.max_fps"
+      }
+    },
+    "metalfx": {
+      "value": false,
+      "layer": {
+        "kind": "global"
+      },
+      "origin": {
+        "file": "builtin",
+        "key": "graphics.metalfx_spatial"
+      }
+    },
+    "experimental_ok": {
+      "value": false,
+      "layer": {
+        "kind": "global"
+      },
+      "origin": {
+        "file": "builtin",
+        "key": "graphics.experimental_ok"
+      }
+    }
+  },
+  "native_feel": {
+    "retina": {
+      "value": false,
+      "layer": {
+        "kind": "global"
+      },
+      "origin": {
+        "file": "builtin",
+        "key": "runtime.retina"
+      }
+    },
+    "log_pixels": {
+      "value": 96,
+      "layer": {
+        "kind": "global"
+      },
+      "origin": {
+        "file": "builtin",
+        "key": "runtime.dpi"
+      }
+    },
+    "option_is_alt": {
+      "value": true,
+      "layer": {
+        "kind": "global"
+      },
+      "origin": {
+        "file": "builtin",
+        "key": "input.option_is_alt"
+      }
+    },
+    "command_is_ctrl": {
+      "value": false,
+      "layer": {
+        "kind": "global"
+      },
+      "origin": {
+        "file": "builtin",
+        "key": "input.command_is_ctrl"
+      }
+    },
+    "advertise_avx": {
+      "value": false,
+      "layer": {
+        "kind": "global"
+      },
+      "origin": {
+        "file": "builtin",
+        "key": "runtime.advertise_avx"
+      }
+    },
+    "hud": {
+      "value": false,
+      "layer": {
+        "kind": "global"
+      },
+      "origin": {
+        "file": "builtin",
+        "key": "graphics.hud"
+      }
+    }
+  },
+  "env": [],
+  "dll_overrides": [],
+  "registry": [],
+  "files": [],
+  "winetricks": {
+    "value": [],
+    "layer": {
+      "kind": "global"
+    },
+    "origin": {
+      "file": "builtin",
+      "key": "winetricks.verbs"
+    }
+  },
+  "launch": {
+    "value": {
+      "args": [],
+      "replace_exe": {},
+      "working_dir": null,
+      "first_window_timeout": null
+    },
+    "layer": {
+      "kind": "global"
+    },
+    "origin": {
+      "file": "builtin",
+      "key": "launch"
+    }
+  },
+  "needs_steam_client": {
+    "value": false,
+    "layer": {
+      "kind": "global"
+    },
+    "origin": {
+      "file": "builtin",
+      "key": "runtime.needs_steam_client"
+    }
+  },
+  "drives": {
+    "value": "scoped",
+    "layer": {
+      "kind": "global"
+    },
+    "origin": {
+      "file": "builtin",
+      "key": "runtime.drives"
+    }
+  },
+  "user_dirs": {
+    "value": {
+      "kind": "real-dirs"
+    },
+    "layer": {
+      "kind": "global"
+    },
+    "origin": {
+      "file": "builtin",
+      "key": "runtime.user_dirs"
+    }
+  },
+  "deadlines": {
+    "value": {
+      "first_window": 60000,
+      "early_exit": 20000,
+      "exit_grace": 10000,
+      "stop_graceful": 5000,
+      "stop_term": 3000,
+      "tool_default": 120000
+    },
+    "layer": {
+      "kind": "global"
+    },
+    "origin": {
+      "file": "builtin",
+      "key": "launch.deadlines"
+    }
+  },
+  "steam_launch": {
+    "value": "direct",
+    "layer": {
+      "kind": "global"
+    },
+    "origin": {
+      "file": "builtin",
+      "key": "steam.launch"
+    }
+  },
+  "export_launch": {
+    "value": "exec",
+    "layer": {
+      "kind": "global"
+    },
+    "origin": {
+      "file": "builtin",
+      "key": "export.launch"
+    }
+  },
+  "known_issues": [],
+  "tested": []
+}

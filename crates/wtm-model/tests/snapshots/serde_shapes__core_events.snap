@@ -1,0 +1,201 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: events
+---
+[
+  {
+    "type": "job",
+    "kind": "started",
+    "job": 7,
+    "jobKind": "installArtifact",
+    "label": "Installing runtime/sikarugir-11.0_1",
+    "title": "Installing Sikarugir 11.0 engine"
+  },
+  {
+    "type": "job",
+    "kind": "started",
+    "job": 8,
+    "jobKind": "steamInstall",
+    "label": "Install Steam app 588430",
+    "title": "Installing Fallout Shelter",
+    "game": "steam:588430"
+  },
+  {
+    "type": "job",
+    "kind": "progress",
+    "job": 7,
+    "done": 83661372,
+    "total": 167322744,
+    "unit": "bytes",
+    "phase": "fetch"
+  },
+  {
+    "type": "job",
+    "kind": "step",
+    "job": 7,
+    "step": 3,
+    "of": 8,
+    "label": "verify",
+    "title": "Checking files"
+  },
+  {
+    "type": "job",
+    "kind": "finished",
+    "job": 7,
+    "elapsed": 41200
+  },
+  {
+    "type": "job",
+    "kind": "failed",
+    "job": 8,
+    "error": {
+      "kind": "network",
+      "message": "Download failed",
+      "detail": "HTTP 503 from github.com",
+      "space": null
+    },
+    "retryable": true
+  },
+  {
+    "type": "job",
+    "kind": "cancelled",
+    "job": 9
+  },
+  {
+    "type": "job",
+    "kind": "interrupted",
+    "job": 10,
+    "error": {
+      "kind": "noSpace",
+      "message": "Not enough free space: 7.0 GiB needed, 2.0 GiB available",
+      "detail": null,
+      "space": {
+        "required": 7516192768,
+        "available": 2147483648
+      }
+    }
+  },
+  {
+    "type": "job",
+    "kind": "interrupted",
+    "job": 11,
+    "error": null,
+    "held": true
+  },
+  {
+    "type": "session",
+    "kind": "state",
+    "session": "01JBX5ZQ8W3T9V6K2M4N7P0R1S",
+    "game": "steam:588430",
+    "state": {
+      "state": "running",
+      "gameMode": "on"
+    }
+  },
+  {
+    "type": "session",
+    "kind": "gameMode",
+    "session": "01JBX5ZQ8W3T9V6K2M4N7P0R1S",
+    "gameMode": "paused"
+  },
+  {
+    "type": "session",
+    "kind": "fallbackAdvanced",
+    "session": "01JBX5ZQ8W3T9V6K2M4N7P0R1S",
+    "from": "dxmt-0.80",
+    "to": "dxvk-macos-1.10.3",
+    "reason": "no window within 60 s"
+  },
+  {
+    "type": "session",
+    "kind": "frame",
+    "session": "01JBX5ZQ8W3T9V6K2M4N7P0R1S",
+    "p50Milli": 8330,
+    "p99Milli": 8340
+  },
+  {
+    "type": "session",
+    "kind": "exited",
+    "session": "01JBX5ZQ8W3T9V6K2M4N7P0R1S",
+    "outcome": {
+      "kind": "crash",
+      "code": 5,
+      "signature": "disk-full"
+    }
+  },
+  {
+    "type": "session",
+    "kind": "concurrencyPrompt",
+    "running": [
+      "01JBX5ZQ8W3T9V6K2M4N7P0R1S"
+    ],
+    "runningTitles": [
+      "Fallout Shelter"
+    ],
+    "wanted": "steam:356670",
+    "wantedTitle": "Spooky's Jump Scare Mansion",
+    "limit": 1
+  },
+  {
+    "type": "library",
+    "kind": "changed",
+    "ids": [
+      "steam:588430"
+    ]
+  },
+  {
+    "type": "library",
+    "kind": "artReady",
+    "id": "steam:588430"
+  },
+  {
+    "type": "steam",
+    "kind": "qrChallenge",
+    "svg": "<svg/>",
+    "expiresInS": 30
+  },
+  {
+    "type": "steam",
+    "kind": "qrRotated"
+  },
+  {
+    "type": "steam",
+    "kind": "signedIn",
+    "persona": "Player One"
+  },
+  {
+    "type": "steam",
+    "kind": "clientState",
+    "state": "needsLogin"
+  },
+  {
+    "type": "steam",
+    "kind": "needsReauth"
+  },
+  {
+    "type": "artifact",
+    "kind": "installed",
+    "artifact": {
+      "id": "runtime/sikarugir-11.0_1",
+      "version": "11.0_1",
+      "sha256": "67e29fb3d74f363af39c69ba11f9b13a79812c5db07cf4748672658e4a200a0e"
+    }
+  },
+  {
+    "type": "artifact",
+    "kind": "removed",
+    "artifact": "renderer/dxmt-0.80"
+  },
+  {
+    "type": "artifact",
+    "kind": "integrityProblem",
+    "artifact": "renderer/dxmt-0.80",
+    "detail": "tree.sha256 mismatch: v0.80/x86_64-unix/winemetal.so"
+  },
+  {
+    "type": "notice",
+    "level": "warning",
+    "code": "leakedProcess",
+    "message": "Ended a leftover Windows process"
+  }
+]

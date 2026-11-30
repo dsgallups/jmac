@@ -1,0 +1,6 @@
+---
+source: crates/wtm-plan/tests/native_feel.rs
+expression: "shown(&wtm_plan::plan(&g).unwrap())"
+---
+renderer=wined3d-gl
+env WINE_D3D_CONFIG=renderer=gl ({"kind":"renderer","renderer":"wined3d-gl"})

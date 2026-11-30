@@ -1,0 +1,15 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=1
+session=01JC0000000000000000000001
+exe=/Users/fake/testapps/bin/crashtest.exe
+renderer=dxmt-0.80
+outcome=crash
+exit_code=-1073741819
+signature=unhandled-page-fault
+focus=cli
+game_mode=identified
+elapsed_ms=1310
+spawn_ms=212

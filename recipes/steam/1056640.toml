@@ -1,0 +1,23 @@
+# Imported from umu-protonfixes gamefixes-steam/1056640.py at 28a02c25 by
+# `cargo xtask recipes import-protonfixes` (BSD-2-Clause, see [sources] notice). Linux
+# and Proton fixes never ran on macOS, so this is a draft: it changes nothing until a
+# run tests it. To promote it, add that run's [[tested]] row and delete `draft = true`
+# (recipes/README.md). A re-import replaces this file only while it is a draft.
+schema = 1
+id = "phantasy-star-online-2"
+title = "Phantasy Star Online 2"
+license = "CC0-1.0"
+rev = 1
+draft = true
+rating = "untested"
+
+[match]
+steam_appids = [1056640]
+
+[env]
+WINE_NO_OPEN_FILE_SEARCH = "pso2_bin/data"
+
+[sources]
+protondb = "https://www.protondb.com/app/1056640"
+protonfixes = "gamefixes-steam/1056640.py@28a02c25e4b895131c9ebdeda411ec3646b38151"
+notice = "Derived from umu-protonfixes (BSD-2-Clause, Copyright (c) 2018, Chris Simons; licence text in docs/design/licences.md)"

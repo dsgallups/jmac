@@ -1,0 +1,23 @@
+// Icon groups: `1` is the application icon (the first group); `2` must never be chosen.
+1 ICON "app.ico"
+2 ICON "small.ico"
+
+1 VERSIONINFO
+FILEVERSION 5,3,2,0
+PRODUCTVERSION 5,3,2,0
+FILEOS 0x4
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "FileDescription", "wtm-pe scan fixture"
+      VALUE "FileVersion", "5.3.2.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

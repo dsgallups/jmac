@@ -1,0 +1,9 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+appid=3000001
+handler=steamac
+action=run
+launched=true

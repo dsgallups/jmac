@@ -1,0 +1,8 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+appid=588430
+bad_chunks=0
+refetched_bytes=0

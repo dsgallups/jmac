@@ -1,0 +1,11 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+game=local:00000000-0000-4000-8000-000000000002
+title=Super Game
+state=installed
+exe=/Users/fake/Library/Application Support/wintomac/prefixes/g-super-game-67e29fb3/pfx/drive_c/Program Files/Super Game/super-game.exe
+prefix=g-super-game-67e29fb3
+installer_kind=msi

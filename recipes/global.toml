@@ -1,0 +1,41 @@
+# The Global layer (ARCHITECTURE §14): the lowest layer of every launch. It mirrors
+# `EffectiveConfig::builtin_defaults()` in wtm-model value for value (wtm-compat's
+# `global_toml_mirrors_the_builtin_defaults` test keeps them equal), so every default shows
+# `recipes/global.toml#<key>` as its origin. Renderer chains are not set here: the Global chain is
+# the selection table, `catalog/selection.toml` (§10.2).
+schema = 1
+license = "CC0-1.0"
+
+[runtime]
+lane = "cx"                     # Sikarugir: DXMT, D3DMetal and msync need a CX lane (§8.2)
+sync = "msync"                  # fixed per prefix; "Compatibility sync" (server) is a new prefix (§11.4)
+retina = false                  # the built-in panel is seen as 1728x1117 (§11.4)
+dpi = 96
+advertise_avx = false
+needs_steam_client = false
+drives = "scoped"               # no z:, d: → the install dir (§9.4)
+user_dirs = []                  # real folders inside the prefix: no TCC prompts, no writes into ~
+
+[graphics]
+api_switch = []                 # engine profiles set the engine's own D3D11 switch
+vulkan_driver = "moltenvk"      # MoltenVK 1.4.2 (§8.3)
+experimental_ok = false         # experimental renderers are opt-in (§10.4)
+metalfx_spatial = false
+max_fps = 0                     # no cap: vsync paces at the panel's rate (§11.4)
+hud = false
+
+[input]
+option_is_alt = true            # Option → Alt on both sides
+command_is_ctrl = false         # Command untouched
+
+[winetricks]
+verbs = []
+
+[launch]
+args = []
+
+[steam]
+launch = "direct"               # spawn the shim in the Steam prefix: keeps Game Mode identity (§12.2)
+
+[export]
+launch = "exec"                 # wait for Game Mode identification, then exec() the loader (§15.6)

@@ -1,0 +1,52 @@
+# Godot Engine 4.7.2 (research 05 §4.2), the no-account benchmark harness: WP-3.6 pins the official
+# Windows binary (`Godot_v4.7.2-stable_win64.exe.zip`, MIT) and runs godot-benchmarks with
+# `--rendering-driver d3d12|vulkan -- --run-benchmarks --save-json` (D3D12 → D3DMetal if imported,
+# then Wine vkd3d; Vulkan → MoltenVK 1.4.2). The editor binary, which also runs projects, is
+# matched by name (both the GUI and the console build). A game exported from Godot is another exe
+# and gets the `godot` engine profile from the `.pck` beside it; this binary has none, so the
+# profile does not apply and this recipe restates its one value: Godot 4 has no Direct3D 11
+# driver, so the D3D12 row's engine-switch step has no switch to use (engines/godot.toml,
+# contract-changes WP-1.6 item 7). The [[tested]] rows are WP-3.6's benchmark runs
+# (contract-changes "WP-3.6" item 4); the rating is the Vulkan route's, the one that draws.
+schema = 1
+id = "godot"
+title = "Godot Engine 4"
+license = "CC0-1.0"
+rev = 2
+rating = "gold"
+
+[match]
+exe = ["Godot_v4.7.2-stable_win64.exe", "Godot_v4.7.2-stable_win64_console.exe"]
+
+[graphics]
+api_switch = []
+
+[launch]
+# `--headless --import` opens no window by design, and a cold import took 10-55 s (WP-3.6 item 7).
+first_window_timeout_s = 180
+
+[known_issues]
+notes = "The renderer comes from --rendering-driver: d3d12 (vkd3d, or D3DMetal if imported) or vulkan (MoltenVK). No Direct3D 11 driver."
+
+# WP-3.6's runs of godot-benchmarks (2026-11-03, contract-changes "WP-3.6" item 4), windowed
+# 1024x640, `--max-fps 60`, `rendering/culling/basic_cull`. godot-benchmarks reports frame times,
+# not frame rates, so no fps keys. Vulkan: draws (GPU 1.5-3.5 ms); a benchmark, not a game.
+[[tested]]
+date = 2026-11-03
+wintomac = "0.1.0"
+wine = "sikarugir-11.0_1"
+backend = "winevulkan"
+macos = "26.6.2"
+hw = "M4 Max"
+rating = "gold"
+
+# D3D12 on Wine vkd3d: Godot's DXIL shaders fail to build pipelines (`sm6_parser_read_bits`), so
+# about 610 draws are refused and nothing is drawn, though the run completes.
+[[tested]]
+date = 2026-11-03
+wintomac = "0.1.0"
+wine = "sikarugir-11.0_1"
+backend = "vkd3d-wine"
+macos = "26.6.2"
+hw = "M4 Max"
+rating = "borked"

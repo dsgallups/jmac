@@ -1,0 +1,28 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: step
+---
+{
+  "id": "vcrun2022-x64",
+  "exe": "D:\\_CommonRedist\\vcredist\\2022\\VC_redist.x64.exe",
+  "args": [
+    "/install",
+    "/quiet",
+    "/norestart"
+  ],
+  "done_if": [
+    {
+      "hive": "system",
+      "key": "Software\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64",
+      "value": "Installed",
+      "expect": {
+        "kind": "equals",
+        "data": {
+          "type": "dword",
+          "value": 1
+        }
+      }
+    }
+  ],
+  "deadline": 300000
+}

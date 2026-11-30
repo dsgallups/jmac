@@ -1,0 +1,49 @@
+[package]
+name = "wtm-sys"
+description = "the only crate with unsafe/FFI: spawn, qos, kqueue, procinfo, clonefile, renamex, notify, activity, activation, windows, screen lock, lsregister, codesign, keychain, gamecontroller, display, translocation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# No `[lints] workspace = true`: this is the one crate that may use `unsafe` (ARCHITECTURE §3.2).
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[dependencies]
+wtm-model.workspace = true
+thiserror.workspace = true
+
+# Framework dependencies of every pre-declared module (MILESTONES "Ownership rules"). WP-1.4
+# enables the classes and functions it binds; the Keychain, GameController and translocation
+# owners add theirs.
+[target.'cfg(target_os = "macos")'.dependencies]
+libc.workspace = true
+objc2.workspace = true
+block2.workspace = true
+# activity (NSProcessInfo); translocation (NSURL) adds its own
+objc2-foundation = { workspace = true, features = ["std", "NSObject", "NSProcessInfo", "NSString"] }
+# activation (NSApplication, NSRunningApplication); display (NSScreen: names, refresh range, EDR
+# headroom, safe-area insets; WP-4.2, M4 contracts F1)
+objc2-app-kit = { workspace = true, features = ["std", "libc", "NSApplication", "NSResponder", "NSRunningApplication", "NSScreen"] }
+# CF types for every C API below
+objc2-core-foundation = { workspace = true, features = ["std", "CFArray", "CFBase", "CFCGTypes", "CFData", "CFDictionary", "CFError", "CFNumber", "CFString", "CFURL"] }
+# windows (CGWindowList), display, screenlock (CGSession). WP-4.2's display probes need no further
+# feature on 0.3.2: `CGDisplayCopyDisplayMode`, `CGDisplayCopyAllDisplayModes` and `CGDisplayMode`'s
+# getters are in `CGDirectDisplay`, and `CGDisplayIsCaptured` in `CGDirectDisplay` + `libc`
+# (M4 contracts F1).
+objc2-core-graphics = { workspace = true, features = ["std", "libc", "CGDirectDisplay", "CGDisplayConfiguration", "CGError", "CGGeometry", "CGSession", "CGWindow"] }
+# codesign (SecStaticCode); keychain and translocation add theirs
+objc2-security = { workspace = true, features = ["std", "CSCommon", "SecBase", "SecCode", "SecStaticCode"] }
+# gamecontroller (WP-4.5, M4 contracts F1: the features parked wp/4.5-controllers-input names)
+objc2-game-controller = { workspace = true, features = ["std", "GCController", "GCDevice", "GCDeviceBattery"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+# examples/handoff_probe.rs (the attended-lite activation check) pumps AppKit events itself and
+# starts its target through LaunchServices (NSWorkspace), never by exec'ing an app's executable.
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+objc2-foundation = { workspace = true, features = ["std", "NSDate", "NSError", "NSRunLoop", "NSString", "NSURL"] }
+objc2-app-kit = { workspace = true, features = ["std", "libc", "block2", "NSApplication", "NSEvent", "NSResponder", "NSRunningApplication", "NSWorkspace"] }

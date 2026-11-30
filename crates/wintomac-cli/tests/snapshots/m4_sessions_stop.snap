@@ -1,0 +1,20 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(&out)
+---
+exit=0
+session=01JC0000000000000000000001
+stopped=true
+mode=graceful
+outcome=stopped_by_user
+focus=cli
+game_mode=not_eligible
+elapsed_ms=5020
+spawn_ms=212
+attempt=1
+attempts=2
+attempt[0].renderer=dxmt-0.80
+attempt[0].outcome=no_window
+attempt[1].renderer=dxvk-macos-1.10.3
+attempt[1].outcome=stopped_by_user
+fallback=dxmt-0.80->dxvk-macos-1.10.3

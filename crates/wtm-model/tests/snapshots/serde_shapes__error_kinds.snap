@@ -1,0 +1,17 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: kinds
+---
+[
+  "notFound",
+  "invalidInput",
+  "conflict",
+  "busy",
+  "needsUserAction",
+  "network",
+  "noSpace",
+  "integrity",
+  "unsupported",
+  "timeout",
+  "internal"
+]

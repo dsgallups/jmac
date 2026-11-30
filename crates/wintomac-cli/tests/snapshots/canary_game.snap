@@ -1,0 +1,18 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+runtime=runtime/sikarugir-11.0_1
+total=1
+passed=1
+failed=0
+unexpected=0
+case[0].id=d3d11tri-x64-dxmt-0.80
+case[0].renderer=dxmt-0.80
+case[0].verdict=pass
+case[0].expected=pass
+case[0].elapsed_ms=3400
+case[0].leaks=0
+probe.renderer=dxmt-0.80
+probe.verdict=pass

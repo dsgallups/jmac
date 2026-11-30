@@ -1,0 +1,36 @@
+WINE REGISTRY Version 2
+;; All keys relative to REGISTRY\\Machine
+#arch=win64
+;; Excerpt of a product template's system.reg (tmpl-67e29fb3-r2, Sikarugir 11.0_1, built 2026-11-03 by WP-1.7's r22 run): the keys catalog/redists.toml checks that exist there. Host paths and #time lines dropped.
+
+[Software\\Microsoft\\DirectX] 1793683060
+"InstalledVersion"=hex:00,00,00,09,00,00,00,00
+"Version"="4.09.00.0904"
+
+[Software\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64] 1793683053
+"Bld"=dword:00008681
+"Installed"=dword:00000001
+"Major"=dword:0000000e
+"Minor"=dword:0000002a
+"Rbld"=dword:00000000
+"Version"="14.42.34433.0"
+
+[Software\\Wow6432Node\\Microsoft\\DirectX] 1793683062
+"InstalledVersion"=hex:00,00,00,09,00,00,00,00
+"Version"="4.09.00.0904"
+
+[Software\\Wow6432Node\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64] 1793683060
+"Bld"=dword:00008681
+"Installed"=dword:00000001
+"Major"=dword:0000000e
+"Minor"=dword:0000002a
+"Rbld"=dword:00000000
+"Version"="14.42.34433.0"
+
+[Software\\Wow6432Node\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x86] 1793683060
+"Bld"=dword:00008681
+"Installed"=dword:00000001
+"Major"=dword:0000000e
+"Minor"=dword:0000002a
+"Rbld"=dword:00000000
+"Version"="14.42.34433.0"

@@ -1,0 +1,29 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+artifact=runtime/sikarugir-11.0_1
+removable=false
+total_bytes=167322744
+item[0].kind=artifact
+item[0].label=runtime/sikarugir-11.0_1
+item[0].size_bytes=167322744
+item[0].keep=false
+item[1].kind=template
+item[1].label=tmpl-67e29fb3-r1
+item[1].size_bytes=641728512
+item[1].keep=true
+item[2].kind=prefix
+item[2].label=steam-5f3c2a10-67e29fb3
+item[2].size_bytes=1918894080
+item[2].keep=true
+item[3].kind=prefix
+item[3].label=g-red-eclipse-2-67e29fb3
+item[3].size_bytes=42991616
+item[3].keep=true
+item[4].kind=prefix
+item[4].label=g-hello64-67e29fb3
+item[4].size_bytes=42991616
+item[4].keep=true
+blocker[0]=Used by 4 prefixes and templates

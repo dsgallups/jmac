@@ -1,0 +1,16 @@
+[package]
+name = "wintomac-stub"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+# Size experiment: parse the launch spec with serde + toml instead of the hand-rolled parser.
+toml-spec = ["dep:toml", "dep:serde"]
+
+[dependencies]
+toml = { version = "1.1.8", optional = true, default-features = false, features = ["parse", "serde"] }
+serde = { workspace = true, optional = true }

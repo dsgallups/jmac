@@ -1,0 +1,40 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: jobs
+---
+[
+  {
+    "state": "queued"
+  },
+  {
+    "state": "running",
+    "step": 2,
+    "of": 8,
+    "progress": {
+      "done": 1,
+      "total": 4,
+      "unit": "items",
+      "phase": "extract"
+    }
+  },
+  {
+    "state": "succeeded"
+  },
+  {
+    "state": "failed",
+    "error": {
+      "kind": "integrity",
+      "message": "sha256 mismatch",
+      "detail": null,
+      "space": null
+    },
+    "retryable": false
+  },
+  {
+    "state": "cancelled"
+  },
+  {
+    "state": "interrupted",
+    "error": null
+  }
+]

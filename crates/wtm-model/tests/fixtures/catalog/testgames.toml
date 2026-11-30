@@ -1,0 +1,2 @@
+# Test fixture (see runtimes.toml): empty in M0, like the product file.
+schema = 1

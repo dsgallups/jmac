@@ -1,0 +1,36 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+game=steam:588430
+prefix=steam-5f3c2a10-67e29fb3
+runtime=runtime/sikarugir-11.0_1
+lane=cx
+launch_model=direct-shim
+sync=msync
+chain[0]=wined3d-vk
+chain[0].layer=user
+chain[1]=dxmt-0.80
+chain[1].layer=recipe:588430@3
+chain[2]=dxvk-macos-1.10.3
+chain[2].layer=recipe:588430@3
+chain[2].vulkan_driver=moltenvk-1.4.2
+graphics.chain=dxmt-0.80,dxvk-macos-1.10.3,wined3d-vk
+graphics.chain.layer=recipe:588430@3
+graphics.chain.origin=recipes/steam/588430.toml#graphics
+runtime.id=runtime/sikarugir-11.0_1
+runtime.id.layer=global
+runtime.id.origin=catalog/runtimes.toml#runtime.onboarding
+runtime.sync=msync
+runtime.sync.layer=lane
+runtime.sync.origin=catalog/runtimes.toml#runtime.caps.msync
+runtime.retina=true
+runtime.retina.layer=engine:unity
+runtime.retina.origin=recipes/engines/unity.toml#runtime.retina
+steam.launch=direct
+steam.launch.layer=recipe:588430@3
+steam.launch.origin=recipes/steam/588430.toml#steam.launch
+rejected[0].renderer=d3dmetal
+rejected[0].reason=not_imported
+inputs_hash=1d98bd39e050844b1d98bd39e050844b1d98bd39e050844b1d98bd39e050844b

@@ -1,0 +1,13 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+file=recipes/steam/588430.toml
+new_file=false
+---
+[[tested]]
+rating = "gold"
+macos = "26.1"
+hw = "Mac16,1"
+renderer = "dxmt-0.80"

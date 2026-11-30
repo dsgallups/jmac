@@ -1,0 +1,13 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: e
+---
+{
+  "kind": "noSpace",
+  "message": "Not enough free space: 7.0 GiB needed, 2.0 GiB available",
+  "detail": null,
+  "space": {
+    "required": 7516192768,
+    "available": 2147483648
+  }
+}

@@ -1,0 +1,45 @@
+# Red Eclipse 2 (967460), an acceptance title (research 05 §4.1 #7): OpenGL 3.3, Tesseract,
+# 32- and 64-bit, 2 GB, no VAC. The OpenGL row (WineMetalGL 3.7.0 → Apple GL) applies; it is also
+# downloadable without an account and has a Linux build (research 05 §4.2, §4.3). M3 exit
+# criterion 2: it ships `steam_api` and `redeclipse.exe` imports it, so the scan says Steamworks,
+# but its source logs a failed `SteamAPI_InitFlat` and plays on (`src/engine/cdpi.cpp`), so rev 2
+# runs it without the client: its own Scoped game prefix (`d:` → the install dir, no `z:`), the
+# global default, which this recipe leaves alone (WP-3.3's R9 verdict decides whether it needs
+# `runtime.drives = "open"`). If PICS `oslist` includes macOS, the library prefers the Mac build
+# (§12.2 step 5); the demo picks the Windows build with the per-game source override, a user
+# setting rather than a recipe key. The rating is the M3 sitting's provisional verdict (the
+# [[tested]] row below).
+schema = 1
+id = "red-eclipse-2"
+title = "Red Eclipse 2"
+license = "CC0-1.0"
+rev = 2
+rating = "gold"
+
+[match]
+steam_appids = [967460]
+
+[runtime]
+# The scan's Steamworks would route it to the Steam prefix. The planner keeps `SteamAppId` for this
+# launch, so `SteamAPI_RestartAppIfNecessary` does not hand the game to Steam.
+needs_steam_client = false
+
+[known_issues]
+notes = "Ships Steamworks but plays without it: its own Scoped prefix, no Steam client needed. OpenGL 3.3 through WineMetalGL."
+
+# The user's verdict on the M3 sitting's run (2026-11-08, docs/ATTENDED_QUEUE.md row 20).
+# Text and icons perfect on winemetalgl. The macOS cursor stayed visible and frozen at the window
+# centre on first activation (hidden after a later re-activation): platinum once fixed.
+# Provisional: short sessions, trackpad and keyboard only.
+[[tested]]
+date = 2026-11-08
+wintomac = "0.1.0"
+wine = "sikarugir-11.0_1"
+backend = "winemetalgl-3.7.0"
+macos = "26.6.2"
+hw = "M4 Max"
+rating = "gold"
+
+[sources]
+protondb = "https://www.protondb.com/app/967460"
+pcgamingwiki = "https://www.pcgamingwiki.com/wiki/Red_Eclipse_2"

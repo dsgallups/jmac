@@ -1,0 +1,17 @@
+[package]
+name = "wtm-launchspec"
+description = "std-only frozen exec spec shared by the stub and the exporter"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+# std only at run time (ARCHITECTURE §3.2); the tests cross-check the TOML subset with the `toml`
+# crate and property-test the round trip.
+[dev-dependencies]
+toml.workspace = true
+proptest.workspace = true

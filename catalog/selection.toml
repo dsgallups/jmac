@@ -1,0 +1,123 @@
+# The per-API default chains of ARCHITECTURE §10.2 (from spike S02 §13). Owner after M0: Graphics
+# team (WP-0.5 seeded it).
+#
+# `chain` is the Stable-tier default, in order; the planner drops steps that fail the §10.4
+# filters (lane caps, bitness, `unix_arch`, `min_macos`, installed/installable, tier and licence
+# policy) and the self-healing loop (§10.5) walks what is left. `experimental` renderers are
+# opt-in, user-fetched and never auto-picked; `never` renderers are not offered for the row. A row
+# without `bitness` covers both. Engine profiles (`recipes/engines/*.toml`) override the D3D12
+# rows (§10.2), recipes override everything (§10.4).
+schema = 1
+
+# D3D12 x64: D3DMetal (if imported) → Wine vkd3d + MoltenVK 1.4.2 (FL 11_0, SM 6.0) → the
+# engine's own DX11 switch → the D3D11 chain.
+[[row]]
+api = "d3d12"
+bitness = "x64"
+chain = [
+    { step = "renderer", id = "d3dmetal", requires_import = true },
+    { step = "renderer", id = "vkd3d-wine", vulkan_driver = "moltenvk-1.4.2" },
+    { step = "engine-switch", to = "d3d11" },
+    { step = "api", api = "d3d11" },
+]
+experimental = ["vkd3d-proton-macos-4.8"]
+note = "Never VKD3D-Proton with Wine's dxgi (null-deref crash, S02 §5): vkd3d-proton-macos-4.8 links its own dxgi, d3d11 and d3d10core."
+
+# D3D12 x86: Wine vkd3d + MoltenVK 1.4.2 (1.4.0 fails D3D12CreateDevice) → the engine's DX11 switch
+# (then the D3D11 x86 chain).
+[[row]]
+api = "d3d12"
+bitness = "x86"
+chain = [
+    { step = "renderer", id = "vkd3d-wine", vulkan_driver = "moltenvk-1.4.2" },
+    { step = "engine-switch", to = "d3d11" },
+    { step = "api", api = "d3d11" },
+]
+never = ["d3dmetal", "vkd3d-proton-macos-4.8"]
+note = "D3DMetal is x64 only; VKD3D-Proton-MacOS has no i386 build."
+
+# D3D11 x64: DXMT 0.80 (FL 11_1) → DXVK-macOS 1.10.3 + MoltenVK 1.4.2 → D3DMetal (D3D11, if
+# imported).
+[[row]]
+api = "d3d11"
+bitness = "x64"
+chain = [
+    { step = "renderer", id = "dxmt-0.80" },
+    { step = "renderer", id = "dxvk-macos-1.10.3", vulkan_driver = "moltenvk-1.4.2" },
+    { step = "renderer", id = "d3dmetal", requires_import = true },
+]
+experimental = ["dxvk-3.1.1"]
+never = ["wined3d-gl", "wined3d-vk"]
+note = "wined3d stops at FL 9_3; DXMT needs a CX lane; DXVK 3.x needs geometryShader (the MoltenVK fork only)."
+
+# D3D11 x86: DXMT 0.80 → DXVK-macOS 1.10.3 (the Gcenx x32 set).
+[[row]]
+api = "d3d11"
+bitness = "x86"
+chain = [
+    { step = "renderer", id = "dxmt-0.80" },
+    { step = "renderer", id = "dxvk-macos-1.10.3", vulkan_driver = "moltenvk-1.4.2" },
+]
+experimental = ["dxvk-3.1.1"]
+never = ["wined3d-gl", "wined3d-vk"]
+note = "wined3d stops at FL 9_3; dappermint's bundled x32 DXVK fails (S02 §7)."
+
+# D3D10 (both bitnesses): as D3D10/11 in §10.2, without D3DMetal (D3D11 only).
+[[row]]
+api = "d3d10"
+chain = [
+    { step = "renderer", id = "dxmt-0.80" },
+    { step = "renderer", id = "dxvk-macos-1.10.3", vulkan_driver = "moltenvk-1.4.2" },
+]
+experimental = ["dxvk-3.1.1"]
+never = ["wined3d-gl", "wined3d-vk"]
+
+# D3D9 / 9Ex (x64, x86, fixed-function): wined3d-GL → wined3d-Vulkan + MoltenVK 1.4.2 (CCR-0R.2-2).
+[[row]]
+api = "d3d9"
+chain = [
+    { step = "renderer", id = "wined3d-gl" },
+    { step = "renderer", id = "wined3d-vk", vulkan_driver = "moltenvk-1.4.2" },
+]
+experimental = ["dxvk-3.1.1"]
+note = "WP-0R.2: vs_2_0 draws nothing on wined3d-VK, fixed-function draws, wined3d-GL draws both, so GL is first (CCR-0R.2-2, decided at M1 kickoff); wined3d-VK stays reachable as step 2 and through recipes. d9vk runs only on the MoltenVK fork and has no catalog renderer yet (CCR-0.5-1)."
+
+# D3D8: wined3d-GL → wined3d-Vulkan (CCR-0R.2-2).
+[[row]]
+api = "d3d8"
+chain = [
+    { step = "renderer", id = "wined3d-gl" },
+    { step = "renderer", id = "wined3d-vk", vulkan_driver = "moltenvk-1.4.2" },
+]
+note = "WP-0R.2: fixed-function, pre-transformed and ps.1.1 draw on wined3d-VK, vs.1.1 draws nothing; wined3d-GL draws all, so GL is first (CCR-0R.2-2)."
+
+# D3D7 and older 3D: as D3D8.
+[[row]]
+api = "d3d7"
+chain = [
+    { step = "renderer", id = "wined3d-gl" },
+    { step = "renderer", id = "wined3d-vk", vulkan_driver = "moltenvk-1.4.2" },
+]
+
+# DirectDraw 2D: cnc-ddraw (32-bit PE) → wined3d-GL.
+[[row]]
+api = "ddraw"
+chain = [
+    { step = "renderer", id = "cnc-ddraw-7.1.0.0" },
+    { step = "renderer", id = "wined3d-gl" },
+]
+
+# OpenGL, any version: WineMetalGL 3.9.0 (GL 4.6, Metal-paced) → Apple GL (≤ 4.1).
+[[row]]
+api = "opengl"
+chain = [
+    { step = "renderer", id = "winemetalgl-3.9.0" },
+    { step = "renderer", id = "apple-gl" },
+]
+note = "Never Apple GL above 4.1 (ERROR_INVALID_VERSION_ARB); on Sikarugir Apple GL takes only legacy or forward-compatible contexts."
+
+# Vulkan: winevulkan + MoltenVK 1.4.2.
+[[row]]
+api = "vulkan"
+chain = [{ step = "renderer", id = "winevulkan", vulkan_driver = "moltenvk-1.4.2" }]
+note = "Experimental: the MoltenVK fork 1.4.3 (winevulkan's second driver candidate). Never MoltenVK 1.4.0 for x86 (the 1.4.2 ICD is always set) or KosmicKrisp on x86_64 lanes (arm64-only)."

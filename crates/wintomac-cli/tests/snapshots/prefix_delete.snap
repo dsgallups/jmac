@@ -1,0 +1,8 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+prefix=g-hello64-67e29fb3
+action=delete
+kept_saves=false

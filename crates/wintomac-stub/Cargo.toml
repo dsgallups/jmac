@@ -1,0 +1,21 @@
+[package]
+name = "wintomac-stub"
+description = "std-only exec stub inside exported .apps; depends only on wtm-launchspec"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Not `[lints] workspace = true`: this std-only binary cannot depend on wtm-sys, so it confines its
+# FFI to exactly one reviewed module (`src/ffi.rs`, the only `#[allow(unsafe_code)]`); everything
+# else is denied. `cargo xtask check` asserts this shape.
+[lints.rust]
+unsafe_code = "deny"
+
+[[bin]]
+name = "wintomac-stub"
+path = "src/main.rs"
+
+[dependencies]
+wtm-launchspec.workspace = true

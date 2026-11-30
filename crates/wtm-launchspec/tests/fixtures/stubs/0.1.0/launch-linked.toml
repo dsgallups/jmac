@@ -1,0 +1,8 @@
+# wintomac launch spec (wtm-launchspec): written by the exporter, read by wintomac-stub.
+launchspec_version = 1
+stub_reads = [1]
+kind = "linked"
+
+[linked]
+game_id = "steam:588430"
+cli = "/Users/u/Library/Application Support/wintomac/bin/wintomac-cli"

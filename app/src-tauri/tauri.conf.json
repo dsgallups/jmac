@@ -1,0 +1,102 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "jmac",
+  "identifier": "io.github.dsgallups.jmac",
+  "build": {
+    "frontendDist": "../build",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build:sidecars && npm run build",
+    "runner": "../scripts/tauri-cargo.sh",
+    "removeUnusedCommands": true
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "jmac",
+        "width": 1100,
+        "height": 720,
+        "minWidth": 760,
+        "minHeight": 480,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": {
+          "x": 20,
+          "y": 24
+        },
+        "transparent": true,
+        "windowEffects": {
+          "effects": [
+            "sidebar"
+          ],
+          "state": "followsWindowActiveState"
+        }
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self' wtm: ipc: http://ipc.localhost",
+        "img-src": "'self' wtm: data:",
+        "style-src": "'self'",
+        "object-src": "'none'",
+        "base-uri": "'none'",
+        "form-action": "'none'"
+      },
+      "devCsp": {
+        "default-src": "'self' wtm: ipc: http://ipc.localhost ws://localhost:5173",
+        "img-src": "'self' wtm: data:",
+        "style-src": "'self' 'unsafe-inline'",
+        "object-src": "'none'",
+        "base-uri": "'none'",
+        "form-action": "'none'"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns"
+    ],
+    "category": "Game",
+    "copyright": "GPL-3.0-or-later",
+    "license": "GPL-3.0-or-later",
+    "shortDescription": "Play Windows games on your Mac",
+    "resources": {
+      "resources/testapps/bin/": "testapps/bin/",
+      "resources/testapps/media/": "testapps/media/",
+      "resources/THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt",
+      "../../LICENSE": "LICENSE"
+    },
+    "externalBin": [
+      "binaries/wintomac-stub",
+      "binaries/wtm-dyld-exec"
+    ],
+    "macOS": {
+      "files": {
+        "Helpers/jmac-rosetta.app": "binaries/jmac-rosetta.app"
+      },
+      "signingIdentity": "-",
+      "hardenedRuntime": false,
+      "minimumSystemVersion": "15.0",
+      "infoPlist": "./Info.plist"
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "wintomac"
+        ]
+      }
+    }
+  }
+}

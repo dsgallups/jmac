@@ -1,0 +1,6 @@
+target/
+node_modules/
+app/build/
+app/.svelte-kit/
+app/src-tauri/gen/
+app/src-tauri/binaries/wintomac-stub-*

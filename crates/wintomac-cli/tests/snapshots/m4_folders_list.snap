@@ -1,0 +1,23 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+count=3
+library_folder[0].id=default
+library_folder[0].display=/Users/fake/Library/Application Support/wintomac/steam/library
+library_folder[0].drive=s
+library_folder[0].connected=true
+library_folder[0].apps=2
+library_folder[0].free_bytes=85899345920
+library_folder[1].id=lf-2
+library_folder[1].display=/Volumes/Games/SteamLibrary
+library_folder[1].drive=t
+library_folder[1].connected=true
+library_folder[1].apps=3
+library_folder[1].free_bytes=442381631488
+library_folder[2].id=lf-3
+library_folder[2].display=/Volumes/Backup/SteamLibrary
+library_folder[2].drive=u
+library_folder[2].connected=false
+library_folder[2].apps=1

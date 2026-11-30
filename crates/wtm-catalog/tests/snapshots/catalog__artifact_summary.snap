@@ -1,0 +1,55 @@
+---
+source: crates/wtm-catalog/tests/catalog.rs
+expression: "lines.join(\"\\n\")"
+---
+runtime/sikarugir-11.0_1 11.0_1 sha8=67e29fb3 size=167322744 unpacked=766115662 UpstreamDigest onboarding=true redistributable=false
+runtime/gcenx-wine-devel-11.21 11.21 sha8=9909b486 size=225612636 unpacked=1030425629 UpstreamDigest onboarding=true redistributable=true
+runtime/dappermint-winecx-gptk-4.8.1 4.8.1 sha8=e8b23baf size=458712088 unpacked=1336828258 UpstreamDigest onboarding=false redistributable=false
+renderer/dxmt-0.80 0.80 sha8=8f260e36 size=18681669 unpacked=53303976 UpstreamDigest onboarding=true redistributable=true user_fetched=false
+renderer/dxvk-macos-1.10.3-repack-builtin 1.10.3-20230507-repack sha8=810b1e5c size=2785833 unpacked=8384233 UpstreamDigest onboarding=true redistributable=true user_fetched=false
+renderer/dxvk-macos-1.10.3-20230507 1.10.3-20230507 sha8=f67d99d0 size=7077450 unpacked=21161929 Tofu onboarding=true redistributable=true user_fetched=false
+renderer/dxvk-macos-1.10.3-repack 1.10.3-20230507-repack sha8=acd1520a size=2793443 unpacked=8399553 Tofu onboarding=false redistributable=true user_fetched=false
+renderer/moltenvk-1.4.2 1.4.2 sha8=f95765a6 size=59563008 unpacked=59496527 UpstreamDigest onboarding=true redistributable=true user_fetched=false
+renderer/winemetalgl-3.9.0 3.9.0 sha8=1c17a7f4 size=9345471 unpacked=80966848 UpstreamDigest onboarding=true redistributable=true user_fetched=false
+renderer/cnc-ddraw-7.1.0.0 7.1.0.0 sha8=0b13ab89 size=2688079 unpacked=5758144 Tofu onboarding=true redistributable=true user_fetched=false
+renderer/vkd3d-proton-macos-4.8-x86_64 4.8 sha8=f4370bbb size=3378247 unpacked=16615651 UpstreamDigest onboarding=false redistributable=false user_fetched=true
+renderer/vkd3d-proton-macos-4.8-arm64 4.8 sha8=f74d2c5e size=4764033 unpacked=22591946 UpstreamDigest onboarding=false redistributable=false user_fetched=true
+renderer/vkd3d-proton-macos-4.8-moltenvk 4.8 sha8=d50daa98 size=16471311 unpacked=73457062 UpstreamDigest onboarding=false redistributable=false user_fetched=true
+renderer/dxvk-3.1.1 3.1.1 sha8=40565b4a size=18041512 unpacked=45666444 UpstreamDigest onboarding=false redistributable=false user_fetched=true
+renderer/dxvk-3.1 3.1 sha8=30f9cc32 size=18056721 unpacked=45703308 UpstreamDigest onboarding=false redistributable=false user_fetched=true
+renderer/kosmickrisp-sdk-1.4.363.0 1.4.363.0 sha8=163431e0 size=396088200 unpacked=455507069 PublishedChecksumFile onboarding=false redistributable=false user_fetched=true
+component/steamsetup-20240520 20240520 sha8=7d365453 size=2380800 unpacked=2380800 Tofu onboarding=true redistributable=false user_fetched=false
+component/depotdownloader-3.4.0 3.4.0 sha8=60e80c7c size=32245964 unpacked=85803916 Tofu onboarding=false redistributable=true user_fetched=false
+component/winetricks-20260125 20260125 sha8=431f82fc size=830687 unpacked=830687 Tofu onboarding=false redistributable=true user_fetched=false
+component/wt-d3dcompiler-47-x86 20260125 sha8=2ad0d498 size=3657992 unpacked=3657992 Tofu onboarding=false redistributable=false user_fetched=false
+component/wt-d3dcompiler-47-x64 20260125 sha8=4432bbd1 size=4346120 unpacked=4346120 Tofu onboarding=false redistributable=false user_fetched=false
+component/wt-openal 20260125 sha8=d165bcb7 size=590434 unpacked=590434 Tofu onboarding=false redistributable=false user_fetched=false
+component/wt-physx-9.23.1019 20260125 sha8=9b42b84e size=29417888 unpacked=29417888 Tofu onboarding=false redistributable=false user_fetched=false
+component/wt-vcrun2005-x86 20260125 sha8=8648c5fc size=2710520 unpacked=2710520 Tofu onboarding=false redistributable=false user_fetched=false
+component/wt-vcrun2005-x64 20260125 sha8=4487570b size=3179000 unpacked=3179000 Tofu onboarding=false redistributable=false user_fetched=false
+component/wt-vcrun2008-x86 20260125 sha8=8742bcbf size=4483040 unpacked=4483040 Tofu onboarding=false redistributable=false user_fetched=false
+component/wt-vcrun2008-x64 20260125 sha8=c5e273a4 size=5211080 unpacked=5211080 Tofu onboarding=false redistributable=false user_fetched=false
+component/wt-vcrun2010-x86 20260125 sha8=31d32fa3 size=5076456 unpacked=5076456 Tofu onboarding=false redistributable=false user_fetched=false
+component/wt-vcrun2010-x64 20260125 sha8=2fddbc3a size=5677032 unpacked=5677032 Tofu onboarding=false redistributable=false user_fetched=false
+component/wt-vcrun2012-x86 20260125 sha8=b924ad80 size=6554576 unpacked=6554576 Tofu onboarding=false redistributable=false user_fetched=false
+component/wt-vcrun2012-x64 20260125 sha8=681be3e5 size=7186992 unpacked=7186992 Tofu onboarding=false redistributable=false user_fetched=false
+component/wt-vcrun2013-x86 20260125 sha8=89f4e593 size=6510544 unpacked=6510544 Tofu onboarding=false redistributable=false user_fetched=false
+component/wt-vcrun2013-x64 20260125 sha8=20e2645b size=7201032 unpacked=7201032 Tofu onboarding=false redistributable=false user_fetched=false
+component/protondb-reports-20261101 20261101 sha8=1b32ce9a size=72586929 unpacked=72586929 Tofu onboarding=false redistributable=true user_fetched=false
+component/umu-protonfixes-28a02c25 28a02c25e4b895131c9ebdeda411ec3646b38151 sha8=2f9098ad size=104814 unpacked=319641 Tofu onboarding=false redistributable=true user_fetched=false
+component/areweanticheatyet-20261024 20261024 sha8=0efecbb1 size=469570 unpacked=469570 Tofu onboarding=false redistributable=true user_fetched=false
+renderer dxmt-0.80 Overlay Stable artifact=renderer/dxmt-0.80
+renderer dxvk-macos-1.10.3 Overlay Stable artifact=renderer/dxvk-macos-1.10.3-repack-builtin
+renderer dxvk-macos-1.10.3-native Overlay Stable artifact=renderer/dxvk-macos-1.10.3-20230507
+renderer moltenvk-1.4.2 VulkanDriver Stable artifact=renderer/moltenvk-1.4.2
+renderer wined3d-vk Builtin Stable artifact=-
+renderer wined3d-gl Builtin Stable artifact=-
+renderer vkd3d-wine Builtin Stable artifact=-
+renderer winevulkan Builtin Stable artifact=-
+renderer winemetalgl-3.9.0 GlModule Stable artifact=renderer/winemetalgl-3.9.0
+renderer apple-gl Builtin Stable artifact=-
+renderer cnc-ddraw-7.1.0.0 Overlay Stable artifact=renderer/cnc-ddraw-7.1.0.0
+renderer d3dmetal Imported UserImported artifact=-
+renderer vkd3d-proton-macos-4.8 Overlay Experimental artifact=renderer/vkd3d-proton-macos-4.8-x86_64
+renderer moltenvk-fork-1.4.3 VulkanDriver Experimental artifact=renderer/vkd3d-proton-macos-4.8-moltenvk
+renderer dxvk-3.1.1 Overlay Experimental artifact=renderer/dxvk-3.1.1

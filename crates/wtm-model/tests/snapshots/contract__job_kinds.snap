@@ -1,0 +1,177 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: kinds
+---
+[
+  {
+    "kind": "install-artifact",
+    "args": "runtime/sikarugir-11.0_1"
+  },
+  {
+    "kind": "import-local",
+    "args": "/Users/test/Library/Application Support/wintomac-dev/downloads"
+  },
+  {
+    "kind": "build-template",
+    "args": {
+      "id": "runtime/sikarugir-11.0_1",
+      "version": "11.0_1",
+      "sha256": "67e29fb3d74f363af39c69ba11f9b13a79812c5db07cf4748672658e4a200a0e"
+    }
+  },
+  {
+    "kind": "migrate-prefix",
+    "args": [
+      "g-xonotic-67e29fb3",
+      {
+        "kind": "in-place-upgrade",
+        "to": {
+          "id": "runtime/sikarugir-11.0_1",
+          "version": "11.0_1",
+          "sha256": "67e29fb3d74f363af39c69ba11f9b13a79812c5db07cf4748672658e4a200a0e"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "steam-install",
+    "args": 588430
+  },
+  {
+    "kind": "steam-adopt",
+    "args": "/Volumes/Games/SteamLibrary"
+  },
+  {
+    "kind": "install-redists",
+    "args": "local:0f8fad5b-d9cb-469f-a165-70867728950e"
+  },
+  {
+    "kind": "steam-provision-client"
+  },
+  {
+    "kind": "steam-repair-client",
+    "args": {
+      "rebuild": true
+    }
+  },
+  {
+    "kind": "reset-prefix",
+    "args": [
+      "g-xonotic-67e29fb3",
+      "keep-saves"
+    ]
+  },
+  {
+    "kind": "migrate-saves",
+    "args": {
+      "from": "g-xonotic-67e29fb3",
+      "to": "steam-1a2b3c4d-67e29fb3"
+    }
+  },
+  {
+    "kind": "export",
+    "args": [
+      "local:0f8fad5b-d9cb-469f-a165-70867728950e",
+      {
+        "mode": "standalone",
+        "include_game_files": true,
+        "dest": null,
+        "d3dmetal_this_mac": false
+      }
+    ]
+  },
+  {
+    "kind": "onboard"
+  },
+  {
+    "kind": "run-canaries",
+    "args": {
+      "kind": "matrix",
+      "runtime": "runtime/sikarugir-11.0_1",
+      "renderer": null
+    }
+  },
+  {
+    "kind": "build-diag-bundle",
+    "args": {
+      "kind": "game",
+      "game": "local:0f8fad5b-d9cb-469f-a165-70867728950e"
+    }
+  },
+  {
+    "kind": "bench",
+    "args": {
+      "target": {
+        "kind": "suite",
+        "suite": "no-account"
+      },
+      "runs": 3
+    }
+  },
+  {
+    "kind": "storage-purge",
+    "args": {
+      "targets": [
+        "archives",
+        "logs"
+      ]
+    }
+  },
+  {
+    "kind": "uninstall",
+    "args": {
+      "keep_games": true,
+      "keep_exports": true
+    }
+  },
+  {
+    "kind": "snapshot-prefix",
+    "args": "g-xonotic-67e29fb3"
+  },
+  {
+    "kind": "rollback-prefix",
+    "args": [
+      "g-xonotic-67e29fb3",
+      "20261102T090001Z"
+    ]
+  },
+  {
+    "kind": "delete-prefix",
+    "args": {
+      "prefix": "g-xonotic-67e29fb3",
+      "keep_saves": true
+    }
+  },
+  {
+    "kind": "create-scratch-prefix",
+    "args": {
+      "name": "dxdiag",
+      "runtime": "runtime/sikarugir-11.0_1"
+    }
+  },
+  {
+    "kind": "remove-game",
+    "args": {
+      "game": "local:0f8fad5b-d9cb-469f-a165-70867728950e",
+      "delete_files": false
+    }
+  },
+  {
+    "kind": "run-installer",
+    "args": "/Users/test/Downloads/gog_setup.exe"
+  },
+  {
+    "kind": "steam-uninstall",
+    "args": {
+      "appid": 588430,
+      "delete_files": true
+    }
+  },
+  {
+    "kind": "repair-export",
+    "args": "io.github.dsgallups.jmac.game.xonotic"
+  },
+  {
+    "kind": "verify-all"
+  }
+]

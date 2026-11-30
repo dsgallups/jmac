@@ -1,0 +1,31 @@
+# Xonotic 0.8.6 (WP-4.4's no-account suite; M4 exit criterion 8's WineMetalGL row): DarkPlaces on
+# SDL and OpenGL. Its exe also names d3d9.dll and vulkan-1.dll, and the planner tries D3D9 before
+# OpenGL, so without this it plans wined3d-GL. Matched by its exe name (local games have no store
+# id). Added by Core at the WP-4.4 merge (contract-changes "M4: WP-4.4" R14), with the renderer
+# moved to WineMetalGL 3.9.0 (the U8 bump). The [[tested]] row is the user's verdict on the M4
+# sitting's Play from the app (below).
+schema = 1
+id = "xonotic"
+title = "Xonotic"
+license = "CC0-1.0"
+rev = 1
+rating = "silver"
+
+[match]
+exe = ["xonotic.exe"]
+
+[graphics]
+opengl = ["winemetalgl-3.9.0"]
+
+# The user's verdict on the M4 sitting's run (2026-11-22, docs/ATTENDED_QUEUE.md rows 58 and 60):
+# the first Play from the app, on a scratch root (session 1795377998918-000, 15:06:38;
+# focus=frontmost, Game Mode on, stopped_by_user). M4 exit 8's WineMetalGL row. No frame rates:
+# this Play measured none, and the bench figures come from other runs.
+[[tested]]
+date = 2026-11-22
+wintomac = "0.1.0"
+wine = "sikarugir-11.0_1"
+backend = "winemetalgl-3.9.0"
+macos = "26.6.2"
+hw = "M4 Max"
+rating = "silver"

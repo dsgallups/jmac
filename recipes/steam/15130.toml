@@ -1,0 +1,34 @@
+# Imported from umu-protonfixes gamefixes-steam/15130.py at 28a02c25 by
+# `cargo xtask recipes import-protonfixes` (BSD-2-Clause, see [sources] notice). Linux
+# and Proton fixes never ran on macOS, so this is a draft: it changes nothing until a
+# run tests it. To promote it, add that run's [[tested]] row and delete `draft = true`
+# (recipes/README.md). A re-import replaces this file only while it is a draft.
+# protonfixes says: Installs dsound d3dx9 arial d3dcompiler_47
+# TODO(protonfixes): util.protontricks("dsound"): `dsound` is not on the macOS allowlist (d3dcompiler_47, openal, physx, vcrun2005, vcrun2008, vcrun2010, vcrun2012, vcrun2013)
+# TODO(protonfixes): util.protontricks("d3dx9"): `d3dx9` needs cabextract or 7z, which macOS does not ship and wintomac does not bundle yet
+# TODO(protonfixes): util.protontricks("arial"): `arial` needs cabextract or 7z, which macOS does not ship and wintomac does not bundle yet
+# TODO(protonfixes): util.regedit_add("HKLM\\Software\\Wow6432Node\\Ubisoft"): creates a key without a value, or a value that is not a literal
+schema = 1
+id = "beyond-good-and-evil"
+title = "Beyond Good and Evil"
+license = "CC0-1.0"
+rev = 1
+draft = true
+rating = "untested"
+
+[match]
+steam_appids = [15130]
+
+[winetricks]
+verbs = ["d3dcompiler_47"]
+
+[[registry]]
+key = "HKLM\\Software\\Wow6432Node\\Ubisoft\\Beyond Good & Evil"
+name = "InstallLanguage"
+type = "dword"
+value = "1"
+
+[sources]
+protondb = "https://www.protondb.com/app/15130"
+protonfixes = "gamefixes-steam/15130.py@28a02c25e4b895131c9ebdeda411ec3646b38151"
+notice = "Derived from umu-protonfixes (BSD-2-Clause, Copyright (c) 2018, Chris Simons; licence text in docs/design/licences.md)"

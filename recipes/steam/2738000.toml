@@ -1,0 +1,30 @@
+# FINAL FANTASY XVI DEMO (2738000), the alternative acceptance title (research 05 §4.1 #8): a
+# non-Unreal Direct3D 12 title, x64, 20 GB, used if the Wukong tool's Denuvo is a problem. M4 exit
+# 8's D3DMetal title; the rating is the user's verdict on the M4 sitting's run (the [[tested]] row
+# below).
+schema = 1
+id = "final-fantasy-xvi-demo"
+title = "FINAL FANTASY XVI DEMO"
+license = "CC0-1.0"
+rev = 1
+rating = "bronze"
+
+[match]
+steam_appids = [2738000]
+
+# The user's verdict on the M4 sitting's run (2026-11-22, docs/ATTENDED_QUEUE.md rows 57 and 60):
+# the app's Play (session 1795382347256-000, 16:19:07, about 10 minutes; focus=frontmost, Game
+# Mode on, clean_exit). D3DMetal is the user's GPTK import 4.0b3. The run had the user's own
+# settings "Ray tracing (D3DMetal)" and "MetalFX upscaling" switched on (the user layer, not this
+# recipe); no row field holds the import version or those settings.
+[[tested]]
+date = 2026-11-22
+wintomac = "0.1.0"
+wine = "sikarugir-11.0_1"
+backend = "d3dmetal"
+macos = "26.6.2"
+hw = "M4 Max"
+rating = "bronze"
+
+[sources]
+protondb = "https://www.protondb.com/app/2738000"

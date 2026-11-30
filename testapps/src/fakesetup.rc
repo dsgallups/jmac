@@ -1,0 +1,32 @@
+/* fakesetup's version resource: what an Inno Setup installer's says, including the comment Inno
+ * writes into every setup.exe ("This installation was built with Inno Setup."). See fakesetup.c. */
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEFLAGSMASK 0x3f
+FILEFLAGS 0
+FILEOS VOS__WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "000004B0"
+        BEGIN
+            VALUE "Comments", "This installation was built with Inno Setup."
+            VALUE "CompanyName", "wintomac test apps"
+            VALUE "FileDescription", "Fake Game Setup"
+            VALUE "FileVersion", "1.0"
+            VALUE "LegalCopyright", "GPL-3.0-or-later (wintomac testapps)"
+            VALUE "OriginalFileName", ""
+            VALUE "ProductName", "Fake Game"
+            VALUE "ProductVersion", "1.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0000, 1200
+    END
+END

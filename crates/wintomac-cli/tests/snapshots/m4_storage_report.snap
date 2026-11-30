@@ -1,0 +1,50 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+free_bytes=85899345920
+reserve_bytes=5368709120
+artifacts_bytes=1300234240
+archives_bytes=325058560
+caches_bytes=100663296
+logs_bytes=12582912
+games=6
+game[0].id=steam:588430
+game[0].title=Fallout Shelter
+game[0].files_bytes=851443712
+game[0].prefix_bytes=42991616
+game[0].snapshots_bytes=4194304
+game[1].id=steam:967460
+game[1].title=Red Eclipse 2
+game[1].files_bytes=851443712
+game[1].prefix_bytes=42991616
+game[1].snapshots_bytes=4194304
+game[2].id=steam:3000002
+game[2].title=Fake Launcher Game
+game[2].files_bytes=851443712
+game[2].prefix_bytes=42991616
+game[2].snapshots_bytes=4194304
+game[3].id=local:00000000-0000-4000-8000-000000000001
+game[3].title=hello64
+game[3].files_bytes=851443712
+game[3].prefix_bytes=42991616
+game[3].snapshots_bytes=4194304
+game[4].id=steam:3000003
+game[4].title=Fake Exhausted Game
+game[4].files_bytes=851443712
+game[4].prefix_bytes=42991616
+game[4].snapshots_bytes=4194304
+game[5].id=steam:3000004
+game[5].title=Fake Anti-Cheat Game
+game[5].files_bytes=851443712
+game[5].prefix_bytes=42991616
+game[5].snapshots_bytes=4194304
+volume[0].mount=fake:volume/Macintosh HD
+volume[0].free_bytes=85899345920
+volume[0].total_bytes=1067299373056
+volume[0].data_root=true
+volume[1].mount=fake:volume/Games
+volume[1].free_bytes=442381631488
+volume[1].total_bytes=2000381018112
+volume[1].data_root=false

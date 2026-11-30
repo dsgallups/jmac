@@ -1,0 +1,18 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: crash
+---
+{
+  "schema": 2,
+  "session": "01JBX5ZQ8W3T9V6K2M4N7P0R1S",
+  "prefix": "steam-1a2b3c4d-67e29fb3",
+  "plan_inputs_hash": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+  "outcome": "crash",
+  "exit_code": 5,
+  "signature": "disk-full",
+  "focus": "locked",
+  "game_mode": "not_eligible",
+  "elapsed_ms": 3800,
+  "spawn_ms": 350,
+  "leaks": 0
+}

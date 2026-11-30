@@ -1,0 +1,8 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+game=steam:588430
+emitted=/Users/fake/launch.json
+inputs_hash=5dd91687d672f4915dd91687d672f4915dd91687d672f4915dd91687d672f491

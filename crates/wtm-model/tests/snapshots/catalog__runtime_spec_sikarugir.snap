@@ -1,0 +1,92 @@
+---
+source: crates/wtm-model/tests/catalog.rs
+expression: sik
+---
+{
+  "artifact": {
+    "id": "runtime/sikarugir-11.0_1",
+    "version": "11.0_1",
+    "sha256": "67e29fb3d74f363af39c69ba11f9b13a79812c5db07cf4748672658e4a200a0e"
+  },
+  "lane": "cx",
+  "flavor": {
+    "kind": "crossover-derived",
+    "cx": "26"
+  },
+  "translator": {
+    "kind": "rosetta2"
+  },
+  "unix_arch": "x86_64",
+  "layout": {
+    "root": "wswine.bundle",
+    "bin": "bin",
+    "loader": "lib/wine/x86_64-unix/wine",
+    "ntdll": "lib/wine/x86_64-unix/ntdll.so",
+    "wineserver": "bin/wineserver",
+    "lib_wine": "lib/wine"
+  },
+  "caps": {
+    "msync": true,
+    "cx_prepend_vars": [
+      "DXMT",
+      "DXVK",
+      "D9VK",
+      "D3DMETAL",
+      "CNCD"
+    ],
+    "macdrv_functions": true,
+    "winebus": [
+      "sdl2",
+      "iohid"
+    ],
+    "gl_core_requires_forward_compat": true,
+    "gstreamer": "yes",
+    "self_contained": false,
+    "wow64_wined3d_stable": true,
+    "webhelper_in_process_gpu": true
+  },
+  "quirks": [
+    {
+      "key": "SikarugirAppWine11",
+      "value": "1",
+      "op": "set"
+    }
+  ],
+  "requires": [
+    {
+      "role": "dylib-provider",
+      "artifact": "runtime/gcenx-wine-devel-11.21",
+      "subpath": "Wine Devel.app/Contents/Resources/wine/lib",
+      "extra_subpaths": [
+        "Wine Devel.app/Contents/Resources/wine/lib/GStreamer.framework/Libraries"
+      ],
+      "env": "DYLD_FALLBACK_LIBRARY_PATH",
+      "append": [
+        "/usr/lib"
+      ],
+      "must_reach": [
+        "wine",
+        "wineserver"
+      ]
+    }
+  ],
+  "vulkan": {
+    "hosting": "loader",
+    "icd_required": true
+  },
+  "min_macos": "15.0",
+  "provenance": {
+    "urls": [
+      "https://github.com/Sikarugir-App/Engines/releases/download/v1.0/WS12WineSikarugir11.0_1.tar.xz"
+    ],
+    "verification": "upstream-digest",
+    "first_seen": null,
+    "licence": "LGPL-2.1-or-later",
+    "source": {
+      "status": "missing",
+      "note": "built from Gcenx wine-private (S03); corresponding source not located (research 01 §8)"
+    },
+    "redistributable": false
+  },
+  "requires_entitlement": null
+}

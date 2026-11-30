@@ -1,0 +1,28 @@
+[package]
+name = "wtm-diag"
+description = "doctor checks, canary runner, diag bundle, redaction"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+wtm-model.workspace = true
+wtm-store.workspace = true
+wtm-catalog.workspace = true
+wtm-sys.workspace = true
+wtm-supervisor.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+thiserror.workspace = true
+# The diagnostics bundle (`$DATA/diag/bundles/<ts>.zip`, WP-4.4, M4 contracts F5): the workspace's
+# zip 9.2.1 (not steamroom's zip 8) with the deflate codec wtm-fetch already uses.
+zip = { workspace = true, features = ["deflate-flate2"] }
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,10 @@
+# Test fixture (see runtimes.toml).
+schema = 1
+
+[[launcher]]
+id = "ea-app"
+name = "EA app"
+files = ["__Installer/Touchup.exe", "EAAntiCheat*"]
+pics_keys = ["config/launch/*/executable=Link2EA*"]
+badge = "Needs EA app"
+explanation = "This game needs the EA app, which jmac does not support yet."

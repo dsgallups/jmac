@@ -1,0 +1,14 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: p
+---
+{
+  "pid": 4242,
+  "pgid": 4242,
+  "start_time": 1793578287000000,
+  "wineserver": {
+    "pid": 4200,
+    "start_time": 1793578286500000
+  },
+  "log": "/Users/test/Library/Application Support/wintomac-dev/home/logs/sessions/xonotic/20261101-221500/wine.log"
+}

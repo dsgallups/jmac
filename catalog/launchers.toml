@@ -1,0 +1,72 @@
+# Third-party launchers (ARCHITECTURE §6, §10.1, §14, R23). Owner: Steam team (WP-4.6).
+#
+# The markers come from research 4.6-R (`docs/design/m4/research/4.6-launchers.md` §2). Each line
+# says how sure it is: [V] verified in the source named, [I] inferred, [M] measured here. The
+# SteamDB FileDetectionRuleSets regexes (MIT, 243cf74) are adapted as file names; PCGamingWiki
+# data (CC BY-NC-SA) was used only as a cross-check and nothing here is derived from it.
+#
+# How they are matched (`wtm_pe::markers`, M4 contracts A13):
+#   files            anchored paths relative to the install dir (`*` never crosses `/`)
+#   file_names       a file name at any depth (case-insensitive, `*` wildcards)
+#   pics_keys        case-insensitive substrings of the PICS launch entry's executable and
+#                    arguments (the library caches every owned title's entries at refresh)
+#   not_if_pics_args negative markers: one in the launch entry vetoes this launcher whatever
+#                    else matched (the library also vetoes a launcher an installed scan found)
+#   installers       the launcher's own installers: `installscript.vdf` processes and the scan's
+#                    redistributables report them as `launcher:<id>`, never `unknown:<file>`
+schema = 1
+
+[[launcher]]
+id = "ea-app"
+name = "EA app"
+# [V] Proton steam_helper/steam.c:528-541 @bc89621 and SKIF app_record.cpp:42,68: EA titles'
+# Steam launch entry is a protocol URL, never an exe. Primary marker: `__Installer/` can outlive
+# the client requirement in older EA titles, so it is not one.
+pics_keys = ["link2ea://", "steam2ea://"]
+# [V rule, I path] SteamDB `EA_App` (`__Installer/Origin/redist/internal/EAappInstaller.exe`).
+file_names = ["EAappInstaller.exe"]
+installers = ["EAappInstaller.exe"]
+badge = "Needs EA app"
+explanation = "This game needs the EA app, which jmac does not support yet."
+
+[[launcher]]
+id = "ubisoft-connect"
+name = "Ubisoft Connect"
+# [V rule] SteamDB `Ubisoft` installers; [V] uplay_r1 loaders (Bottles eagle.py:106,
+# HandheldCompanion UbisoftConnect.cs:32-37); [I] upc_r2_loader64.dll, the R2 API (seen beside
+# Far Cry 6 and Star Wars Outlaws in mod sources; confirm with a real manifest). No PICS key:
+# `uplay://` is a user launch option, unproven in Steam builds [U].
+file_names = [
+  "UplayInstaller.exe",
+  "UbisoftConnectInstaller.exe",
+  "uplay_r1_loader.dll",
+  "uplay_r1_loader64.dll",
+  "upc_r2_loader64.dll",
+]
+installers = ["UplayInstaller.exe", "UbisoftConnectInstaller.exe"]
+# [V article, U primary] "Ubisoft Connect Services" titles (since 2026-09-08, first Prince of
+# Persia: The Lost Crown) run with these arguments and need only a Ubisoft account.
+not_if_pics_args = ["-upc_ucs_mode", "-uplay_steam_mode"]
+badge = "Needs Ubisoft Connect"
+explanation = "This game needs Ubisoft Connect, which jmac does not support yet."
+
+[[launcher]]
+id = "rockstar"
+name = "Rockstar Games Launcher"
+# [V rule, I path] SteamDB `Rockstar` (`Redistributables/Rockstar-Games-Launcher.exe`).
+file_names = ["Rockstar-Games-Launcher.exe"]
+installers = ["Rockstar-Games-Launcher.exe"]
+# [V, old] RDR2's Steam launch executable (Proton issue #3291, 2020); [I] GTA V's.
+pics_keys = ["PlayRDR2.exe", "PlayGTAV.exe"]
+badge = "Needs Rockstar Games Launcher"
+explanation = "This game needs the Rockstar Games Launcher, which jmac does not support yet."
+
+[[launcher]]
+id = "battle-net"
+name = "Battle.net"
+# [V] No Steam marker exists: Blizzard titles on Steam need a Battle.net *account*, not the app
+# (PCGW's Diablo IV and Overwatch 2 rows; SteamDB has no rule). Kept for the run-time signature
+# (`Battle.net.exe`, signatures.toml) and non-Steam installs; expect no Steam title in
+# `--filter needs-launcher` for this id.
+badge = "Needs Battle.net"
+explanation = "This game needs Battle.net, which jmac does not support yet."

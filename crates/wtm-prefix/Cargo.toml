@@ -1,0 +1,37 @@
+[package]
+name = "wtm-prefix"
+description = "prefix clone, fixups, PrefixOp reconcile, hive editor, snapshots, drives, user dirs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Turns on `fail` failpoints for the T2 chaos tests (`cargo nextest run -p wtm-it --features failpoints`).
+# The owning WP adds `"dep:fail", "fail/failpoints"` once it places failpoints.
+failpoints = []
+
+[dependencies]
+wtm-model.workspace = true
+wtm-runtime.workspace = true
+wtm-store.workspace = true
+wtm-sys.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+toml.workspace = true
+sha2.workspace = true
+# Timers for the canary loop and spawn_blocking for tree copies (ARCHITECTURE §3.3 "Async").
+tokio = { workspace = true, features = ["rt", "time"] }
+# fcntl(F_GETLK) on Wine's server-dir lock (is a wineserver serving the prefix?), flock(2) on
+# the prefix lock, kill(pid, 0) for a dead template builder's leftovers; safe wrappers, so the
+# crate stays `forbid(unsafe_code)`.
+nix = { workspace = true, features = ["fs", "signal", "process"] }
+
+[dev-dependencies]
+wtm-testkit.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt", "macros", "time"] }

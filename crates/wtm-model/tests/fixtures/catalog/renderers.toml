@@ -1,0 +1,175 @@
+# Test fixture (see runtimes.toml).
+schema = 1
+
+[[artifact]]
+id = "renderer/dxmt-0.80"
+version = "0.80"
+onboarding = true
+unix_arch = "x86_64"
+archive = { format = "tar.gz", size = 18681669, sha256 = "8f260e36b5739e68f3bad613381441385c4dc7b85b78ba8de653d5a6a264529d", urls = ["https://github.com/3Shain/dxmt/releases/download/v0.80/dxmt-v0.80-builtin.tar.gz"], verification = "upstream-digest" }
+provenance = { licence = "MIT", redistributable = true, source = { status = "published", urls = ["https://github.com/3Shain/dxmt/tree/v0.80"] } }
+
+[[artifact]]
+id = "renderer/dxvk-macos-1.10.3-repack-builtin"
+version = "1.10.3-20230507-repack"
+onboarding = true
+archive = { format = "tar.gz", size = 2785833, sha256 = "810b1e5caf8ce975b784fae866a130ad23fa0ea233b0e5609cbc4a45f3ef6f00", urls = ["https://github.com/Gcenx/DXVK-macOS/releases/download/v1.10.3-20230507-repack/dxvk-macOS-async-v1.10.3-20230507-repack-builtin.tar.gz"], verification = "upstream-digest" }
+provenance = { licence = "Zlib", redistributable = true, source = { status = "published", urls = ["https://github.com/Gcenx/DXVK-macOS"] } }
+
+[[artifact]]
+id = "renderer/dxvk-macos-1.10.3-20230507"
+version = "1.10.3-20230507"
+onboarding = true
+archive = { format = "tar.gz", size = 7077450, sha256 = "f67d99d0a8eeedd7d406b283a3df9f939b5965acb00efcb33d0c6235c195a516", urls = ["https://github.com/Gcenx/DXVK-macOS/releases/download/v1.10.3-20230507/dxvk-macOS-async-v1.10.3-20230507.tar.gz"], verification = "tofu", first_seen = "2026-11-01" }
+provenance = { licence = "Zlib", redistributable = true, source = { status = "published", urls = ["https://github.com/Gcenx/DXVK-macOS"] } }
+
+[[artifact]]
+id = "renderer/moltenvk-1.4.2"
+version = "1.4.2"
+onboarding = true
+archive = { format = "tar", size = 59563008, sha256 = "f95765a6229cb7b915990a2890ce12ebe36a730b021545d3d52ae69ce4c4024e", urls = ["https://github.com/KhronosGroup/MoltenVK/releases/download/v1.4.2/MoltenVK-macos.tar"], verification = "upstream-digest" }
+provenance = { licence = "Apache-2.0", redistributable = true, source = { status = "published", urls = ["https://github.com/KhronosGroup/MoltenVK/tree/v1.4.2"] } }
+
+[[artifact]]
+id = "renderer/winemetalgl-3.7.0"
+version = "3.7.0"
+onboarding = true
+unix_arch = "x86_64"
+archive = { format = "tar.gz", size = 9344044, sha256 = "7eaaf6d5525494a855ff368d6ce15b753fd213b7d16254f0eddd45b166eac2af", urls = ["https://github.com/metalsharp/WineMetalGL/releases/download/winemetalgl-3.7.0/winemetalgl-3.7.0-x86_64.tar.gz"], verification = "upstream-digest" }
+provenance = { licence = "LGPL-3.0-or-later", redistributable = true, source = { status = "published", urls = ["https://github.com/metalsharp/WineMetalGL"] } }
+
+[[artifact]]
+id = "renderer/cnc-ddraw-7.1.0.0"
+version = "7.1.0.0"
+onboarding = true
+archive = { format = "zip", size = 2688079, sha256 = "0b13ab89a64c9918189b1dadd449ef6ed3cb3b7b19cabd96d8adbd95505bb908", urls = ["https://github.com/FunkyFr3sh/cnc-ddraw/releases/download/v7.1.0.0/cnc-ddraw.zip"], verification = "tofu", first_seen = "2026-11-01" }
+provenance = { licence = "MIT", redistributable = true, source = { status = "published", urls = ["https://github.com/FunkyFr3sh/cnc-ddraw"] } }
+
+[[artifact]]
+id = "renderer/vkd3d-proton-macos-4.8-x86_64"
+version = "4.8"
+unix_arch = "x86_64"
+archive = { format = "tar.zst", size = 3378247, sha256 = "f4370bbb5017c65e3a9df8717725ee3d6a6b43afd32a8ab300bd34388713d3b2", urls = ["https://github.com/metalsharp/VKD3D-Proton-MacOS/releases/download/v4.8/vkd3d-proton-v4.8-x86_64.tar.zst"], verification = "upstream-digest" }
+provenance = { licence = "AGPL-3.0-or-later", redistributable = false, user_fetched = true, source = { status = "published", urls = ["https://github.com/metalsharp/VKD3D-Proton-MacOS"] } }
+
+[[renderer]]
+id = "dxmt-0.80"
+kind = "overlay"
+artifact = "renderer/dxmt-0.80"
+apis = ["d3d10", "d3d11"]
+bitness = ["x64", "x86"]
+unix_arch = "x86_64"
+needs = { macdrv_functions = true }
+tier = "stable"
+pe_flavours = { builtin = { x64 = "v0.80/x86_64-windows", x86 = "v0.80/i386-windows" } }
+strategies = [{ when = { cx_prepend = "DXMT" }, strategy = { kind = "env-prepend", var = "DXMT", dir = "v0.80" } }]
+dll_overrides = { d3d11 = "b", dxgi = "b", d3d10core = "b" }
+signatures = ["dxmt-device-error"]
+
+[[renderer]]
+id = "dxvk-macos-1.10.3"
+kind = "overlay"
+artifact = "renderer/dxvk-macos-1.10.3-repack-builtin"
+apis = ["d3d10", "d3d11"]
+bitness = ["x64", "x86"]
+tier = "stable"
+vulkan_driver = { candidates = ["moltenvk-1.4.2"] }
+strategies = [{ when = { cx_prepend = "DXVK" }, strategy = { kind = "env-prepend", var = "DXVK", dir = "dxvk-macOS-async-v1.10.3-20230507-repack-builtin" } }]
+dll_overrides = { d3d11 = "b", d3d10core = "b" }
+signatures = ["dxvk-init-failed"]
+
+[[renderer]]
+id = "moltenvk-1.4.2"
+kind = "vulkan-driver"
+artifact = "renderer/moltenvk-1.4.2"
+tier = "stable"
+icd = "MoltenVK/MoltenVK/dynamic/dylib/macOS/MoltenVK_icd.json"
+
+[[renderer]]
+id = "wined3d-vk"
+kind = "builtin"
+apis = ["d3d9", "d3d8", "d3d7"]
+bitness = ["x64", "x86"]
+tier = "stable"
+vulkan_driver = { candidates = ["moltenvk-1.4.2"] }
+strategies = [{ strategy = { kind = "env-only" } }]
+env = [{ key = "WINE_D3D_CONFIG", value = "renderer=vulkan" }]
+
+[[renderer]]
+id = "wined3d-gl"
+kind = "builtin"
+apis = ["d3d9", "d3d8", "d3d7", "ddraw"]
+bitness = ["x64", "x86"]
+tier = "stable"
+strategies = [{ strategy = { kind = "env-only" } }]
+env = [{ key = "WINE_D3D_CONFIG", value = "renderer=gl" }]
+
+[[renderer]]
+id = "vkd3d-wine"
+kind = "builtin"
+apis = ["d3d12"]
+bitness = ["x64", "x86"]
+tier = "stable"
+vulkan_driver = { candidates = ["moltenvk-1.4.2"] }
+strategies = [{ strategy = { kind = "env-only" } }]
+
+[[renderer]]
+id = "winevulkan"
+kind = "builtin"
+apis = ["vulkan"]
+bitness = ["x64", "x86"]
+tier = "stable"
+vulkan_driver = { candidates = ["moltenvk-1.4.2"] }
+strategies = [{ strategy = { kind = "env-only" } }]
+
+[[renderer]]
+id = "winemetalgl-3.7.0"
+kind = "gl-module"
+artifact = "renderer/winemetalgl-3.7.0"
+apis = ["opengl"]
+bitness = ["x64", "x86"]
+unix_arch = "x86_64"
+tier = "stable"
+strategies = [{ strategy = { kind = "add-only-path", dir = "winemetalgl-3.7.0-x86_64/module" } }]
+
+[[renderer]]
+id = "apple-gl"
+kind = "builtin"
+apis = ["opengl"]
+bitness = ["x64", "x86"]
+tier = "stable"
+strategies = [{ strategy = { kind = "env-only" } }]
+
+[[renderer]]
+id = "cnc-ddraw-7.1.0.0"
+kind = "overlay"
+artifact = "renderer/cnc-ddraw-7.1.0.0"
+apis = ["ddraw"]
+bitness = ["x86"]
+tier = "stable"
+strategies = [{ strategy = { kind = "prefix-link", links = [{ name = "ddraw", arch = "x86", file = "ddraw.dll" }], overrides = { ddraw = "n,b" } } }]
+
+[[renderer]]
+id = "vkd3d-proton-macos-4.8"
+kind = "overlay"
+artifact = "renderer/vkd3d-proton-macos-4.8-x86_64"
+apis = ["d3d12"]
+bitness = ["x64"]
+unix_arch = "x86_64"
+tier = "experimental"
+pe_flavours = { native = { x64 = "vkd3d-proton-v4.8-x86_64/x86_64-windows" } }
+strategies = [{ strategy = { kind = "prefix-link", links = [{ name = "d3d12", arch = "x64", file = "vkd3d-proton-v4.8-x86_64/x86_64-windows/d3d12.dll" }, { name = "d3d12core", arch = "x64", file = "vkd3d-proton-v4.8-x86_64/x86_64-windows/d3d12core.dll" }, { name = "dxgi", arch = "x64", file = "vkd3d-proton-v4.8-x86_64/x86_64-windows/dxgi.dll" }, { name = "d3d11", arch = "x64", file = "vkd3d-proton-v4.8-x86_64/x86_64-windows/d3d11.dll" }, { name = "d3d10core", arch = "x64", file = "vkd3d-proton-v4.8-x86_64/x86_64-windows/d3d10core.dll" }], overrides = { d3d12 = "n,b", d3d12core = "n,b", dxgi = "n,b", d3d11 = "n,b", d3d10core = "n,b" } } }]
+
+[[renderer]]
+id = "d3dmetal"
+kind = "imported"
+apis = ["d3d12", "d3d11"]
+bitness = ["x64"]
+unix_arch = "x86_64"
+tier = "user-imported"
+needs = { macdrv_functions = true }
+strategies = [
+    { when = { cx_prepend = "D3DMETAL" }, strategy = { kind = "env-prepend", var = "D3DMETAL", dir = "redist/lib/wine" } },
+    { strategy = { kind = "runtime-clone", mutations = [{ kind = "link", dest = "lib/external/libd3dshared.dylib", source = "redist/lib/external/libd3dshared.dylib" }] } },
+]
+dll_overrides = { d3d12 = "b", d3d12core = "b", d3d11 = "b", d3d10 = "b", dxgi = "b" }

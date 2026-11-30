@@ -1,0 +1,19 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: rec
+---
+{
+  "schema": 2,
+  "session": "01JBX5ZQ8W3T9V6K2M4N7P0R1S",
+  "game": "steam:588430",
+  "prefix": "steam-1a2b3c4d-67e29fb3",
+  "renderer": "dxmt-0.80",
+  "plan_inputs_hash": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+  "outcome": "clean_exit",
+  "exit_code": 0,
+  "focus": "cli",
+  "game_mode": "identified",
+  "elapsed_ms": 3800,
+  "spawn_ms": 350,
+  "leaks": 0
+}

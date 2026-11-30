@@ -1,0 +1,47 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: g
+---
+{
+  "id": "steam:588430",
+  "title": "Fallout Shelter",
+  "sources": [
+    {
+      "kind": "steam",
+      "appid": 588430,
+      "account": {
+        "steam_id": "76561197960287930"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "windows",
+      "arches": [
+        "x86_64"
+      ],
+      "drm": {
+        "kind": "steamworks"
+      }
+    },
+    {
+      "platform": "macos",
+      "arches": [
+        "arm64",
+        "x86_64"
+      ],
+      "drm": {
+        "kind": "steamworks"
+      }
+    }
+  ],
+  "install": null,
+  "preference": {
+    "order": [
+      "macos",
+      "windows",
+      "linux"
+    ],
+    "overridden": false
+  }
+}

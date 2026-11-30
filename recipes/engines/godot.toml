@@ -1,0 +1,13 @@
+# Godot 4. Godot picks its renderer with `--rendering-driver d3d12|vulkan|opengl3` and has no
+# Direct3D 11 driver, so the D3D12 row's engine switch (whose target is D3D11, §10.2) does not
+# apply: the profile sets no switch, and a D3D12 Godot title takes the table's D3D12 chain
+# (D3DMetal if imported → Wine vkd3d). Switching a Godot title to Vulkan needs a switch target per
+# engine in the selection table (filed for WP-3.9 in docs/design/contract-changes.md, WP-1.6).
+schema = 1
+engine = "godot"
+title = "Godot"
+license = "CC0-1.0"
+rev = 1
+
+[graphics]
+api_switch = []

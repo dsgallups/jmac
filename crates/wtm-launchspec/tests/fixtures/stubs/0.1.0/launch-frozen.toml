@@ -1,0 +1,21 @@
+# wintomac launch spec (wtm-launchspec): written by the exporter, read by wintomac-stub.
+launchspec_version = 1
+stub_reads = [1]
+kind = "frozen"
+
+[exec]
+exe = "${BUNDLE}/Contents/MacOS/wine"
+args = ["D:\\redeclipse.exe", "-glserr"]
+cwd = "${HOME}/Library/Application Support/wintomac-exports/io.github.dsgallups.wintomac.game.red-eclipse-2/prefix/drive_c"
+launch = "exec"
+wineserver = "${BUNDLE}/Contents/Resources/wine/bin/wineserver"
+log_dir = "${HOME}/Library/Application Support/wintomac-exports/io.github.dsgallups.wintomac.game.red-eclipse-2/logs"
+
+[exec.env]
+"HOME" = "${HOME}"
+"PATH" = "/rt/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+"WINEPREFIX" = "/Users/u/Library/Application Support/wintomac/prefixes/steam-local-67e29fb3/pfx"
+"WINEDLLOVERRIDES" = "winemenubuilder.exe=d;winedbg.exe=d;d3d11,dxgi=n,b"
+"WINEMSYNC" = "1"
+"DYLD_FALLBACK_LIBRARY_PATH" = "/rt/wine/lib:/usr/lib"
+"SteamAppId" = "588430"

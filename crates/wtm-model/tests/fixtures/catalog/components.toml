@@ -1,0 +1,17 @@
+# Test fixture (see runtimes.toml).
+schema = 1
+
+[[component]]
+id = "component/steamsetup-20240520"
+version = "20240520"
+entry = "SteamSetup.exe"
+archive = { format = "file", size = 2380800, sha256 = "7d3654531c32d941b8cae81c4137fc542172bfa9635f169cb392f245a0a12bcb", urls = ["https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe"], verification = "tofu", first_seen = "2026-11-01" }
+provenance = { licence = "LicenseRef-Valve-Steam-Subscriber-Agreement", redistributable = false, source = { status = "missing", note = "proprietary Valve installer" } }
+
+[[component]]
+id = "component/depotdownloader-3.4.0"
+version = "3.4.0"
+entry = "DepotDownloader"
+unix_arch = "arm64"
+archive = { format = "zip", size = 32245964, sha256 = "60e80c7c496f3f9a079cd3c62036b35d088c27bc0149baf38f009eb57a52f6a5", urls = ["https://github.com/SteamRE/DepotDownloader/releases/download/DepotDownloader_3.4.0/DepotDownloader-macos-arm64.zip"], verification = "tofu", first_seen = "2026-11-01" }
+provenance = { licence = "GPL-2.0-only", redistributable = true, source = { status = "published", urls = ["https://github.com/SteamRE/DepotDownloader/tree/DepotDownloader_3.4.0"] } }

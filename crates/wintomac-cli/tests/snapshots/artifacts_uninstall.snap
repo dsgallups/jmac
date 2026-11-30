@@ -1,0 +1,8 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+artifact=renderer/winemetalgl-3.9.0
+removed=true
+freed_bytes=9345471

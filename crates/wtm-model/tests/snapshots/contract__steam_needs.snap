@@ -1,0 +1,10 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: needs
+---
+{
+  "appid": 588430,
+  "gate": true,
+  "launch": "direct",
+  "cloud": "via-api"
+}

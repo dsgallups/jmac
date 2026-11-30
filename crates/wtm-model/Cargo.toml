@@ -1,0 +1,38 @@
+[package]
+name = "wtm-model"
+description = "pure contracts: ids, domain types, catalog types, seam traits, errors. No tokio runtime, no I/O"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Derives specta::Type on IPC-facing types (no Tauri dependency). `Bytes`, `Millis` and `Count`
+# cross as `specta_typescript::Number`, so the feature also pulls specta-typescript (which depends
+# only on specta).
+specta = ["dep:specta", "dep:specta-typescript"]
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+async-trait.workspace = true
+# `SteamId::acct8` (sha256 of the SteamID64; pure: no I/O, as in wtm-plan).
+sha2.workspace = true
+# `CancellationToken` for `JobCx`/`SessionIo` only: tokio-util's default features are empty, so
+# this pulls tokio with `sync` and nothing else (no runtime; ARCHITECTURE §3.2, `cargo xtask check`).
+tokio-util.workspace = true
+specta = { workspace = true, optional = true }
+specta-typescript = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde_json.workspace = true
+toml.workspace = true
+insta = { workspace = true, features = ["json"] }
+proptest.workspace = true
+# The serde-aware specta formatter that tauri-specta rc.26 uses for `bindings.ts` (exact pin in
+# [workspace.dependencies], moved only with the specta triple).
+specta-serde.workspace = true

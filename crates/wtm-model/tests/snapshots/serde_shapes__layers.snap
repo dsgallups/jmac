@@ -1,0 +1,33 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: layers
+---
+[
+  {
+    "kind": "global"
+  },
+  {
+    "kind": "lane"
+  },
+  {
+    "kind": "engine",
+    "value": "unity"
+  },
+  {
+    "kind": "recipe",
+    "value": {
+      "id": "fallout-shelter",
+      "rev": "3"
+    }
+  },
+  {
+    "kind": "variant",
+    "value": 1
+  },
+  {
+    "kind": "learned"
+  },
+  {
+    "kind": "user"
+  }
+]

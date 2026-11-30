@@ -1,0 +1,283 @@
+# Failure signatures (ARCHITECTURE §7.6, §10.5). Owner after M0: Supervisor team (WP-0.5 seeded
+# it; WP-1.5 owns it from M1).
+#
+# A signature matches a log line when the line contains any of its `contains` strings
+# (case-sensitive). When several match, the class order of §10.5 decides (`SignaturesFile::
+# first_match`): drm, launcher, disk-full, cpu, then renderer, crash, msync, steam-client, expected.
+# So a DRM, launcher or disk-full cause is ruled out before a renderer may advance the chain.
+#
+# Labels: [M …] measured in a spike or M0-R run; [S] a static string read from the shipped binary;
+# [I] inferred, not seen yet (the owner confirms or replaces it).
+schema = 1
+
+# --- DRM: SteamNotReady, never a renderer advance (§7.6, §10.5) ---
+
+[[signature]]
+id = "steam-api-init-failed"
+class = "drm"
+source = "wine-log"
+contains = ["SteamAPI_Init failed", "[S_API FAIL]", "SteamAPI_Init() failed"]
+note = "Steamworks could not reach a running client [I: §10.5; checked in M2, WP-2.3]. `SteamAPI_Init() failed` alone (no `[S_API FAIL]` on its line) is the common form (WP-3.2 item 12; WP-4.4a's `drmexit --plain`)"
+
+[[signature]]
+id = "steam-restart-app"
+class = "drm"
+source = "wine-log"
+contains = ["SteamAPI_RestartAppIfNecessary"]
+note = "The game asked Steam to relaunch it; an early exit after this line is SteamNotReady [I: §10.5]"
+
+# --- Launcher hand-off: LauncherHandoff / NeedsLauncher(<launchers.toml id>) (§10.5) ---
+# Executable names of the four launchers §10.1 names. Detection before launch is wtm-pe's
+# (launchers.toml markers, WP-4.6); these catch a hand-off at run time. All [I].
+
+[[signature]]
+id = "ea-app-handoff"
+class = "launcher"
+source = "wine-log"
+contains = ["EADesktop.exe", "Link2EA"]
+launcher = "ea-app"
+
+[[signature]]
+id = "ubisoft-connect-handoff"
+class = "launcher"
+source = "wine-log"
+contains = ["UbisoftConnect.exe", "upc.exe"]
+launcher = "ubisoft-connect"
+
+[[signature]]
+id = "rockstar-handoff"
+class = "launcher"
+source = "wine-log"
+contains = ["RockstarService.exe", "Rockstar Games Launcher"]
+launcher = "rockstar"
+
+[[signature]]
+id = "battle-net-handoff"
+class = "launcher"
+source = "wine-log"
+contains = ["Battle.net.exe"]
+launcher = "battle-net"
+
+# --- Disk full: Crash{disk-full}, never a renderer advance (§7.6) ---
+
+[[signature]]
+id = "disk-full"
+class = "disk-full"
+source = "wine-log"
+contains = ["No space left on device", "ERROR_DISK_FULL", "STATUS_DISK_FULL", "There is not enough space on the disk"]
+note = "ENOSPC from the Unix side, the Windows error names and ERROR_DISK_FULL's system message [I]"
+
+# --- CPU: one retry with ROSETTA_ADVERTISE_AVX=1 (§10.5) ---
+
+[[signature]]
+id = "illegal-instruction"
+class = "cpu"
+source = "wine-log"
+contains = ["EXCEPTION_ILLEGAL_INSTRUCTION", "Unhandled illegal instruction"]
+
+# --- Renderer: may advance the chain on probation (§10.5) ---
+
+[[signature]]
+id = "dxvk-init-failed"
+class = "renderer"
+source = "wine-log"
+contains = ["Failed to initialize DXVK", "Device does not support required feature"]
+renderers = ["dxvk-macos-1.10.3", "dxvk-macos-1.10.3-native", "dxvk-3.1.1"]
+note = "[M S02 §4: `err:   Failed to initialize DXVK.` from DXVK 3.1.1 on stock MoltenVK]; the feature line is DXVK 3.x's [S]"
+
+[[signature]]
+id = "dxvk-device-failed"
+class = "renderer"
+source = "wine-log"
+contains = ["D3D11CoreCreateDevice: Failed to create D3D11 device", "D3D11InternalCreateDevice: Failed to create D3D11 device", "DxvkAdapter: Failed to create device"]
+renderers = ["dxvk-macos-1.10.3", "dxvk-macos-1.10.3-native", "dxvk-3.1.1"]
+note = "[S] DXVK-macOS 1.10.3 and DXVK 3.1.1 d3d11.dll"
+
+[[signature]]
+id = "dxvk-error"
+class = "renderer"
+source = "wine-log"
+contains = ["dxvk::DxvkError"]
+renderers = ["dxvk-macos-1.10.3", "dxvk-macos-1.10.3-native", "dxvk-3.1.1"]
+note = "DXVK aborts (rc 3) when the Vulkan device lacks a required feature [M S02 §4]"
+
+[[signature]]
+id = "dxmt-device-error"
+class = "renderer"
+source = "wine-log"
+contains = ["Failed to create D3DKMT device", "Failed to create metal view", "CreateSwapChain: failed to get IMTLDXGIDevice"]
+renderers = ["dxmt-0.80"]
+note = "[S] DXMT v0.80 d3d11.dll; `Failed to create metal view` means the Wine lacks the symbols DXMT needs"
+
+[[signature]]
+id = "d3d11-create-device-efail"
+class = "renderer"
+source = "wine-log"
+contains = ["D3D11CreateDevice failed hr=0x80004005"]
+note = "D3D11CreateDevice returned E_FAIL (the test apps' line) [M S02 §3, §4]"
+
+[[signature]]
+id = "d3d9-not-available"
+class = "renderer"
+source = "wine-log"
+contains = ["D3DERR_NOTAVAILABLE", "CreateDevice failed hr=0x8876086a"]
+note = "IDirect3D9::CreateDevice returned D3DERR_NOTAVAILABLE (d9vk on stock MoltenVK) [M S02 §3]"
+
+[[signature]]
+id = "d3d12-create-device-failed"
+class = "renderer"
+source = "wine-log"
+contains = ["D3D12CreateDevice(FL 11_0) failed"]
+note = "The test apps' line; vkd3d on MoltenVK 1.4.0 [M S02 §2]"
+
+[[signature]]
+id = "mvk-feature-not-present"
+class = "renderer"
+source = "wine-log"
+contains = ["[mvk-error] VK_ERROR_FEATURE_NOT_PRESENT"]
+note = "MoltenVK refused a device or buffer feature [M S02 §2, §3]. The `[mvk-warn]` form appears in passing runs too and is not matched."
+
+[[signature]]
+id = "wined3d-vk-shader-compile"
+class = "renderer"
+source = "wine-log"
+contains = ["err:d3d_shader:shader_spirv_compile_shader Failed to compile shader", "err:d3d:adapter_vk_draw_primitive Failed to apply draw state"]
+renderers = ["wined3d-vk"]
+note = "wined3d-VK drops every draw with an SM1-3 vertex shader while the API reports success; visible at err+all (probation) [M WP-0R.2, CCR-0R.2-2]"
+
+[[signature]]
+id = "renderer-dll-init-failed"
+class = "renderer"
+source = "wine-log"
+contains = [
+  "\"winemetal.dll\" failed to initialize, aborting",
+  "\"d3d11.dll\" failed to initialize, aborting",
+  "\"dxgi.dll\" failed to initialize, aborting",
+  "\"d3d10core.dll\" failed to initialize, aborting",
+  "\"d3d9.dll\" failed to initialize, aborting",
+  "\"d3d12.dll\" failed to initialize, aborting",
+  "\"d3d12core.dll\" failed to initialize, aborting",
+  "\"ddraw.dll\" failed to initialize, aborting",
+  "\"opengl32.dll\" failed to initialize, aborting",
+  "\"winemetalgl.dll\" failed to initialize, aborting",
+  "\"winevulkan.dll\" failed to initialize, aborting",
+  "\"wined3d.dll\" failed to initialize, aborting",
+]
+note = "Wine's loader cannot initialise a renderer's own DLL: `err:module:loader_init \"winemetal.dll\" failed to initialize, aborting`, exit 66 (STATUS_DLL_INIT_FAILED's low byte), for DXMT with its unix half missing [M parked WP-4.1 item 9, 1.4-3.1 s on Sikarugir]. Matched by the quoted DLL name, so `L\"…\"` and `\"…\"` both match and a game's own DLL (`\"myd3d11.dll\"` too) never does. Renderer-class whenever it comes, so a late one still advances on probation"
+
+[[signature]]
+id = "vk-device-lost"
+class = "renderer"
+source = "wine-log"
+contains = ["VK_ERROR_DEVICE_LOST"]
+
+[[signature]]
+id = "dxgi-device-hung"
+class = "renderer"
+source = "wine-log"
+contains = ["DXGI_ERROR_DEVICE_HUNG", "DXGI_ERROR_DEVICE_REMOVED"]
+
+[[signature]]
+id = "metal-gpu-error"
+class = "renderer"
+source = "wine-log"
+contains = ["MTLCommandBufferError", "CommandBufferCallbackError", "GPU Hang", "GPU hang"]
+note = "The GPU-error signatures the S02 runner stopped on (none fired in 125 runs) [I]"
+
+[[signature]]
+id = "gl-context-version"
+class = "renderer"
+source = "wine-log"
+contains = ["OS X only supports forward-compatible 3.2+ contexts"]
+renderers = ["apple-gl"]
+note = "Sikarugir's winemac refuses a 3.2+ core context without the forward-compatible bit [M S02 §8]"
+
+# --- Crash: not renderer-class ---
+
+[[signature]]
+id = "page-fault"
+class = "crash"
+source = "wine-log"
+contains = ["Unhandled page fault"]
+note = "[M S01 Q4/Q6, S02 §5]"
+
+[[signature]]
+id = "exception-frame-not-in-stack"
+class = "crash"
+source = "wine-log"
+contains = ["Exception frame is not in stack limits"]
+note = "[M S01 Q4]"
+
+[[signature]]
+id = "unhandled-exception"
+class = "crash"
+source = "wine-log"
+contains = ["Unhandled exception 0x", "Unhandled stack overflow", "Unhandled division by zero", "Unhandled privileged instruction"]
+note = "Wine's other exception records (kernelbase format_exception_msg) [S]; the supervisor takes the Windows exit code (the NTSTATUS) from the record (CCR-0R.2-3)"
+
+[[signature]]
+id = "unimplemented-function"
+class = "crash"
+source = "wine-log"
+contains = ["Unimplemented function "]
+note = "A Wine stub was called (EXCEPTION_WINE_STUB, kernelbase format_exception_msg) [S]"
+
+# "wineserver died" (CCR-0R.4-2, §7.6): the server's last line, then every orphaned client.
+# The Steam client goes `broken` and gets its one restart. A game session that dies this way is
+# `Crash { wineserver-died }` (WP-1.5's decision, docs/design/interfaces/wtm-supervisor.md): class
+# `crash`, so it never advances the renderer chain (the server's death says nothing about the
+# renderer). The supervisor kills the orphans at once (§7.5 "Server death").
+[[signature]]
+id = "wineserver-died"
+class = "crash"
+source = "wineserver-log"
+contains = ["Assertion failed: (info->count), function enum_tcp_connections"]
+note = "Sikarugir 11.0_1 under Steam's startup network activity, 1 of 4 fresh first runs [M WP-0R.4]"
+
+[[signature]]
+id = "wineserver-died-orphan"
+class = "crash"
+source = "wine-log"
+contains = ["err:sync:server_register_wait Failed to send server register wait: 0x10000003"]
+note = "Written by every orphaned client at ~40 MB/s after the server died [M WP-0R.4]; the log cap (§7.7) bounds it"
+
+# --- msync: impossible by construction, kept as a tripwire (§7.6) ---
+
+[[signature]]
+id = "msync-init"
+class = "msync"
+source = "wine-log"
+contains = ["err:sync:msync_init"]
+note = "A client without WINEMSYNC against an msync wineserver exits rc=1 [M S01 Q5]"
+
+# --- Steam client health (§12.2 step 12) ---
+
+[[signature]]
+id = "steam-webhelper-unresponsive"
+class = "steam-client"
+source = "steam-webhelper"
+contains = ["killing unresponsive browser"]
+note = "steamwebhelper hung (dappermint without the CEF flags) [M S03 Q1]"
+
+[[signature]]
+id = "steam-pin-fallback"
+class = "steam-client"
+source = "steam-bootstrap"
+contains = ["client-update.steamstatic.com/steam_client_win64"]
+note = "The bootstrapper fetched the live win64 manifest from Valve: the pin silently fell back (WP-0R.4 gate) [M S03 r4, WP-0R.4]"
+
+# --- Expected noise: not a failure ---
+
+[[signature]]
+id = "setupapi-readonly-link"
+class = "expected"
+source = "wine-log"
+contains = ["err:setupapi:create_dest_file"]
+note = "wineboot -u over read-only PrefixLink targets logs `… (error=80)` and keeps the link (CCR-0R.3-2) [M WP-0R.3]"
+
+[[signature]]
+id = "steam-stage1-override-404"
+class = "expected"
+source = "steam-bootstrap"
+contains = ["Download failed: http error 404 (127.0.0.1:"]
+note = "Stage 1 asks our package server for /steam_client_win32, takes the 404 and falls back to cdn.steamstatic.com (CCR-0R.4-1) [M WP-0R.4]"

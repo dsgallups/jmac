@@ -1,0 +1,21 @@
+# The Windows Steam client in the Steam prefix (ARCHITECTURE §12.2 step 9): "a recipe like any
+# other" [M S03 Q1]. The CEF flags are required on dappermint (the webhelper hangs without them)
+# and kept on Sikarugir, where they save a GPU process, a window re-creation and about 4 s; with
+# them the login window appears in 6 s. They mirror catalog/steam.toml `client.cef_flags` and
+# `client.env` (`recipe lint` warns when the two drift apart). The client host adds `-silent`
+# after the first login; `-cef-enable-debugging` is never passed (lint refuses it).
+schema = 1
+id = "steam-client"
+title = "Steam (Windows client)"
+license = "CC0-1.0"
+rev = 1
+rating = "untested"
+
+[match]
+steam_client = true
+
+[env]
+LC_ALL = "en_US.UTF-8"
+
+[launch]
+args = ["-cef-disable-gpu", "-cef-disable-gpu-compositing", "-no-cef-sandbox"]

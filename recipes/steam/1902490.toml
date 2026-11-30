@@ -1,0 +1,30 @@
+# Aperture Desk Job (1902490), an acceptance title (research 05 §4.1 #6): Source 2, x64, 4 GB.
+# Direct3D 11 by default and Vulkan with `-vulkan` (winevulkan → MoltenVK), so one title covers
+# both; it also has a Linux depot (research 05 §4.3). The rating is the user's verdict on the M4
+# sitting's Direct3D 11 run (the [[tested]] row below); the `-vulkan` run has no row.
+schema = 1
+id = "aperture-desk-job"
+title = "Aperture Desk Job"
+license = "CC0-1.0"
+rev = 1
+rating = "platinum"
+
+[match]
+steam_appids = [1902490]
+
+# The user's verdict on the M4 sitting's run (2026-11-22, docs/ATTENDED_QUEUE.md rows 59 and 60):
+# the app's Play with no extra arguments (session 1795382083834-000, 16:14:43; focus=frontmost,
+# Game Mode on, clean_exit). M4 exit 8's DXMT (D3D11) row. The Play with `-vulkan` (16:15:49)
+# showed a black screen and was not rated, and its session records dxmt-0.80 although the game
+# ran on Vulkan (MoltenVK 1.4.2), so it has no row.
+[[tested]]
+date = 2026-11-22
+wintomac = "0.1.0"
+wine = "sikarugir-11.0_1"
+backend = "dxmt-0.80"
+macos = "26.6.2"
+hw = "M4 Max"
+rating = "platinum"
+
+[sources]
+protondb = "https://www.protondb.com/app/1902490"

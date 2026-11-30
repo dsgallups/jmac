@@ -1,0 +1,8 @@
+---
+source: crates/wtm-plan/tests/native_feel.rs
+expression: "shown(&wtm_plan::plan(&i).unwrap())"
+---
+renderer=dxmt-0.80
+env WINEDLLPATH_DXMT=$DATA/artifacts/renderers/dxmt-0.80-8f260e36/v0.80 ({"kind":"renderer","renderer":"dxmt-0.80"})
+env DXMT_METALFX_SPATIAL_SWAPCHAIN=1 ({"kind":"config","layer":{"kind":"user"}})
+env MTL_HUD_ENABLED=1 ({"kind":"config","layer":{"kind":"user"}})

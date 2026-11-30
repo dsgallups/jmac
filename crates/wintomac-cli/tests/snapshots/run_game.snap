@@ -1,0 +1,14 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+session=01JC0000000000000000000001
+game=steam:967460
+renderer=winemetalgl-3.9.0
+outcome=clean_exit
+exit_code=0
+focus=cli
+game_mode=identified
+elapsed_ms=2140
+spawn_ms=212

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "fetched_at": 1793000000,
+  "items": {
+    "3000001": { "appid": 3000001, "name": "Fixture Linux Game", "platforms": ["linux"], "deck": null, "art": {} },
+    "3000002": { "appid": 3000002, "name": "Fixture Old Mac Game", "platforms": ["macos", "linux"], "deck": null, "art": {} },
+    "3000003": { "appid": 3000003, "name": "Fixture EA Game", "platforms": ["windows"], "deck": null, "art": {} },
+    "3000004": { "appid": 3000004, "name": "Fixture Windows Game", "platforms": ["windows"], "deck": null, "art": {} },
+    "3000005": { "appid": 3000005, "name": "Fixture Mac Game", "platforms": ["macos", "windows"], "deck": null, "art": {} },
+    "3000006": { "appid": 3000006, "name": "Fixture Ubisoft Services Game", "platforms": ["windows"], "deck": null, "art": {} }
+  }
+}

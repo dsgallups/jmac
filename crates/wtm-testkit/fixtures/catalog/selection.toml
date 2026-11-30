@@ -1,0 +1,75 @@
+# Test fixture (see runtimes.toml): the §10.2 table.
+schema = 1
+
+[[row]]
+api = "d3d12"
+bitness = "x64"
+chain = [
+    { step = "renderer", id = "d3dmetal", requires_import = true },
+    { step = "renderer", id = "vkd3d-wine", vulkan_driver = "moltenvk-1.4.2" },
+    { step = "engine-switch", to = "d3d11" },
+    { step = "api", api = "d3d11" },
+]
+experimental = ["vkd3d-proton-macos-4.8"]
+
+[[row]]
+api = "d3d12"
+bitness = "x86"
+chain = [
+    { step = "renderer", id = "vkd3d-wine", vulkan_driver = "moltenvk-1.4.2" },
+    { step = "engine-switch", to = "d3d11" },
+]
+never = ["d3dmetal", "vkd3d-proton-macos-4.8"]
+note = "D3DMetal is x64 only; VKD3D-Proton has no i386 build"
+
+[[row]]
+api = "d3d11"
+bitness = "x64"
+chain = [
+    { step = "renderer", id = "dxmt-0.80" },
+    { step = "renderer", id = "dxvk-macos-1.10.3", vulkan_driver = "moltenvk-1.4.2" },
+    { step = "renderer", id = "d3dmetal", requires_import = true },
+]
+never = ["wined3d-gl"]
+
+[[row]]
+api = "d3d11"
+bitness = "x86"
+chain = [
+    { step = "renderer", id = "dxmt-0.80" },
+    { step = "renderer", id = "dxvk-macos-1.10.3", vulkan_driver = "moltenvk-1.4.2" },
+]
+
+[[row]]
+api = "d3d10"
+chain = [
+    { step = "renderer", id = "dxmt-0.80" },
+    { step = "renderer", id = "dxvk-macos-1.10.3", vulkan_driver = "moltenvk-1.4.2" },
+]
+
+[[row]]
+api = "d3d9"
+chain = [
+    { step = "renderer", id = "wined3d-gl" },
+    { step = "renderer", id = "wined3d-vk", vulkan_driver = "moltenvk-1.4.2" },
+]
+
+[[row]]
+api = "d3d8"
+chain = [{ step = "api", api = "d3d9" }]
+
+[[row]]
+api = "d3d7"
+chain = [{ step = "api", api = "d3d9" }]
+
+[[row]]
+api = "ddraw"
+chain = [{ step = "renderer", id = "cnc-ddraw-7.1.0.0" }, { step = "renderer", id = "wined3d-gl" }]
+
+[[row]]
+api = "opengl"
+chain = [{ step = "renderer", id = "winemetalgl-3.9.0" }, { step = "renderer", id = "apple-gl" }]
+
+[[row]]
+api = "vulkan"
+chain = [{ step = "renderer", id = "winevulkan", vulkan_driver = "moltenvk-1.4.2" }]

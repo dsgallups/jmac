@@ -1,0 +1,12 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: "env.as_env_set().redacted_lines().join(\"\\n\")"
+---
+PATH=/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/sikarugir-11.0_1-67e29fb3/wswine.bundle/bin:/usr/bin:/bin:/usr/sbin:/sbin
+WINEPREFIX=/Users/test/Library/Application Support/wintomac-dev/home/prefixes/g-xonotic-67e29fb3/pfx
+WINESERVER=/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/sikarugir-11.0_1-67e29fb3/wswine.bundle/bin/wineserver
+WINEDEBUG=-all
+WINEDLLOVERRIDES=winedbg.exe,winemenubuilder.exe=d
+WINEMSYNC=1
+SikarugirAppWine11=1
+DYLD_FALLBACK_LIBRARY_PATH=/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486/Wine Devel.app/Contents/Resources/wine/lib:/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486/Wine Devel.app/Contents/Resources/wine/lib/GStreamer.framework/Libraries:/usr/lib

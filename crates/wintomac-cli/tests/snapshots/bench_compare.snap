@@ -1,0 +1,27 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+baseline=/Users/fake/bench/baselines/m4.json
+regressions=0
+case[0].id=vkquake-1.37.0
+case[0].fps_median=240
+case[0].baseline_fps_median=236
+case[0].verdict=ok
+case[0].cache=warm
+case[0].renderer=moltenvk-1.4.2
+case[0].stutter_per_min_milli=1500
+case[0].baseline_stutter_per_min_milli=1400
+case[0].own_fps_milli=239800
+case[0].baseline_own_fps_milli=239600
+case[0].fps_capped_at_hz=240
+case[0].baseline_fps_capped_at_hz=240
+case[1].id=godot-4.7.2
+case[1].fps_median=118
+case[1].baseline_fps_median=121
+case[1].verdict=ok
+case[1].cache=warm
+case[1].renderer=moltenvk-1.4.2
+case[1].stutter_per_min_milli=4000
+case[1].baseline_stutter_per_min_milli=3800

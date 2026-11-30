@@ -1,0 +1,9 @@
+---
+source: crates/wtm-plan/tests/native_feel.rs
+expression: "shown(&wtm_plan::plan(&i).unwrap())"
+---
+renderer=dxmt-0.80
+env WINEDLLPATH_DXMT=$DATA/artifacts/renderers/dxmt-0.80-8f260e36/v0.80 ({"kind":"renderer","renderer":"dxmt-0.80"})
+env DXMT_CONFIG=d3d11.preferredMaxFrameRate=60 ({"kind":"config","layer":{"kind":"user"}})
+reg User Software\Wine\Mac Driver\RetinaMode = {"type":"sz","value":"y"}
+reg User Control Panel\Desktop\LogPixels = {"type":"dword","value":192}

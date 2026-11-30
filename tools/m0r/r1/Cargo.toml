@@ -1,0 +1,16 @@
+[package]
+name = "m0r-r1"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "GPL-3.0-or-later"
+description = "M0-R risk check R1 (WP-0R.1): spawns a DirectShim bundle, probes its identity and summarises the evidence. Frozen after M0-R."
+
+[[bin]]
+name = "r1"
+path = "src/main.rs"
+
+# Standalone tool, never a member of the product workspace (tools/m0r is frozen after M0-R).
+[workspace]
+
+[dependencies]

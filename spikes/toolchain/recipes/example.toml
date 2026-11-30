@@ -1,0 +1,4 @@
+# placeholder recipe so the bundle's resources mapping is exercised
+[game]
+appid = 0
+name = "example"

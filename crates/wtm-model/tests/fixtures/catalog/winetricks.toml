@@ -1,0 +1,10 @@
+# winetricks.toml (owner: Compat, WP-4.3): the winetricks verbs wintomac may run (ARCHITECTURE §14,
+# M4 contracts A13). Each `payloads` entry is a `components.toml` artifact (`format = "file"`,
+# sha256-pinned, with its licence; Microsoft redistributables are `redistributable = false`), so
+# winetricks runs only from pinned files in its cache and never downloads anything itself.
+#
+# [[verb]]
+# verb = "vcrun2019"
+# macos_tested = false
+# payloads = ["component/vc-redist-x64-14.29.30139"]
+schema = 1

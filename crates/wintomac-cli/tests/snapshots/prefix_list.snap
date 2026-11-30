@@ -1,0 +1,31 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+count=4
+prefix[0].id=tmpl-67e29fb3-r1
+prefix[0].role=template
+prefix[0].runtime=runtime/sikarugir-11.0_1
+prefix[0].sync=msync
+prefix[0].size_bytes=641728512
+prefix[1].id=steam-5f3c2a10-67e29fb3
+prefix[1].role=steam
+prefix[1].runtime=runtime/sikarugir-11.0_1
+prefix[1].template=tmpl-67e29fb3-r1
+prefix[1].sync=msync
+prefix[1].size_bytes=1918894080
+prefix[2].id=g-red-eclipse-2-67e29fb3
+prefix[2].role=game
+prefix[2].game=steam:967460
+prefix[2].runtime=runtime/sikarugir-11.0_1
+prefix[2].template=tmpl-67e29fb3-r1
+prefix[2].sync=msync
+prefix[2].size_bytes=42991616
+prefix[3].id=g-hello64-67e29fb3
+prefix[3].role=game
+prefix[3].game=local:00000000-0000-4000-8000-000000000001
+prefix[3].runtime=runtime/sikarugir-11.0_1
+prefix[3].template=tmpl-67e29fb3-r1
+prefix[3].sync=msync
+prefix[3].size_bytes=42991616

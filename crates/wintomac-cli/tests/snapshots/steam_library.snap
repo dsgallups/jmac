@@ -1,0 +1,32 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+count=5
+app[0].appid=588430
+app[0].title=Fallout Shelter
+app[0].state=installed
+app[0].platforms=windows
+app[0].class=windows
+app[1].appid=356670
+app[1].title=Spooky's Jump Scare Mansion
+app[1].state=absent
+app[1].platforms=windows
+app[1].class=windows
+app[2].appid=967460
+app[2].title=Red Eclipse 2
+app[2].state=installed
+app[2].platforms=windows,linux
+app[2].class=windows
+app[3].appid=3000001
+app[3].title=Fake Linux-only Game
+app[3].state=absent
+app[3].platforms=linux
+app[3].class=linux
+app[4].appid=3000002
+app[4].title=Fake Launcher Game
+app[4].state=installed
+app[4].platforms=windows
+app[4].class=windows
+app[4].launcher=ea-app

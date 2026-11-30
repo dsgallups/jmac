@@ -1,0 +1,30 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: rec
+---
+{
+  "schema": 2,
+  "session": "01JBX5ZQ8W3T9V6K2M4N7P0R1S",
+  "game": "steam:588430",
+  "prefix": "steam-1a2b3c4d-67e29fb3",
+  "renderer": "dxvk-macos-1.10.3",
+  "plan_inputs_hash": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+  "outcome": "stopped_by_user",
+  "focus": "frontmost",
+  "game_mode": "on",
+  "elapsed_ms": 130000,
+  "spawn_ms": 350,
+  "attempt": 1,
+  "first_window_ms": 2100,
+  "fullscreen_ms": 2600,
+  "frontmost_ms": 2400,
+  "game_mode_on_ms": 3900,
+  "activation_ms": 300,
+  "hitch_ms": 48,
+  "hud_frames": 14400,
+  "steady_frames": 13800,
+  "steady_p50_milli": 8330,
+  "steady_p99_milli": 9100,
+  "audio_latency_ms": 21,
+  "leaks": 0
+}

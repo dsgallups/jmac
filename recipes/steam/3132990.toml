@@ -1,0 +1,20 @@
+# Black Myth: Wukong Benchmark Tool (3132990), an acceptance title (research 05 §4.1 #5):
+# Direct3D 12, Unreal 5, x64, 9 GB, with a built-in benchmark; the heavy D3DMetal test. Steam lists
+# Denuvo for it, an activation and hardware-ID risk under Wine; FINAL FANTASY XVI DEMO (2738000) is
+# the alternative. Draft: no run on macOS yet.
+schema = 1
+id = "black-myth-wukong-benchmark-tool"
+title = "Black Myth: Wukong Benchmark Tool"
+license = "CC0-1.0"
+rev = 1
+rating = "untested"
+
+[match]
+steam_appids = [3132990]
+
+[known_issues]
+flags = ["drm-denuvo"]
+notes = "Steam lists Denuvo for the benchmark tool: activation and hardware-ID risk under Wine (research 05 §4.1)."
+
+[sources]
+protondb = "https://www.protondb.com/app/3132990"

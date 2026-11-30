@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "target": "suite:no-account",
+  "at": "2026-11-14T22:26:51.700Z",
+  "macos_build": "25G83",
+  "focus": "cli",
+  "cases": [
+    {
+      "id": "vkquake-librequake",
+      "cache": "cold",
+      "renderer": "winevulkan",
+      "fps_median": 120,
+      "fps_p1_low": 120,
+      "own_fps_milli": 119900,
+      "fps_capped_at_hz": 120,
+      "stutter_per_min_milli": 1618,
+      "frames": 13363,
+      "runs": 3,
+      "note": "nothing was emptied before the cold runs: no known cache of this game (the Metal shader cache waits on WP-4.2, contract-changes \"M4: WP-4.4\" R6); FPS capped: the game's own FPS (119.9) is at the display's refresh (120 Hz); a change above the refresh does not show"
+    },
+    {
+      "id": "vkquake-librequake",
+      "cache": "warm",
+      "renderer": "winevulkan",
+      "fps_median": 120,
+      "fps_p1_low": 120,
+      "own_fps_milli": 119900,
+      "fps_capped_at_hz": 120,
+      "stutter_per_min_milli": 1619,
+      "frames": 13344,
+      "runs": 3,
+      "note": "FPS capped: the game's own FPS (119.9) is at the display's refresh (120 Hz); a change above the refresh does not show"
+    },
+    {
+      "id": "godot-benchmarks-vulkan",
+      "cache": "cold",
+      "renderer": "winevulkan",
+      "fps_median": 120,
+      "fps_p1_low": 120,
+      "fps_capped_at_hz": 120,
+      "stutter_per_min_milli": 0,
+      "frames": 6810,
+      "runs": 3,
+      "note": "FPS capped: the HUD's median (120) is the display's refresh (120 Hz) and the game gives no FPS of its own; a change above the refresh does not show"
+    },
+    {
+      "id": "godot-benchmarks-vulkan",
+      "cache": "warm",
+      "renderer": "winevulkan",
+      "fps_median": 120,
+      "fps_p1_low": 120,
+      "fps_capped_at_hz": 120,
+      "stutter_per_min_milli": 0,
+      "frames": 6695,
+      "runs": 3,
+      "note": "FPS capped: the HUD's median (120) is the display's refresh (120 Hz) and the game gives no FPS of its own; a change above the refresh does not show"
+    },
+    {
+      "id": "xonotic",
+      "cache": "cold",
+      "renderer": "winemetalgl-3.9.0",
+      "fps_median": 120,
+      "fps_p1_low": 120,
+      "own_fps_milli": 299584,
+      "stutter_per_min_milli": 10333,
+      "frames": 169406,
+      "runs": 3,
+      "note": "nothing was emptied before the cold runs: no known cache of this game (the Metal shader cache waits on WP-4.2, contract-changes \"M4: WP-4.4\" R6)"
+    },
+    {
+      "id": "xonotic",
+      "cache": "warm",
+      "renderer": "winemetalgl-3.9.0",
+      "fps_median": 120,
+      "fps_p1_low": 120,
+      "own_fps_milli": 298861,
+      "stutter_per_min_milli": 10411,
+      "frames": 170348,
+      "runs": 3
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: text
+---
+schema = 1
+id = "g-xonotic-67e29fb3"
+sync = "msync"
+template = "tmpl-67e29fb3-r1"
+runtime_path_at_fixup = "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/sikarugir-11.0_1-67e29fb3"
+profile_rev = 1
+
+[role]
+kind = "game"
+game = "local:0f8fad5b-d9cb-469f-a165-70867728950e"
+
+[runtime]
+id = "runtime/sikarugir-11.0_1"
+version = "11.0_1"
+sha256 = "67e29fb3d74f363af39c69ba11f9b13a79812c5db07cf4748672658e4a200a0e"
+
+[drives]
+kind = "scoped"
+
+[[drives.map]]
+letter = "d"
+target = "/Users/test/Library/Application Support/wintomac-dev/home/library/xonotic"
+
+[user_dirs]
+kind = "real-dirs"
+
+[[overlay.links]]
+name = "ddraw"
+arch = "x86"
+target = "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/renderers/cnc-ddraw-7.1.0.0-0b13ab89/ddraw.dll"
+target_sha256 = "0303030303030303030303030303030303030303030303030303030303030303"
+displaced = ".wintomac/displaced/syswow64/ddraw.dll"
+
+[applied]
+ops = []
+redists = ["vcrun2022-x64"]

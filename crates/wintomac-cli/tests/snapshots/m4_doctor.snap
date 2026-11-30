@@ -1,0 +1,23 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+ok=true
+installed=6
+leaks=0
+staging_leftovers=0
+shim_registrations=3
+stale_shim_registrations=1
+check[0].id=macos
+check[0].status=ok
+check[0].message=macOS 26.1 (25B78) meets the 15.0 floor
+check[1].id=rosetta
+check[1].status=ok
+check[1].message=Rosetta 2 is installed
+check[2].id=apfs
+check[2].status=ok
+check[2].message=The data root is on APFS
+check[3].id=space
+check[3].status=ok
+check[3].message=80.0 GiB free, 5.0 GiB reserve

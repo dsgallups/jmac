@@ -1,0 +1,59 @@
+[package]
+name = "wtm-it"
+description = "Wine integration, native-feel and chaos tests (feature-gated, serial); not a default member"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+# Every feature is pre-declared by M0 (MILESTONES "Ownership rules"). Tests live in
+# tests/<domain>_*.rs, one owner per domain prefix. Wine cases run in the nextest `wine` profile
+# (test group `wine`, max-threads = 1) and take $DEV/wine.lock per case.
+[features]
+# T3 Wine integration: `cargo xtask it` = `cargo nextest run -p wtm-it --features wine-it --profile wine`.
+wine-it = []
+# T3f native feel (attended-lite): fullscreen cases; `cargo xtask it --fullscreen` also takes $DEV/gui.lock.
+fullscreen = ["wine-it"]
+# T3n onboarding over the network from an empty data root: `cargo xtask it --network`. It
+# compiles the failpoints in (inert until a case configures one) for WP-3.6's resume-after-drop
+# cases (`fetch_drop_after_bytes`, contract-changes "Core: int/m3 before wave B" item 4).
+network = ["wine-it", "failpoints"]
+# T2 chaos: `fail` failpoints in the fetch, store, prefix and export steps.
+failpoints = [
+    "wtm-fetch/failpoints",
+    "wtm-store/failpoints",
+    "wtm-prefix/failpoints",
+    "wtm-export/failpoints",
+]
+
+[dependencies]
+wintomac-core.workspace = true
+wtm-model.workspace = true
+wtm-sys.workspace = true
+wtm-store.workspace = true
+wtm-fetch.workspace = true
+wtm-catalog.workspace = true
+wtm-runtime.workspace = true
+wtm-prefix.workspace = true
+wtm-pe.workspace = true
+wtm-render.workspace = true
+wtm-plan.workspace = true
+wtm-compat.workspace = true
+wtm-supervisor.workspace = true
+wtm-shim.workspace = true
+wtm-steam.workspace = true
+wtm-export.workspace = true
+wtm-launchspec.workspace = true
+wtm-diag.workspace = true
+wtm-linux.workspace = true
+wtm-testkit.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+# The harness's own tests drive DirectWineExec (async) inside a case.
+tokio = { workspace = true, features = ["rt", "macros", "time"] }

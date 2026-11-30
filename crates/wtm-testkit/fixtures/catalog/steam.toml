@@ -1,0 +1,38 @@
+# Test fixture (see runtimes.toml).
+schema = 1
+library_location = "shared"
+
+[client]
+policy = "pinned"
+build = 1792618285
+cef_flags = ["-cef-disable-gpu", "-cef-disable-gpu-compositing", "-no-cef-sandbox"]
+env = { LC_ALL = "en_US.UTF-8" }
+idle_stop_minutes = 10
+
+[[client_build]]
+build = 1792618285
+manifest = "steam-client/1792618285/steam_client_win64.manifest"
+live = true
+
+[[client_build]]
+build = 1791918634
+manifest = "steam-client/1791918634/steam_client_win64.manifest"
+live = false
+note = "non-live build that proves the fresh-install pin (WP-0R.4)"
+
+[downloader]
+default = "steamroom"
+
+[steam_prefix]
+drives = "open"
+
+[cloud]
+default = "via-api"
+
+[components]
+setup = "component/steamsetup-20240520"
+depotdownloader = "component/depotdownloader-3.4.0"
+
+[handoff]
+native_steam_bundle_id = "com.valvesoftware.steam"
+steamac_bundle_id = "es.fxgam.steamac"

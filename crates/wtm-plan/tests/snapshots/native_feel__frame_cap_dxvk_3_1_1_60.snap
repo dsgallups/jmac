@@ -1,0 +1,7 @@
+---
+source: crates/wtm-plan/tests/native_feel.rs
+expression: "shown(&wtm_plan::plan(&x).unwrap())"
+---
+renderer=dxvk-3.1.1
+env DXVK_STATE_CACHE_PATH=$DATA/prefixes/g-app-67e29fb3/cache/dxvk ({"kind":"plan"})
+env DXVK_CONFIG=dxgi.maxFrameRate=60;d3d9.maxFrameRate=60 ({"kind":"config","layer":{"kind":"user"}})

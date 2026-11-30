@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "refreshed_at": 1793000000,
+  "apps": [
+    { "appid": 3000001, "name": "Fixture Linux Game", "playtime_minutes": 0, "last_played": null },
+    { "appid": 3000002, "name": "Fixture Old Mac Game", "playtime_minutes": 0, "last_played": null },
+    { "appid": 3000003, "name": "Fixture EA Game", "playtime_minutes": 0, "last_played": null },
+    { "appid": 3000004, "name": "Fixture Windows Game", "playtime_minutes": 0, "last_played": null },
+    { "appid": 3000005, "name": "Fixture Mac Game", "playtime_minutes": 0, "last_played": null },
+    { "appid": 3000006, "name": "Fixture Ubisoft Services Game", "playtime_minutes": 0, "last_played": null }
+  ]
+}

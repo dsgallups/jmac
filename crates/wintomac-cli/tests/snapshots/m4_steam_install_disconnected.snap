@@ -1,0 +1,7 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=1
+error=conflict
+message=The drive of /Volumes/Backup/SteamLibrary is not connected

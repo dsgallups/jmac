@@ -1,0 +1,164 @@
+/* Global look (ARCHITECTURE §16.1): the system font stack and accent colour, light/dark, Reduce
+   Motion. The window is transparent with sidebar vibrancy behind it, so the root background stays
+   transparent and the content pane paints its own. No inline styles anywhere: the CSP's
+   style-src is 'self'. */
+:root {
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  --accent: #0a84ff;
+  --text: light-dark(#1d1d1f, #f5f5f7);
+  --text-2: light-dark(#6e6e73, #a1a1a6);
+  --content-bg: light-dark(#ffffff, #1e1e1e);
+  --sidebar-bg: light-dark(rgb(246 246 246 / 0.55), rgb(40 40 40 / 0.45));
+  --line: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+  --selection: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1));
+  --chip-bg: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.08));
+  --tile-bg: light-dark(#e8e8ed, #2c2c2e);
+  --warn-bg: light-dark(rgb(255 159 10 / 0.15), rgb(255 159 10 / 0.18));
+  --ok: light-dark(#248a3d, #30d158);
+  --warn: light-dark(#c93400, #ff9f0a);
+}
+@supports (color: AccentColor) {
+  :root {
+    --accent: AccentColor;
+  }
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  color: var(--text);
+}
+.app-root {
+  display: contents;
+}
+button {
+  font: inherit;
+  padding: 0.3rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--content-bg);
+  color: var(--text);
+}
+button.primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: white;
+}
+input[type='search'] {
+  font: inherit;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--content-bg);
+  color: var(--text);
+}
+/* SvelteKit's route announcer sets these as an inline style, which the CSP (style-src 'self')
+   blocks; the same rules from this stylesheet keep it visually hidden. */
+#svelte-announcer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+}
+.offscreen {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Pages (WP-1.9): one column under the title bar, a title, an intro line, sections and cards. */
+.page {
+  padding: 2.5rem 1.5rem 2rem;
+  max-width: 62rem;
+}
+.page h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+}
+.page .intro {
+  color: var(--text-2);
+  margin: 0 0 1.25rem;
+}
+.page h2.section {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 1.75rem 0 0.6rem;
+}
+.hint {
+  color: var(--text-2);
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+.chip {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--text-2);
+}
+.chip.ok {
+  color: var(--ok);
+}
+.chip.warn {
+  color: var(--warn);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+button:disabled {
+  opacity: 0.5;
+}
+input[type='number'] {
+  font: inherit;
+  width: 4.5rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--content-bg);
+  color: var(--text);
+}
+meter,
+progress {
+  width: 100%;
+}
+
+/* macOS 26: the system draws the glass, so the sidebar lets more of it through. */
+:root.liquid-glass {
+  --sidebar-bg: light-dark(rgb(246 246 246 / 0.3), rgb(40 40 40 / 0.25));
+}

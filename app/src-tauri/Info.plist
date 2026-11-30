@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>LSApplicationCategoryType</key>
+  <string>public.app-category.games</string>
+  <key>NSHumanReadableCopyright</key>
+  <string>jmac is free software, licensed under GPL-3.0-or-later.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>A Windows installer or game that jmac runs may use the microphone, for example for voice chat.</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>A Windows installer or game that jmac runs may look for computers and games on your local network, for example for local multiplayer.</string>
+</dict>
+</plist>

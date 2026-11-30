@@ -1,0 +1,8 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: o
+---
+{
+  "kind": "needsLauncher",
+  "launcher": "ea-app"
+}

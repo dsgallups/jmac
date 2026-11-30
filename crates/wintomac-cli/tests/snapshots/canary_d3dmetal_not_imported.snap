@@ -1,0 +1,6 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=4
+{"error":"needs_user_action","message":"Import D3DMetal first, on the Engines page"}

@@ -1,0 +1,97 @@
+WINE REGISTRY Version 2
+;; All keys relative to REGISTRY\\Machine
+#arch=win64
+;; Excerpt of a Sikarugir 11.0_1 prefix's system.reg after wineboot installed wine-mono 10.4.1's support package (spike prefix rt/sik-cold1, 2026-11-01): the .NET and XNA setup keys and an MSI uninstall entry as Wine's msi writes them. Host paths and #time lines dropped.
+
+[Software\\Microsoft\\NET Framework Setup\\NDP\\v2.0.50727] 1793577928
+"Install"=dword:00000001
+"OCM"=dword:00000001
+"SP"=dword:00000002
+"Version"="2.2.50727.5420"
+
+[Software\\Microsoft\\NET Framework Setup\\NDP\\v3.0] 1793577928
+"Install"=dword:00000001
+"SP"=dword:00000002
+"Version"="3.0.30729.5420"
+
+[Software\\Microsoft\\NET Framework Setup\\NDP\\v3.5] 1793577928
+"Install"=dword:00000001
+"SP"=dword:00000001
+"Version"="3.5.30729.4926"
+
+[Software\\Microsoft\\NET Framework Setup\\NDP\\v4\\Client] 1793577928
+"Install"=dword:00000001
+"Release"=dword:00082348
+"Servicing"=dword:00000000
+"TargetVersion"="4.0.0"
+"Version"="4.7.03190"
+
+[Software\\Microsoft\\NET Framework Setup\\NDP\\v4\\Full] 1793577928
+"Install"=dword:00000001
+"Release"=dword:00082348
+"Servicing"=dword:00000000
+"TargetVersion"="4.0.0"
+"Version"="4.7.03190"
+
+[Software\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64] 1793577922
+"Bld"=dword:00008681
+"Installed"=dword:00000001
+"Major"=dword:0000000e
+"Minor"=dword:0000002a
+"Rbld"=dword:00000000
+"Version"="14.42.34433.0"
+
+[Software\\Microsoft\\XNA\\Framework\\v4.0] 1793577928
+"Installed"=dword:00000001
+"ProductVersion"="4.0.20823.0"
+
+[Software\\Wow6432Node\\Microsoft\\NET Framework Setup\\NDP\\v4\\Full] 1793577928
+"Install"=dword:00000001
+"Release"=dword:00082348
+"Servicing"=dword:00000000
+"TargetVersion"="4.0.0"
+"Version"="4.7.03190"
+
+[Software\\Wow6432Node\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64] 1793577931
+"Bld"=dword:00008681
+"Installed"=dword:00000001
+"Major"=dword:0000000e
+"Minor"=dword:0000002a
+"Rbld"=dword:00000000
+"Version"="14.42.34433.0"
+
+[Software\\Wow6432Node\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x86] 1793577931
+"Bld"=dword:00008681
+"Installed"=dword:00000001
+"Major"=dword:0000000e
+"Minor"=dword:0000002a
+"Rbld"=dword:00000000
+"Version"="14.42.34433.0"
+
+[Software\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{0591009C-75D7-5F33-B5DF-4F47111155EC}] 1793577928
+"AuthorizedCDFPrefix"=""
+"Comments"=""
+"Contact"=""
+"DisplayName"="Wine Mono Windows Support"
+"DisplayVersion"="10.4.1"
+"EstimatedSize"=dword:00000000
+"HelpLink"=""
+"HelpTelephone"=""
+"InstallDate"="20261101"
+"InstallLocation"=""
+"Language"=dword:00000000
+"ModifyPath"=str(2):"MsiExec.exe /I{0591009C-75D7-5F33-B5DF-4F47111155EC}"
+"Publisher"="The Wine Project"
+"ReadMe"=""
+"Size"=""
+"UninstallString"=str(2):"MsiExec.exe /I{0591009C-75D7-5F33-B5DF-4F47111155EC}"
+"URLInfoAbout"=""
+"URLUpdateInfo"=""
+"Version"=dword:0a040001
+"VersionMajor"=dword:0000000a
+"VersionMinor"=dword:00000004
+"WindowsInstaller"=dword:00000001
+
+[Software\\Wow6432Node\\Microsoft\\XNA\\Framework\\v4.0] 1793577928
+"Installed"=dword:00000001
+"ProductVersion"="4.0.20823.0"

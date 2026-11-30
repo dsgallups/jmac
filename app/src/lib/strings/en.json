@@ -1,0 +1,1248 @@
+{
+  "app": {
+    "name": "jmac",
+    "fakeCore": "Demo data",
+    "fakeCoreHint": "This window shows scripted demo data, not your Mac.",
+    "quittingSteam": "Quitting: stopping Steam…"
+  },
+  "nav": {
+    "welcome": "Get Started",
+    "library": "Library",
+    "steam": "Steam",
+    "downloads": "Downloads",
+    "engines": "Engines",
+    "storage": "Storage",
+    "diagnostics": "Diagnostics",
+    "settings": "Settings",
+    "groupGames": "Games",
+    "groupApp": "jmac",
+    "sections": "Sections",
+    "controllers": "Controllers"
+  },
+  "library": {
+    "title": "Library",
+    "search": "Search",
+    "loading": "Loading your games…",
+    "empty": "No games yet.",
+    "emptySearch": "No games match your search.",
+    "count": "games",
+    "state": {
+      "notInstalled": "Not installed",
+      "installing": "Installing",
+      "installed": "Installed",
+      "running": "Running",
+      "needsAttention": "Needs attention",
+      "unavailable": "Drive not connected"
+    },
+    "rating": {
+      "platinum": "Plays perfectly",
+      "gold": "Plays well",
+      "silver": "Plays with issues",
+      "bronze": "Barely plays",
+      "borked": "Doesn't play",
+      "untested": "Not rated yet"
+    },
+    "steamClient": "Needs Steam",
+    "updateAvailable": "Update",
+    "macNative": "Mac version",
+    "linuxOnly": "Linux version",
+    "filtersLabel": "Show",
+    "filters": {
+      "installed": "Installed",
+      "playsWell": "Plays well",
+      "steam": "Steam",
+      "needsSteamClient": "Needs Steam",
+      "macNative": "Mac native",
+      "linuxOnly": "Linux-only",
+      "needsAttention": "Needs attention",
+      "needsLauncher": "Needs a launcher"
+    },
+    "playHint": "Press Return to play",
+    "refreshed": "Refreshing your Steam library…",
+    "details": "Details",
+    "tileHint": "Space shows details, Return plays",
+    "artAlt": "Cover art of {title}",
+    "badges": {
+      "anticheatBlocked": "Anti-cheat blocks it",
+      "anticheatOk": "Anti-cheat OK",
+      "launcher": "Needs {name}",
+      "stale": "Rating may be out of date",
+      "steamac": "Opens in steamac",
+      "nativeSteam": "Plays in Steam for Mac"
+    }
+  },
+  "firstRun": {
+    "check": {
+      "details": "Details",
+      "macos": {
+        "ok": "macOS {version} works with jmac",
+        "okUnknown": "This version of macOS works with jmac",
+        "unknown": "jmac couldn't read the macOS version",
+        "fail": "This version of macOS has a known problem with jmac. A newer jmac may fix it.",
+        "failOld": "jmac needs macOS 15 or later"
+      },
+      "rosetta": {
+        "ok": "Rosetta is installed",
+        "warn": "jmac couldn't tell whether Rosetta is installed",
+        "fail": "Rosetta isn't installed yet"
+      },
+      "apfs": {
+        "ok": "The disk uses APFS, which jmac needs",
+        "warn": "jmac couldn't read the disk's format",
+        "fail": "The disk doesn't use APFS, which jmac needs"
+      },
+      "space": {
+        "ok": "Enough free space",
+        "warn": "Free space is getting low",
+        "unknown": "jmac couldn't read how much free space there is",
+        "fail": "Not enough free space"
+      }
+    },
+    "steamOptional": "This step is optional: games you add yourself work without Steam.",
+    "d3dmetalLookNote": "macOS may ask whether jmac can see your Downloads folder.",
+    "notify": "When you press Start Playing, macOS may ask whether jmac can send notifications. They tell you when a game is ready to play or needs you.",
+    "library": {
+      "emptyBody": "Add a Windows game you already have, or run a game's installer.",
+      "addGame": "Add Game…",
+      "addGameHint": "Pick the game's program (a .exe file).",
+      "runInstaller": "Run Installer…",
+      "runInstallerHint": "Pick a game's installer, such as a setup file from GOG.",
+      "signIn": "Sign In to Steam",
+      "signInHint": "See the games you own on Steam."
+    },
+    "game": {
+      "remove": "Remove from Library…",
+      "removeTitle": "Remove {title} from your library?",
+      "removeBodyKeep": "{title} leaves your library. The game's own files stay where they are, and the settings and saves jmac kept for it stay on this Mac, so no disk space is freed.",
+      "removeBodyDelete": "{title} leaves your library, and its game files are deleted from this Mac. Anything the game saved inside its own folder is deleted with them. The settings and saves jmac kept for it stay on this Mac.",
+      "removeConfirm": "Remove",
+      "removed": "Removed from your library.",
+      "uninstall": "Uninstall…",
+      "uninstallTitle": "Uninstall {title}?",
+      "uninstallBody": "Its game files are deleted from this Mac. Anything the game saved inside its own folder is deleted with them. The game stays in your library, so you can install it again, and the settings and saves jmac keeps for it stay. Saves in Steam Cloud aren't touched.",
+      "uninstallBodyExtra": "The copy that plays now is deleted from this Mac. Anything the game saved inside that copy's own folder is deleted with it. The copy on drive {drive}: stays and plays from then on, and so do the settings and saves jmac keeps for the game.",
+      "uninstallConfirm": "Uninstall",
+      "steamSignIn": {
+        "title": "The Windows Steam app needs you to sign in",
+        "body": "This game needs the Windows Steam app. It asks you to sign in once in its own window, apart from the code you scanned in jmac. Sign in there, then press Play again. jmac never sees your password.",
+        "bodyStopped": "This game needs the Windows Steam app. Open its window and sign in if it asks (once, apart from the code you scanned in jmac), then press Play again.",
+        "action": "Sign In to Steam",
+        "opening": "Opening the Windows Steam app. Its window can take a minute to appear. Sign in there, then press Play again.",
+        "opened": "The Windows Steam app's window is open. Sign in there, then press Play again.",
+        "signedIn": "You're signed in to the Windows Steam app. Press Play."
+      },
+      "localNetwork": "When this game first starts, macOS may ask whether it can find devices on your local network. Either answer is fine for single-player games. You can change it later in System Settings ▸ Privacy & Security ▸ Local Network."
+    }
+  },
+  "play": {
+    "get": "Get",
+    "installing": "Installing {percent}",
+    "installingUnknown": "Installing…",
+    "preparing": "Preparing…",
+    "play": "Play",
+    "starting": "Starting…",
+    "running": "Running",
+    "stop": "Stop",
+    "stopping": "Stopping…",
+    "resume": "Resume",
+    "retry": "Try Again",
+    "cancel": "Cancel",
+    "unavailable": "Drive not connected",
+    "unsupported": "Not supported",
+    "unsupportedBody": "jmac plays Windows games. Games that only run on Linux aren't supported.",
+    "attention": "Needs attention",
+    "attentionBody": "This game didn't start well the last time. Play tries again; Why? shows what jmac picked.",
+    "concurrencyAsk": {
+      "title": "Stop {running} and start {wanted}?",
+      "body": "Only one game runs at a time. You can allow two in Settings.",
+      "action": "Stop and Start",
+      "cancel": "Cancel"
+    },
+    "cloudAsk": {
+      "title": "Saves aren't synced with Steam Cloud",
+      "body": "This game keeps its saves on this Mac, so they can differ from your saves on other computers. Play anyway?",
+      "action": "Play",
+      "cancel": "Cancel"
+    }
+  },
+  "renderer": {
+    "dxmt": "Metal: DXMT",
+    "d3dmetal": "Metal: D3DMetal",
+    "winemetalgl": "Metal: OpenGL",
+    "dxvk": "Vulkan: DXVK",
+    "vkd3dProton": "Vulkan: VKD3D-Proton",
+    "vkd3d": "Vulkan: vkd3d",
+    "compatVk": "Vulkan: Compatibility",
+    "compatGl": "OpenGL: Compatibility",
+    "appleGl": "OpenGL: Apple",
+    "moltenvk": "MoltenVK",
+    "winevulkan": "Vulkan: Direct",
+    "cncDdraw": "DirectDraw: cnc-ddraw",
+    "none": "No graphics picked"
+  },
+  "gameMode": {
+    "notEligible": "Game Mode off",
+    "identified": "Game Mode ready",
+    "paused": "Game Mode paused",
+    "on": "Game Mode on",
+    "hint": "macOS gives a game in Game Mode more of the processor and graphics, and lower Bluetooth latency, while it is fullscreen and in front."
+  },
+  "game": {
+    "back": "Library",
+    "loading": "Loading…",
+    "why": "Why?",
+    "whyTitle": "Why these settings",
+    "whyChain": "Graphics, in the order jmac tries them",
+    "whyValues": "Settings",
+    "whyRejected": "Not used",
+    "whyNoneRejected": "Every installed graphics option fits this game.",
+    "close": "Close",
+    "layer": {
+      "global": "Built-in default",
+      "lane": "Game engine default",
+      "engine": "Profile for {name} games",
+      "recipe": "Recipe for this game (revision {rev})",
+      "variant": "Recipe variant {n}",
+      "learned": "Learned on this Mac",
+      "user": "Your setting"
+    },
+    "reject": {
+      "not-installed": "not installed",
+      "not-imported": "needs Apple's D3DMetal (import it in Engines)",
+      "never": "never used for this kind of game",
+      "api-unsupported": "doesn't support {api}",
+      "bitness": "needs a {bitness} game",
+      "unix-arch": "built for another kind of processor",
+      "lane-caps": "the game engine lacks {missing}",
+      "no-strategy": "can't be loaded by this game engine",
+      "macos-too-old": "needs macOS {needed} (this Mac has {host})",
+      "known-broken": "broken on this version of macOS",
+      "experimental": "experimental (turn on experimental graphics in Settings)",
+      "licence": "can't be used here: {reason}",
+      "validation-failed": "didn't pass the graphics check",
+      "no-vulkan-driver": "no Vulkan driver for it"
+    },
+    "cloud": {
+      "via-api": "Steam Cloud syncs this game's saves while Steam runs.",
+      "via-applaunch": "Steam starts this game so that its saves sync with Steam Cloud. Game Mode stays off in this mode.",
+      "not-synced": "Saves are not synced with Steam Cloud."
+    },
+    "needs": "Needs: {name}",
+    "needsBody": "This game needs {name}, which jmac can't install by itself yet.",
+    "installsWith": "Installs with the game: {names}",
+    "verify": "Verify Files",
+    "verifying": "Verifying files…",
+    "verified": "Every file matches Steam's copy.",
+    "verifyBody": "Checks the game's files against Steam and downloads only what is damaged.",
+    "verifyOffered": "The last download of this game didn't finish. Verify its files before you play.",
+    "copyAway": "A copy is on drive {drive}:, which isn't connected. Connect it to play that copy, or install the game again.",
+    "copyExtra": "An extra copy is on drive {drive}:.",
+    "copyExtraSize": "An extra copy is on drive {drive}: ({size}).",
+    "copyDelete": "Delete That Copy…",
+    "copyDeleteTitle": "Delete the extra copy of {title}?",
+    "copyDeleteBody": "The copy on drive {drive}: is deleted from the library folder {folder}. The copy that plays stays, and so do the settings and saves jmac keeps for the game. Anything the game saved inside this copy's own folder is deleted with it.",
+    "copyDeleteBodySize": "The copy on drive {drive}: ({size}) is deleted from the library folder {folder}. The copy that plays stays, and so do the settings and saves jmac keeps for the game. Anything the game saved inside this copy's own folder is deleted with it.",
+    "copyDeleteConfirm": "Delete",
+    "compat": "How it plays",
+    "protondb": "Linux players rate it {tier} ({reports} reports). A hint, not a promise.",
+    "anticheat": "Anti-cheat: {name}",
+    "launcher": "Needs {name}",
+    "flag": "Known issue: {flag}",
+    "lastSession": "Last time it {outcome}.",
+    "steamRoute": "The next Play goes through Steam.",
+    "frames": "Frame time {p50} ms (99%: {p99} ms)",
+    "fallback": "Switched graphics from {from} to {to}.",
+    "outcome": {
+      "cleanExit": "quit normally",
+      "crash": "quit unexpectedly",
+      "noWindow": "didn't open a window",
+      "hung": "stopped responding",
+      "stoppedByUser": "was stopped",
+      "launcherHandoff": "handed over to its launcher",
+      "needsLauncher": "needed its launcher",
+      "steamNotReady": "needed Steam",
+      "orphaned": "ended while jmac was closed"
+    },
+    "log": "Log",
+    "logEmpty": "The log appears here while the game runs.",
+    "advanced": "Advanced",
+    "dataId": "Settings and saves",
+    "engineId": "Game engine",
+    "revealFiles": "Show Game Files",
+    "restorePoints": "Restore points",
+    "noRestorePoints": "No restore points yet. One is made after the first time the game runs well.",
+    "lastGood": "Last good: {date}",
+    "restoreLastGood": "Restore Last Good",
+    "restoreTitle": "Restore {title} to its last good state?",
+    "restoreBody": "Its settings and saves go back to {date}, the last time it ran well. Changes since then are lost. The game files stay as they are.",
+    "restoreConfirm": "Restore",
+    "reset": "Reset Settings (Keep Saves)",
+    "resetTitle": "Reset the settings of {title}?",
+    "resetBody": "jmac sets this game up again from scratch. Its saves are kept.",
+    "resetConfirm": "Reset",
+    "resetInSteam": "This game plays inside the Windows Steam app, so it has no reset of its own. To start over, repair the Windows Steam app on the Steam page. Your games stay installed.",
+    "started": "Started. Follow it in Downloads.",
+    "learned": "Learned on this Mac: {renderer} works best here.",
+    "learnedWins": "Good runs with it: {wins}",
+    "forget": "Forget What Was Learned",
+    "forgotten": "jmac starts with the recommended order next time.",
+    "testedOn": "Last tested on {on}",
+    "protondbPending": "Too few Linux players have rated it yet ({reports} reports).",
+    "protondbTrending": "Recent reports: {tier}",
+    "protondbBest": "Best report: {tier}",
+    "protondbOob": "{percent}% ran without changes",
+    "protondbConfidence": "Confidence: {confidence}",
+    "protondbSidecar": "From ProtonDB's monthly data ({snapshot}).",
+    "protondbLive": "From ProtonDB, fetched {date}.",
+    "protondbNotApplied": "jmac applies nothing from these reports.",
+    "draft": "Draft",
+    "draftBody": "Fixes imported for this game are drafts: they change nothing until the game is tested with them.",
+    "anticheatSupport": {
+      "notSupported": "Its anti-cheat refuses to run on a Mac this way, so online play is blocked.",
+      "wineProton": "Its anti-cheat is known to allow play outside Windows.",
+      "unknown": "Nobody has reported yet whether its anti-cheat allows this."
+    },
+    "blocked": "Can't be played here",
+    "severity": {
+      "blocks": "Blocks play",
+      "warns": "Known issue",
+      "info": "Note"
+    },
+    "attention": {
+      "title": "This game needs attention",
+      "body": "jmac tried every graphics option that fits this game, and none of them worked.",
+      "attempts": "What was tried",
+      "skipped": "Not tried",
+      "copy": "Copy Details",
+      "copied": "Details copied.",
+      "showLog": "Show Log",
+      "tryAgain": "Try Again"
+    },
+    "handOff": {
+      "steamac": "Open in steamac",
+      "nativeSteam": "Play in Steam",
+      "getSteamac": "Get steamac",
+      "getNativeSteam": "Get Steam for Mac",
+      "linux": "This game only runs on Linux. steamac plays the Linux version on this Mac.",
+      "linuxMissing": "This game only runs on Linux. Install steamac to play it on this Mac.",
+      "mac": "This game has a Mac version, which Steam for Mac plays.",
+      "apps": {
+        "steamac": "steamac",
+        "nativeSteam": "Steam for Mac"
+      },
+      "done": {
+        "run": "Opened {app}.",
+        "install": "Opened {app} to install the game.",
+        "installHandler": "Opened the download page of {app}."
+      }
+    },
+    "bundle": "Create Diagnostics Bundle",
+    "bundleHint": "A zip file with this game's logs and settings, with personal details removed.",
+    "settings": {
+      "title": "Settings for this game",
+      "tabs": {
+        "display": "Display",
+        "input": "Input",
+        "graphics": "Graphics",
+        "launch": "Launch Options",
+        "compat": "Compatibility"
+      },
+      "default": "Default",
+      "on": "On",
+      "off": "Off",
+      "now": "Now: {value} · {layer}",
+      "saved": "Saved. It applies the next time the game starts.",
+      "explainFailed": "jmac can't show what is in effect for this game right now. You can still change its settings.",
+      "retina": "Full Retina resolution",
+      "retinaHint": "Sharper, but games run slower at full resolution.",
+      "maxFps": "Frame rate limit",
+      "maxFpsNone": "No limit",
+      "maxFpsValue": "{fps} fps",
+      "hud": "Show the frame rate (Metal HUD)",
+      "metalfx": "MetalFX upscaling",
+      "optionIsAlt": "Option key works as Alt",
+      "commandIsCtrl": "Command key works as Ctrl",
+      "cursorClipping": "Keep the pointer inside the game window",
+      "experimental": "Allow experimental graphics",
+      "dxr": "Ray tracing (D3DMetal)",
+      "d3dmetalMtl4": "Metal 4 (D3DMetal)",
+      "chainHint": "Drag to reorder, or use Move Up and Move Down.",
+      "moveUp": "Move Up",
+      "moveDown": "Move Down",
+      "saveOrder": "Use This Order",
+      "resetOrder": "Use Recommended Order",
+      "chainNoApi": "jmac couldn't tell which graphics API this game uses, so it has no graphics options to offer. Create a diagnostics bundle below and report it.",
+      "chainNone": "No graphics option jmac has fits this game right now, so there is no order to change.",
+      "sync": "Synchronisation",
+      "syncValues": {
+        "msync": "Fast",
+        "server": "Compatibility"
+      },
+      "steamLaunch": "How the game starts",
+      "steamLaunchValues": {
+        "direct": "Directly (keeps Game Mode)",
+        "applaunch": "Through Steam (no Game Mode)"
+      },
+      "source": "Version to play",
+      "sourceValues": {
+        "macos": "Mac",
+        "windows": "Windows",
+        "linux": "Linux"
+      },
+      "variants": "Program to start",
+      "variantDefault": "Steam's default",
+      "args": "Extra launch arguments",
+      "argsHint": "What you type here replaces the game's own arguments (shown under “Now”). To keep any of them, type them here too.",
+      "argsSave": "Save Arguments",
+      "steamOption": "Copy Steam Launch Option",
+      "steamOptionHint": "For Steam's own Play button: paste it in Steam, under the game's Properties ▸ Launch Options. jmac never changes Steam's settings itself.",
+      "steamOptionPending": "Not available yet: jmac can't pass this game's settings to Steam's own Play button. Play from jmac to use them. jmac never changes Steam's settings itself.",
+      "steamOptionCopied": "Copied. Paste it into the game's Launch Options in Steam.",
+      "copyFailed": "Couldn't copy."
+    }
+  },
+  "steam": {
+    "title": "Steam",
+    "intro": "Your Steam account, and the Windows Steam app jmac runs for games that need it.",
+    "signedIn": "Signed in as {persona}",
+    "signedOut": "Not signed in",
+    "signIn": "Sign In",
+    "signInBody": "Scan a code with the Steam Mobile app on your phone to see your games. jmac never asks for your password.",
+    "scan": "Open the Steam app on your phone, tap the shield, then scan this code.",
+    "expires": "A new code comes in {s} s.",
+    "expired": "This code expired.",
+    "newCode": "Get a New Code",
+    "cancel": "Cancel",
+    "refresh": "Refresh Library",
+    "signOut": "Sign Out…",
+    "signOutTitle": "Sign out of Steam?",
+    "signOutBody": "jmac forgets your sign-in on this Mac. Your games stay installed.",
+    "signOutConfirm": "Sign Out",
+    "removeClient": "Also remove the Windows Steam app",
+    "revoke": "To remove this Mac from your Steam account too: in the Steam app on your phone, open Steam Guard, then Authorized devices.",
+    "client": {
+      "title": "Windows Steam app",
+      "body": "Some games need Steam's own Windows app. jmac starts it when a game needs it and stops it when it has been idle.",
+      "state": {
+        "absent": "Not set up yet. jmac sets it up the first time a game needs it.",
+        "stopped": "Not running",
+        "starting": "Starting…",
+        "needsLogin": "Waiting for you to sign in, in Steam's own window",
+        "ready": "Running",
+        "updating": "Updating…",
+        "broken": "Damaged. Repair it, or rebuild it if that doesn't help."
+      },
+      "show": "Show Steam Window",
+      "stop": "Stop",
+      "repair": "Repair",
+      "rebuild": "Rebuild…",
+      "rebuildTitle": "Rebuild the Windows Steam app?",
+      "rebuildBody": "jmac sets it up again from scratch, and you sign in once more in Steam's window. Your games stay installed.",
+      "rebuildConfirm": "Rebuild"
+    },
+    "downloader": {
+      "title": "Downloads",
+      "steamroom": "Games download with jmac's built-in Steam downloader.",
+      "depotdownloader": "Games download with DepotDownloader.",
+      "client": "Games download with the Windows Steam app."
+    },
+    "folders": {
+      "title": "Library folders",
+      "empty": "No library folders yet.",
+      "games": "{n} games",
+      "disconnected": "Drive not connected",
+      "add": "Add Existing Steam Library…",
+      "remove": "Remove…",
+      "removeTitle": "Stop using this library folder?",
+      "removeBody": "jmac stops using {name}. The games in it stay on the disk.",
+      "removeConfirm": "Remove",
+      "addFolder": "Add Folder…",
+      "free": "{free} free",
+      "default": "Default",
+      "drive": "Drive {letter}:"
+    },
+    "downloadQr": {
+      "title": "Approve this download",
+      "body": "This game downloads with DepotDownloader, which asks you once: open the Steam app on your phone, tap the shield, then scan this code.",
+      "hide": "Hide"
+    }
+  },
+  "downloads": {
+    "title": "Downloads",
+    "empty": "Nothing is downloading.",
+    "cancel": "Cancel",
+    "resume": "Resume",
+    "status": {
+      "queued": "Waiting",
+      "running": "In progress",
+      "succeeded": "Done",
+      "failed": "Failed",
+      "cancelled": "Cancelled",
+      "interrupted": "Interrupted",
+      "held": "Paused while you play"
+    },
+    "intro": "Downloads and other tasks jmac runs in the background.",
+    "pause": "Pause",
+    "retry": "Retry",
+    "step": "Step {step} of {of}",
+    "amount": "{done} of {total}",
+    "groups": {
+      "active": "In Progress",
+      "attention": "Needs Attention",
+      "finished": "Finished"
+    },
+    "graphicsNote": "Checking graphics… a few small test windows will flash.",
+    "upToDate": "You have the latest jmac.",
+    "failure": {
+      "lowSpace": {
+        "title": "Not enough space",
+        "body": "This needs {required}, and this Mac has {available} free.",
+        "action": "Open Storage"
+      },
+      "network": {
+        "title": "No connection",
+        "body": "jmac couldn't reach the internet. When you retry, the download picks up where it stopped.",
+        "action": "Retry"
+      },
+      "pruned": {
+        "title": "This download is no longer available",
+        "body": "The website that hosted it took it down. Update jmac to get a newer one.",
+        "action": "Check for Updates"
+      },
+      "interrupted": {
+        "title": "The download stopped",
+        "body": "It stopped before it finished. Resume picks up where it stopped.",
+        "action": "Resume"
+      },
+      "held": {
+        "title": "Paused while you play",
+        "body": "It continues by itself when your last game ends.",
+        "action": "Resume now"
+      }
+    },
+    "untitled": "Working…",
+    "phases": {
+      "fetch": "Downloading",
+      "download": "Downloading",
+      "verify": "Checking files",
+      "extract": "Unpacking",
+      "import": "Importing"
+    },
+    "finishedVerbs": {
+      "Installing": "Installed",
+      "Install": "Installed",
+      "Updating": "Updated",
+      "Update": "Updated",
+      "Verifying": "Verified",
+      "Verify": "Verified",
+      "Uninstalling": "Uninstalled",
+      "Uninstall": "Uninstalled",
+      "Removing": "Removed",
+      "Remove": "Removed",
+      "Importing": "Imported",
+      "Import": "Imported",
+      "Exporting": "Exported",
+      "Export": "Exported",
+      "Building": "Built",
+      "Build": "Built",
+      "Rebuilding": "Rebuilt",
+      "Repairing": "Repaired",
+      "Repair": "Repaired",
+      "Creating": "Created",
+      "Create": "Created",
+      "Deleting": "Deleted",
+      "Delete": "Deleted",
+      "Resetting": "Reset",
+      "Rolling": "Rolled",
+      "Refreshing": "Refreshed",
+      "Refresh": "Refreshed",
+      "Scanning": "Scanned",
+      "Scan": "Scanned",
+      "Adopting": "Adopted",
+      "Checking": "Checked",
+      "Check": "Checked",
+      "Freeing": "Freed",
+      "Running": "Ran",
+      "Run": "Ran",
+      "Benchmarking": "Benchmarked",
+      "Downloading": "Downloaded",
+      "Migrating": "Migrated",
+      "Copying": "Copied",
+      "Restoring": "Restored",
+      "Restore": "Restored",
+      "Preparing": "Prepared",
+      "Setting": "Set",
+      "Snapshotting": "Saved a restore point of",
+      "Saving": "Saved",
+      "Moving": "Moved",
+      "Forgetting": "Forgot"
+    }
+  },
+  "welcome": {
+    "title": "Welcome to jmac",
+    "intro": "jmac sets up what Windows games need on this Mac. It takes a few minutes, once.",
+    "status": {
+      "pending": "Waiting",
+      "active": "In progress",
+      "done": "Done",
+      "failed": "Needs attention",
+      "skipped": "Skipped"
+    },
+    "check": {
+      "title": "Check this Mac",
+      "body": "macOS version, Rosetta, disk format and free space.",
+      "running": "Checking…"
+    },
+    "engine": {
+      "title": "Install the game engine",
+      "body": "About {size} from the open-source projects that run Windows games on macOS.",
+      "action": "Install",
+      "installed": "Installed",
+      "installing": "Installing… {percent}",
+      "licences": "Licences",
+      "waiting": "Finish the check first.",
+      "bodyInstalled": "From the open-source projects that run Windows games on macOS."
+    },
+    "graphics": {
+      "title": "Check graphics",
+      "body": "Checking graphics… a few small test windows will flash.",
+      "action": "Check Graphics",
+      "done": "Graphics work on this Mac.",
+      "failed": "The graphics check didn't pass. Games may still run with other graphics options."
+    },
+    "steam": {
+      "title": "Sign in to Steam",
+      "optional": "Optional",
+      "body": "Signing in needs the Steam Mobile app on your phone: you scan a code with it. Get the app from the App Store or Google Play first.",
+      "action": "Show Code",
+      "asking": "Asking Steam for a code…",
+      "scan": "Open the Steam app on your phone, tap the shield, then scan this code.",
+      "signedIn": "Signed in as {persona}",
+      "skip": "Not Now"
+    },
+    "d3dmetal": {
+      "title": "Add Apple's D3DMetal",
+      "optional": "Optional",
+      "body": "D3DMetal comes from Apple's Game Porting Toolkit. A few newer games run best with it, but most games don't need it, so this step is optional.",
+      "found": "Found {name} ({size}) in your Downloads.",
+      "importFound": "Import",
+      "choose": "Choose Disk Image…",
+      "imported": "Imported",
+      "skip": "Not Now"
+    },
+    "finish": "Start Playing",
+    "updateNone": "You have the latest jmac. A newer engine build comes with the next release.",
+    "updateFound": "jmac {version} is available.",
+    "comingSoon": "This part of jmac isn't built yet.",
+    "failure": {
+      "macos": {
+        "title": "jmac needs macOS 15 or later",
+        "body": "This Mac runs an older version of macOS. Update macOS in System Settings, then open jmac again.",
+        "action": "Check Again"
+      },
+      "apfs": {
+        "title": "jmac needs an APFS disk",
+        "body": "jmac shares game files between copies without using extra space, which only works on APFS. Your home folder isn't on an APFS disk.",
+        "action": "Check Again"
+      },
+      "rosetta": {
+        "title": "Rosetta is needed",
+        "body": "Windows games run through Rosetta, Apple's translator for Intel apps. macOS installs it in its own window and asks you to accept Apple's licence.",
+        "action": "Install Rosetta"
+      },
+      "lowSpace": {
+        "title": "Not enough space",
+        "body": "Setting up needs {required}, and this Mac has {available} free.",
+        "action": "Open Storage"
+      },
+      "network": {
+        "title": "No connection",
+        "body": "jmac couldn't reach the internet. When you retry, the download picks up where it stopped.",
+        "action": "Retry"
+      },
+      "pruned": {
+        "title": "This engine build is no longer available",
+        "body": "The website that hosted it took it down. Update jmac to get a newer one.",
+        "action": "Check for Updates"
+      },
+      "interrupted": {
+        "title": "The download stopped",
+        "body": "It stopped before it finished. Resume picks up where it stopped.",
+        "action": "Resume"
+      }
+    },
+    "rosetta": {
+      "title": "Install Rosetta",
+      "body": "If macOS didn't show its window, install Rosetta this way: open Terminal (in Applications ▸ Utilities), paste this command, press Return, and agree to Apple's licence when it asks. Then check again.",
+      "command": "softwareupdate --install-rosetta",
+      "copy": "Copy Command",
+      "copied": "Copied. Paste it into Terminal.",
+      "copyFailed": "Couldn't copy. Select the command and copy it.",
+      "checkAgain": "Check Again",
+      "faq": "About Rosetta and Intel apps"
+    }
+  },
+  "engines": {
+    "title": "Engines",
+    "intro": "The pieces jmac uses to run Windows games, each from its own open-source project.",
+    "groups": {
+      "runtime": "Game engines",
+      "renderer": "Graphics",
+      "component": "Components",
+      "imported": "Imported",
+      "derived": "Built on this Mac"
+    },
+    "state": {
+      "installed": "Installed",
+      "available": "Not installed",
+      "installing": "Installing",
+      "broken": "Damaged",
+      "userFetched": "Downloaded by you",
+      "userImported": "Imported"
+    },
+    "experimentalTier": "Experimental",
+    "setupItem": "Part of setup",
+    "usedBy": "Used by {n}",
+    "licence": "Licence: {licence}",
+    "notRedistributable": "Not shared in exports",
+    "install": "Install",
+    "verify": "Verify",
+    "repair": "Repair",
+    "uninstall": "Uninstall…",
+    "showExperimental": "Show experimental graphics",
+    "experimentalHint": "Experimental graphics are never picked automatically.",
+    "previewTitle": "Uninstall {name}?",
+    "previewBody": "This frees {size}.",
+    "previewKept": "Kept",
+    "previewRemoved": "Removed",
+    "blocked": "Can't uninstall yet",
+    "confirm": "Uninstall",
+    "cancel": "Cancel",
+    "integrity": "A file didn't check out: {detail}",
+    "validationTitle": "Graphics checks",
+    "validationEmpty": "No graphics check has run yet.",
+    "validationReady": "Ready",
+    "validationNotReady": "Not ready",
+    "passed": "Passed",
+    "failed": "Failed",
+    "runCheck": "Run Graphics Check",
+    "d3dmetalTitle": "Apple's D3DMetal",
+    "empty": "No engines are listed.",
+    "d3dmetalWizard": {
+      "step1": "1. Get Apple's Game Porting Toolkit",
+      "step1Body": "It's free, but you download it yourself: jmac never downloads it. On Apple's page, download the newest “Evaluation environment for Windows games” disk image (a .dmg file). Sign in with your Apple Account when Apple asks (a free one works).",
+      "open": "Open Apple's Page",
+      "opened": "Apple's page opened in your browser.",
+      "step2": "2. Find the disk image",
+      "step2Body": "jmac can look for it in your Downloads folder, or you choose the file yourself.",
+      "look": "Look in Downloads",
+      "notFound": "There is no Game Porting Toolkit disk image in Downloads yet. If it's somewhere else, or macOS didn't allow the look, use Choose Disk Image… below.",
+      "step3": "3. Import it",
+      "imports": "Imported versions",
+      "version": "Version {version}"
+    }
+  },
+  "storage": {
+    "title": "Storage",
+    "intro": "What jmac keeps on this Mac.",
+    "free": "{free} free",
+    "reserve": "jmac always leaves {reserve} free.",
+    "totals": {
+      "games": "Games",
+      "artifacts": "Engines",
+      "archives": "Kept downloads",
+      "caches": "Caches",
+      "logs": "Logs"
+    },
+    "gamesTitle": "Games",
+    "gameFiles": "Game files",
+    "gameData": "Settings and saves",
+    "gameSnapshots": "Restore points",
+    "noGames": "No games are installed.",
+    "purgeTitle": "Free up space",
+    "purge": {
+      "archives": "Remove Kept Downloads",
+      "caches": "Clear Caches",
+      "logs": "Clear Logs",
+      "snapshots": "Remove Old Restore Points"
+    },
+    "purgeConfirmTitle": "Free up space?",
+    "purgeConfirmBody": "This removes {what}. Games and their saves are kept.",
+    "purgeConfirm": "Remove",
+    "volumesTitle": "Disks",
+    "volumeFree": "{free} free of {total}",
+    "dataRoot": "jmac's data",
+    "foldersOn": "Library folders: {names}",
+    "foldersTitle": "Library folders",
+    "lowSpace": "Space is low. jmac keeps {reserve} free and won't start new downloads below that.",
+    "readOnly": "Your disk is full, so jmac can't save changes. Free up space to continue.",
+    "openGame": "Open"
+  },
+  "diagnostics": {
+    "title": "Diagnostics",
+    "intro": "Checks and reports that help when a game doesn't run.",
+    "checksTitle": "System check",
+    "runDoctor": "Check Again",
+    "leaks": "Programs left running: {n}",
+    "staging": "Unfinished installs cleaned up: {n}",
+    "sessionsTitle": "Recent games",
+    "noSessions": "No game has run since jmac started.",
+    "bundle": "Create Diagnostics Bundle",
+    "bundleHint": "A zip file with logs and settings, with personal details removed.",
+    "graphics": "Run Graphics Check",
+    "session": {
+      "warming": "Getting ready",
+      "starting": "Starting",
+      "waitingWindow": "Starting",
+      "running": "Running",
+      "stopping": "Stopping",
+      "exited": "Ended"
+    },
+    "frames": "Frame time {p50} ms (99%: {p99} ms)",
+    "stop": "Stop",
+    "canaryTitle": "Graphics checks on this Mac",
+    "canaryEmpty": "No graphics check has run on this version of macOS and these engines yet.",
+    "canaryHead": {
+      "case": "Check",
+      "renderer": "Graphics",
+      "runtime": "Game engine",
+      "verdict": "Result",
+      "at": "When"
+    },
+    "verdict": {
+      "pass": "Passed",
+      "fail": "Failed"
+    },
+    "framesShow": "Frame Times",
+    "framesTitle": "Frame times of {title}",
+    "framesNone": "No frame times were recorded for this game.",
+    "framesSummary": "{frames} frames · slowest {max} ms",
+    "framesSteady": "steady from frame {frame} of {frames}",
+    "framesTarget": "{ms} ms",
+    "log": "Log",
+    "ended": "Ended: {outcome}",
+    "renderer": "Graphics: {renderer}",
+    "rosetta": "Rosetta and Intel apps"
+  },
+  "settings": {
+    "title": "Settings",
+    "steamClientIdleTimeoutMin": "Keep Steam open after a game (minutes)",
+    "speculativeWarm": "Get a game ready when you select it",
+    "maxGuiSessions": "Games at the same time",
+    "stopGamesOnQuit": "Stop games when jmac quits",
+    "pauseDownloadsWhilePlaying": "Pause downloads while playing",
+    "verboseLogs": "Detailed logs",
+    "checkForUpdates": "Check for updates",
+    "experimentalRenderers": "Experimental graphics",
+    "protondbOnline": "Ask ProtonDB how a game plays on Linux",
+    "protondbOnlineHint": "A game's page then shows recent ratings from ProtonDB. jmac sends the game's Steam ID to protondb.com.",
+    "foldersTitle": "Library folders",
+    "updatesTitle": "Updates"
+  },
+  "update": {
+    "available": "jmac {version} is available",
+    "published": "Released {date}",
+    "open": "Open Download Page",
+    "later": "Later",
+    "title": "Updates",
+    "check": "Check Now",
+    "checking": "Checking…",
+    "upToDate": "You have the latest version of jmac.",
+    "off": "jmac doesn't check for updates. Turn on Check for updates in Settings to hear about new versions."
+  },
+  "move": {
+    "later": "Not Now",
+    "dragTitle": "Drag jmac to Applications",
+    "dragBody": "jmac is running from a temporary place macOS picked for downloaded apps. Quit jmac, drag it into your Applications folder in Finder, then open it from there.",
+    "dragReveal": "Show in Finder"
+  },
+  "notify": {
+    "installed": {
+      "title": "Ready to play",
+      "body": "{label}"
+    },
+    "finished": {
+      "title": "Done",
+      "body": "{label}"
+    },
+    "failed": {
+      "title": "Couldn't finish",
+      "body": "{label}: {message}"
+    },
+    "interrupted": {
+      "title": "Stopped before finishing",
+      "body": "{label}: {message}"
+    },
+    "crashed": {
+      "title": "{title} quit unexpectedly",
+      "body": "Open it in jmac to see what happened."
+    },
+    "crashedUnknown": {
+      "title": "A game quit unexpectedly",
+      "body": "Open jmac to see what happened."
+    },
+    "steamLogin": {
+      "title": "Steam needs you to sign in",
+      "body": "Sign in once in the Windows Steam app: press Sign In to Steam on the game's page (or Show Steam Window on the Steam page), then press Play again. jmac never sees your password."
+    },
+    "steamReauth": {
+      "title": "Sign in to Steam again",
+      "body": "Open jmac and scan a new code with the Steam app on your phone."
+    },
+    "update": {
+      "title": "A new version of jmac is available",
+      "body": "{message}"
+    },
+    "welcome": {
+      "title": "jmac can notify you",
+      "body": "jmac tells you here when a game is ready to play or needs you."
+    }
+  },
+  "menu": {
+    "copied": "Diagnostics copied.",
+    "copyFailed": "Couldn't copy diagnostics."
+  },
+  "confirm": {
+    "launchTitle": "Play this game?",
+    "launchBody": "Another app asked jmac to start this game.",
+    "launchAction": "Play",
+    "repairTitle": "Repair this exported game?",
+    "repairBody": "An exported game couldn't start and asked jmac to repair it.",
+    "repairAction": "Repair",
+    "cancel": "Cancel",
+    "nothing": "Nothing to confirm."
+  },
+  "errorScreen": {
+    "title": "Something went wrong",
+    "body": "This window hit an unexpected problem. Reloading it is safe: your games and downloads keep running.",
+    "reload": "Reload",
+    "copyDiagnostics": "Copy diagnostics",
+    "copied": "Copied",
+    "dismiss": "Dismiss"
+  },
+  "contractMismatch": {
+    "title": "jmac needs to be reinstalled",
+    "body": "This window and the rest of jmac are from different versions. Download jmac again and replace this copy."
+  },
+  "notImplemented": {
+    "title": "Coming soon",
+    "body": "This part of jmac isn't built yet.",
+    "action": "OK"
+  },
+  "error": {
+    "notFound": {
+      "title": "Not found",
+      "body": "jmac couldn't find what you asked for. It may have been removed.",
+      "action": "Refresh"
+    },
+    "invalidInput": {
+      "title": "That didn't work",
+      "body": "jmac couldn't use what was entered or chosen.",
+      "action": "Try again"
+    },
+    "conflict": {
+      "title": "This can't be done right now",
+      "body": "jmac can't do this right now. Try again in a moment. If it keeps happening, create a diagnostics bundle on the Diagnostics page and report it.",
+      "action": "Try again"
+    },
+    "busy": {
+      "title": "jmac is busy",
+      "body": "Another task is using this. It can continue once that task finishes.",
+      "action": "Show Downloads"
+    },
+    "needsUserAction": {
+      "title": "Your help is needed",
+      "body": "jmac needs you to do something first, like signing in or allowing access.",
+      "action": "Continue"
+    },
+    "network": {
+      "title": "No connection",
+      "body": "jmac couldn't reach the internet. Check your connection, then try again. Downloads pick up where they stopped.",
+      "action": "Retry"
+    },
+    "noSpace": {
+      "title": "Not enough space",
+      "body": "There isn't enough free space on this Mac to finish.",
+      "action": "Free up space"
+    },
+    "integrity": {
+      "title": "A file didn't check out",
+      "body": "A file didn't match what jmac expected, so it wasn't used. Repair it on the Engines page, or verify the game on its page.",
+      "action": "Repair"
+    },
+    "unsupported": {
+      "title": "Not supported",
+      "body": "This isn't supported on this Mac or for this game yet.",
+      "action": "OK"
+    },
+    "timeout": {
+      "title": "That took too long",
+      "body": "The task didn't finish in time and was stopped.",
+      "action": "Try again"
+    },
+    "internal": {
+      "title": "Something went wrong",
+      "body": "jmac hit an unexpected problem. Copy the diagnostics, or create a diagnostics bundle on the Diagnostics page, to report it.",
+      "action": "Copy diagnostics"
+    }
+  },
+  "notice": {
+    "coreReadOnly": {
+      "title": "Your disk is full",
+      "body": "jmac can't save changes until there's more free space. Your games are safe.",
+      "action": "Free up space"
+    },
+    "crashedLastRun": {
+      "title": "jmac quit unexpectedly",
+      "body": "A crash report was saved. Include it when you report the problem.",
+      "action": "Copy diagnostics"
+    },
+    "leakedProcess": {
+      "title": "A game left something running",
+      "body": "jmac stopped a program a game left behind.",
+      "action": "OK"
+    },
+    "windowServerFlood": {
+      "title": "A game was stopped",
+      "body": "It was overloading macOS with window updates, which can freeze your Mac.",
+      "action": "Show details"
+    },
+    "activationRefused": {
+      "title": "Click the game in the Dock",
+      "body": "macOS didn't bring the game to the front. Click its icon in the Dock.",
+      "action": "OK"
+    },
+    "shaderWarmup": {
+      "title": "The first launch may stutter",
+      "body": "The game is preparing its graphics. It gets smoother as you play.",
+      "action": "OK"
+    },
+    "driveNotConnected": {
+      "title": "A games drive isn't connected",
+      "body": "Connect the drive that holds these games to play them.",
+      "action": "OK"
+    },
+    "cloudNotSynced": {
+      "title": "Saves aren't synced with Steam Cloud",
+      "body": "This game's saves stay on this Mac.",
+      "action": "OK"
+    },
+    "applaunchNoGameMode": {
+      "title": "Game Mode is off for this game",
+      "body": "It was started through Steam, so macOS doesn't treat it as a game.",
+      "action": "OK"
+    },
+    "updateAvailable": {
+      "title": "A new version of jmac is available",
+      "body": "Download it to get the latest fixes.",
+      "action": "Download"
+    },
+    "needsAttention": {
+      "title": "This game needs attention",
+      "body": "None of the graphics options worked for this game.",
+      "action": "Show details"
+    },
+    "steamClientRestart": {
+      "title": "Restart Steam to see this game",
+      "body": "The Windows Steam client was busy, so it won't show this game as installed until it restarts.",
+      "action": "OK"
+    },
+    "installingRuntime": {
+      "title": "Installing the engine for this game",
+      "body": "This game needs another version of the game engine. It starts once the download finishes.",
+      "action": "Show Downloads"
+    },
+    "steamRestartForDisplays": {
+      "title": "Restarting Steam for the current display",
+      "body": "The main display changed while Steam (Windows) was running. jmac is restarting it so your game sees the current displays. This start takes a little longer.",
+      "action": "OK"
+    }
+  },
+  "launchers": {
+    "ea-app": "EA app",
+    "ubisoft-connect": "Ubisoft Connect",
+    "rockstar": "Rockstar Games Launcher",
+    "battle-net": "Battle.net"
+  },
+  "toast": {
+    "region": "Messages",
+    "dismiss": "Dismiss",
+    "fallback": {
+      "title": "Switched to {to}",
+      "body": "{from} didn't work for {title}, so jmac tried {to}. If the game plays well, jmac starts with it next time.",
+      "game": "this game",
+      "attempt": "Try {n}"
+    }
+  },
+  "faq": {
+    "rosetta": {
+      "title": "Rosetta and Intel apps",
+      "items": [
+        {
+          "q": "macOS says “Support Ending for Intel-based Apps”. Is something wrong?",
+          "a": "No. macOS shows this about jmac's hidden launchers, one per game, with names such as steam-client-… . Windows games currently run through Apple's Rosetta translator, so macOS flags them. Nothing is broken and you don't need to do anything: games keep working on macOS 26 and 27."
+        },
+        {
+          "q": "What happens after macOS 27?",
+          "a": "Apple says that after macOS 27, Rosetta continues only for certain older games, and has not said whether that covers Windows games. jmac is working out what this means for Windows games and will say here what changes."
+        },
+        {
+          "q": "Why would Rosetta be missing?",
+          "a": "A new Mac doesn't have Rosetta until something asks for it, and upgrading to macOS 27.0 or 27.1 removed it. macOS 27.2 and later keep it when you upgrade. When it's missing, jmac's check of this Mac says so."
+        },
+        {
+          "q": "A jmac launcher went to the Trash.",
+          "a": "If a launcher is moved to the Trash, jmac makes it again the next time you play that game."
+        }
+      ]
+    }
+  },
+  "space": {
+    "needs": "This needs {required}, and {available} is free.",
+    "open": "Open Storage"
+  },
+  "controllers": {
+    "title": "Controllers",
+    "intro": "Game controllers connected to this Mac, and what games see.",
+    "empty": "No controller is connected. Connect one with Bluetooth or a cable.",
+    "seenByMacos": "macOS sees it",
+    "notSeenByMacos": "macOS doesn't see it",
+    "seenByGames": "Games see it",
+    "notSeenByGames": "Games don't see it",
+    "duplicate": "Games see it twice, so some games count two controllers.",
+    "battery": "Battery {percent}%",
+    "rawHid": "Connection",
+    "rawHidValues": {
+      "auto": "Automatic",
+      "on": "Direct (raw HID)",
+      "off": "Standard"
+    },
+    "rawHidNote": "A new connection takes effect once the games using the controller are quit and started again (for Steam games, once Steam restarts), or once the controller is plugged in again.",
+    "test": "Test Controllers",
+    "stop": "Stop",
+    "testing": "Press buttons and move the sticks. The test ends after 60 seconds.",
+    "rumble": "Press A: a controller that games see as an Xbox controller vibrates briefly.",
+    "wineSees": "What games see",
+    "wineSeesIntro": "Each input as a Windows game receives it, by the slot it arrives in.",
+    "slotXinput": "Xbox controller (XInput) {n}",
+    "slotDinput": "Controller (DirectInput) {n}",
+    "slotOther": "{slot}",
+    "slotConnected": "Connected",
+    "slotDisconnected": "Disconnected",
+    "noInput": "No input yet.",
+    "input": "{control}: {value}",
+    "hatAngle": "{degrees}°",
+    "hatCentred": "centred",
+    "refresh": "Refresh"
+  },
+  "recovery": {
+    "rosetta": {
+      "asked": "macOS should now ask to install Rosetta in its own window. Follow its steps, then come back to jmac: it checks again by itself. If no window appeared, use the steps below.",
+      "noWindow": "jmac couldn't open macOS's Rosetta installer. Install Rosetta with the steps below."
+    },
+    "terminal": {
+      "title": "Use jmac in Terminal",
+      "body": "jmac also works as a command in Terminal. Nothing in the app needs it.",
+      "copy": "Copy Command",
+      "copied": "Copied. Paste it into Terminal.",
+      "copyFailed": "Couldn't copy. Select the command and copy it.",
+      "install": "Add jmac to Terminal",
+      "installed": "Done. Type jmac in a new Terminal window.",
+      "notOnPath": "Terminal doesn't look in {dir} yet. Paste this into Terminal once, then open a new Terminal window:",
+      "taken": "Another jmac command is already in {dir}, so jmac left it alone. Use the command above instead.",
+      "notReady": "The command isn't ready yet. Quit jmac and open it again.",
+      "translocated": "The command is made once jmac is in your Applications folder. Quit jmac, drag it into your Applications folder in Finder, then open it again."
+    },
+    "diagnostics": {
+      "stopLeftovers": "Stop Leftover Programs",
+      "stopTitle": "Stop the programs left running?",
+      "stopBody": "jmac stops the Windows programs that no running game uses. Games that are running now keep running.",
+      "stopConfirm": "Stop Programs",
+      "stopped": "Stopped {n} program(s) left running.",
+      "nothingStopped": "No program was left running.",
+      "rebuild": "Rebuild Index",
+      "rebuildTitle": "Rebuild jmac's index?",
+      "rebuildBody": "jmac reads its installed engines and games again from the files on this Mac. Nothing is downloaded or deleted.",
+      "rebuildConfirm": "Rebuild",
+      "rebuilt": "Rebuilt the index from {n} item(s).",
+      "rebuildWait": "Wait for the tasks on the Downloads page to finish first."
+    },
+    "actions": {
+      "checkAgain": "Check Again",
+      "installRosetta": "Install Rosetta",
+      "openStorage": "Open Storage",
+      "openEngines": "Open Engines",
+      "openSteam": "Open Steam",
+      "stopLeftovers": "Stop Leftover Programs",
+      "rebuildIndex": "Rebuild Index",
+      "graphicsCheck": "Run Graphics Check"
+    },
+    "checks": {
+      "lanes": {
+        "warn": "No game engine is installed yet. Install it from Get Started or on the Engines page.",
+        "fail": "A game engine is missing one of its parts. Open Engines and install what's missing."
+      },
+      "moltenvk_icd": {
+        "warn": "No Vulkan graphics driver is installed yet. Some games need one: install it on the Engines page.",
+        "fail": "A graphics driver's files are damaged. Open Engines and use Repair."
+      },
+      "macos": {
+        "warn": "The graphics check hasn't run on this version of macOS and these engines yet, or its last run found something unexpected. Run it again.",
+        "fail": "This version of macOS can't run jmac's game engines. Update macOS in System Settings ▸ General ▸ Software Update, and check for a newer jmac in Settings."
+      },
+      "rosetta": {
+        "warn": "jmac couldn't tell whether Rosetta is installed. Check again.",
+        "fail": "Rosetta isn't installed, and Windows games need it. Install Rosetta: macOS shows its own window and asks you to accept Apple's licence."
+      },
+      "apfs": {
+        "warn": "jmac couldn't read the format of its disk. Check again.",
+        "fail": "jmac's data folder is on a disk that isn't formatted as APFS. jmac needs an APFS disk, such as your Mac's built-in disk."
+      },
+      "space": {
+        "warn": "This Mac is low on free space. Free some space on the Storage page.",
+        "fail": "This Mac is almost out of space, so jmac can't install anything. Free some space on the Storage page."
+      },
+      "screen_lock": {
+        "warn": "jmac couldn't tell whether the screen is locked. Check again."
+      },
+      "displays": {
+        "warn": "jmac couldn't read the displays. Check again."
+      },
+      "artifacts": {
+        "warn": "Some game engine files look damaged. Open Engines, use Verify, then Repair what it finds damaged.",
+        "fail": "jmac couldn't read its list of installed engines. Rebuild the index to read it again from the files."
+      },
+      "locks": {
+        "warn": "A lock left behind by a crash is cleared by the next run. Nothing to do."
+      },
+      "gameFolders": {
+        "warn": "Some games' settings folders are missing their records. Rebuild the index to restore them."
+      },
+      "leaks": {
+        "warn": "Windows programs are still running that no game uses. Stop them to free memory.",
+        "fail": "jmac couldn't list the running programs. Check again."
+      },
+      "staging": {
+        "warn": "Leftovers of an unfinished install are cleaned up the next time jmac starts. Nothing to do."
+      },
+      "windowserver": {
+        "warn": "macOS's window system was flooded with messages recently, which can make the Mac slow. If it feels slow, quit running games."
+      },
+      "steam": {
+        "warn": "jmac couldn't read Steam's state. Open Steam to check it."
+      },
+      "data_root_depth": {
+        "warn": "jmac's data folder has a long path, so a few games' files may not fit. If a game fails, create a diagnostics bundle below and report it.",
+        "fail": "jmac's data folder has a path too long for some games' files, so games may fail. Create a diagnostics bundle below and report it."
+      },
+      "other": "If this stays, create a diagnostics bundle below and report it."
+    },
+    "update": {
+      "failed": "Couldn't check for updates.",
+      "notFound": "No published release list was found. Try again later.",
+      "network": "Check your internet connection, or try again later.",
+      "other": "Try again later.",
+      "retry": "Try Again"
+    }
+  }
+}

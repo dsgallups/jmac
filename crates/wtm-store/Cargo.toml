@@ -1,0 +1,35 @@
+[package]
+name = "wtm-store"
+description = "paths, receipts, prefix-meta files, state.sqlite, journal, locks, GC"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Turns on `fail` failpoints for the T2 chaos tests (`cargo nextest run -p wtm-it --features failpoints`).
+failpoints = ["dep:fail", "fail/failpoints"]
+
+[dependencies]
+wtm-model.workspace = true
+wtm-sys.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+sha2.workspace = true
+hex.workspace = true
+# state.sqlite (WAL, migrations, the jobs journal). Bundled: one SQLite version on every Mac, with
+# the STRICT tables and JSON functions 0001_core.sql uses.
+rusqlite = { workspace = true, features = ["bundled"] }
+# The dev lock protocol (`devlock`): kill(pid, 0) liveness probe of a lock owner. Free space comes
+# from `wtm_sys::diskspace` (WP-4.10), so the `fs` feature (statvfs) is gone.
+nix = { workspace = true, features = ["signal"] }
+fail = { workspace = true, optional = true }
+
+[dev-dependencies]
+tempfile.workspace = true

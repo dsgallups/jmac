@@ -1,0 +1,6 @@
+[env]
+# The macOS floor (ARCHITECTURE §0). rustc reads it, so every binary gets LC_BUILD_VERSION minos 15.0.
+MACOSX_DEPLOYMENT_TARGET = "15.0"
+
+[alias]
+xtask = "run --package xtask --"

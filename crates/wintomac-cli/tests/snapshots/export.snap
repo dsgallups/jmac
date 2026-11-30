@@ -1,0 +1,10 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+game=steam:967460
+mode=standalone
+bundle=/Users/fake/exports-out/Red Eclipse 2.app
+size_bytes=1488977920
+elapsed_ms=12600

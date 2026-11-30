@@ -1,0 +1,12 @@
+# Unreal Engine 5 (ARCHITECTURE §10.2 "Engine profiles"): as Unreal 4, `-dx11` selects the D3D11
+# RHI. A UE5 title built for SM6 only (Nanite, Lumen) may refuse it; the switched step then fails
+# fast and the self-healing loop (§10.5) moves on to Wine vkd3d.
+schema = 1
+engine = "unreal5"
+title = "Unreal Engine 5"
+license = "CC0-1.0"
+rev = 1
+
+[graphics]
+api_switch = ["-dx11"]
+d3d12 = ["d3dmetal", "dxmt-0.80", "vkd3d-wine"]

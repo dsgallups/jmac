@@ -1,0 +1,49 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: rejections
+---
+[
+  {
+    "renderer": "d3dmetal",
+    "reason": {
+      "kind": "not-imported"
+    }
+  },
+  {
+    "renderer": "dxmt-0.80",
+    "reason": {
+      "kind": "lane-caps",
+      "lane": "upstream",
+      "missing": "macdrv_functions"
+    }
+  },
+  {
+    "renderer": "kosmickrisp-1.4.363.0",
+    "reason": {
+      "kind": "unix-arch",
+      "renderer": "arm64",
+      "runtime": "x86_64"
+    }
+  },
+  {
+    "renderer": "vkd3d-proton-macos-4.8",
+    "reason": {
+      "kind": "experimental"
+    }
+  },
+  {
+    "renderer": "dxmt-0.80",
+    "reason": {
+      "kind": "macos-too-old",
+      "needed": "26.0",
+      "host": "15.6"
+    }
+  },
+  {
+    "renderer": "wined3d-vk",
+    "reason": {
+      "kind": "not-installed",
+      "artifact": "renderer/moltenvk-1.4.2"
+    }
+  }
+]

@@ -1,0 +1,11 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+confirmed=true
+uninstalled=true
+removed=5
+freed_bytes=5753536512
+kept_games=false
+kept_exports=true

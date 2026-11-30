@@ -1,0 +1,20 @@
+# WP-0R.4 attempt 2 (2026-11-01 22:17): the frozen answer. Checked by tests/test_bootlog.py.
+sessions=3
+session.1.updater=May 20 2024 14:26:54
+session.1.hosts=http://127.0.0.1:49651/ (-overridepackageurl); https://cdn.steamstatic.com/client/ (baked in)
+stage1.manifest_url=http://127.0.0.1:49651/steam_client_win32
+stage1.used_override=yes
+session.1.failures=Download failed: http error 404 (127.0.0.1:49651/steam_client_win32)
+session.1.manifest_urls=http://127.0.0.1:49651/steam_client_win32 https://cdn.steamstatic.com/client/steam_client_win32
+session.1.manifest_versions=1769731672
+session.1.package_hosts=cdn.steamstatic.com:2
+session.2.updater=Jan 29 2026 14:35:32
+session.2.hosts=http://127.0.0.1:49651/ (-overridepackageurl); https://client-update.steamstatic.com/ (baked in)
+session.2.manifest_urls=http://127.0.0.1:49651/steam_client_win64
+session.2.manifest_versions=1791918634
+session.2.package_hosts=127.0.0.1:49651:2
+session.3.updater=Oct 13 2026 11:45:33
+override_sessions=3
+cdn_win64_manifest_fetches=0
+client_versions=1791918634
+secs_to_login_window=34

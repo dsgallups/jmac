@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "target": "suite:no-account",
+  "at": "2026-11-09T21:30:00.000Z",
+  "macos_build": "25G83",
+  "focus": "frontmost",
+  "cases": [
+    { "id": "vkquake-librequake", "cache": "cold", "renderer": "winevulkan", "fps_median": 288, "fps_p1_low": 140, "stutter_per_min_milli": 9000, "frames": 5400, "runs": 3 },
+    { "id": "vkquake-librequake", "cache": "warm", "renderer": "winevulkan", "fps_median": 301, "fps_p1_low": 197, "stutter_per_min_milli": 2000, "frames": 5600, "runs": 3 },
+    { "id": "xonotic", "cache": "warm", "renderer": "winemetalgl-3.7.0", "fps_median": 226, "fps_p1_low": 120, "own_fps_milli": 226839, "stutter_per_min_milli": 3000, "frames": 13881, "runs": 3 },
+    { "id": "uzdoom-freedoom-vulkan", "cache": "warm", "renderer": "winevulkan", "fps_median": 410, "fps_p1_low": 250, "stutter_per_min_milli": 0, "frames": 9000, "runs": 3 },
+    { "id": "godot-benchmarks-vulkan", "cache": "warm", "renderer": "winevulkan", "fps_median": 520, "fps_p1_low": 300, "stutter_per_min_milli": 1500, "frames": 7800, "runs": 3 }
+  ]
+}

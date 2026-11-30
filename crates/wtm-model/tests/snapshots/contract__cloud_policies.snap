@@ -1,0 +1,9 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: all
+---
+[
+  "via-api",
+  "via-applaunch",
+  "not-synced"
+]

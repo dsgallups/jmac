@@ -1,0 +1,29 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: sessions
+---
+[
+  {
+    "state": "warming"
+  },
+  {
+    "state": "starting"
+  },
+  {
+    "state": "waitingWindow"
+  },
+  {
+    "state": "running",
+    "gameMode": "identified"
+  },
+  {
+    "state": "stopping"
+  },
+  {
+    "state": "exited",
+    "outcome": {
+      "kind": "cleanExit",
+      "code": 0
+    }
+  }
+]

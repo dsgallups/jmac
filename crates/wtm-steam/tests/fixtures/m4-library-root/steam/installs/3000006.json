@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "appid": 3000006,
+  "downloader": "steamroom",
+  "language": "english",
+  "branch": null,
+  "dlc": [],
+  "dlc_all": true,
+  "buildid": 1,
+  "installdir": "FixtureUbisoft",
+  "scan": {
+    "drm": "third-party-launcher:ubisoft-connect",
+    "launcher": "ubisoft-connect",
+    "anticheat": null,
+    "redists": [],
+    "needs_steam_client": false
+  },
+  "installed_at": 1800000000,
+  "updated_at": 1800000000
+}

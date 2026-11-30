@@ -1,0 +1,31 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: kinds
+---
+[
+  {
+    "kind": "game"
+  },
+  {
+    "kind": "steam-client"
+  },
+  {
+    "kind": "tool",
+    "value": {
+      "tool": "wineboot",
+      "args": "update"
+    }
+  },
+  {
+    "kind": "canary",
+    "value": "d3d11tri-x64-dxmt-0.80"
+  },
+  {
+    "kind": "export",
+    "value": "standalone"
+  },
+  {
+    "kind": "export",
+    "value": "linked"
+  }
+]

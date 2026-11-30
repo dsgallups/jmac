@@ -1,0 +1,410 @@
+# Renderer archives (`[[artifact]]`) and the renderers built from them (`[[renderer]]`)
+# (ARCHITECTURE §6, §8.3, §10.2). Owner after M0: Graphics team (WP-0.5 seeded it).
+#
+# Archive values come from spikes/INVENTORY.md, re-hashed from $DEV/downloads on 2026-11-02;
+# `unpacked_size` is the sum of the regular-file sizes in the archive listing. Paths inside a
+# renderer (strategy dirs, link files, PE flavour dirs, `icd`, `{root}/…` in env values) are
+# relative to the installed artifact's root, which is the archive's extraction root; the ignored
+# test `dev_archives_match_catalog` (crates/wtm-catalog/tests/dev_archives.rs) checks every one of
+# them against the archives in $DEV/downloads.
+#
+# PE flavours [M S01 Q4, checked again 2026-11-02 with the 17-byte stamp at offset 0x40]:
+#   builtin-stamped: DXMT v0.80 (all), DXVK-macOS repack-builtin, WineMetalGL `winemetalgl.dll`;
+#   native (unstamped): DXVK-macOS 20230507 and repack, upstream DXVK, VKD3D-Proton-MacOS,
+#   cnc-ddraw, WineMetalGL `opengl32.dll`.
+# The repack-builtin `d3d11`/`d3d10core` differ from the 20230507 ones only in bytes 0x40–0x5f.
+schema = 1
+
+# ---------------------------------------------------------------------------------------------
+# Archives. The onboarding set ("Install the game engine", §8.3) is Sikarugir, Gcenx 11.21 and the
+# six archives marked `onboarding = true` here: about 492 MB in total.
+
+# DXMT v0.80, the last MIT release. Builtin-stamped tree with its unix half (`winemetal.so`,
+# x86_64, minos 15.0). Needs a CX lane (macdrv_functions) [M INVENTORY #4, S02 §8].
+[[artifact]]
+id = "renderer/dxmt-0.80"
+name = "DXMT 0.80"
+version = "0.80"
+onboarding = true
+unix_arch = "x86_64"
+archive = { format = "tar.gz", size = 18681669, unpacked_size = 53303976, sha256 = "8f260e36b5739e68f3bad613381441385c4dc7b85b78ba8de653d5a6a264529d", urls = ["https://github.com/3Shain/dxmt/releases/download/v0.80/dxmt-v0.80-builtin.tar.gz"], verification = "upstream-digest" }
+provenance = { licence = "MIT", redistributable = true, source = { status = "published", urls = ["https://github.com/3Shain/dxmt/tree/v0.80"] } }
+
+# DXVK-macOS 1.10.3, builtin-stamped d3d11 + d3d10core (D3D10/11 only): the directory overlay for
+# Sikarugir's WINEDLLPATH_DXVK [M S01 Q4, S02 §8].
+[[artifact]]
+id = "renderer/dxvk-macos-1.10.3-repack-builtin"
+name = "DXVK-macOS 1.10.3 (built-in)"
+version = "1.10.3-20230507-repack"
+onboarding = true
+archive = { format = "tar.gz", size = 2785833, unpacked_size = 8384233, sha256 = "810b1e5caf8ce975b784fae866a130ad23fa0ea233b0e5609cbc4a45f3ef6f00", urls = ["https://github.com/Gcenx/DXVK-macOS/releases/download/v1.10.3-20230507-repack/dxvk-macOS-async-v1.10.3-20230507-repack-builtin.tar.gz"], verification = "upstream-digest" }
+provenance = { licence = "Zlib", redistributable = true, source = { status = "published", urls = ["https://github.com/Gcenx/DXVK-macOS/tree/v1.10.3-20230507-repack"] } }
+
+# DXVK-macOS 1.10.3, native d3d9 + d3d10core + d3d11 + dxgi (x64/x32). The only archive with d3d9
+# and dxgi; the PrefixLink set for lanes without WINEDLLPATH_DXVK [M S01 Q4, S02 §3]. Async build.
+[[artifact]]
+id = "renderer/dxvk-macos-1.10.3-20230507"
+name = "DXVK-macOS 1.10.3 (with DirectX 9)"
+version = "1.10.3-20230507"
+onboarding = true
+archive = { format = "tar.gz", size = 7077450, unpacked_size = 21161929, sha256 = "f67d99d0a8eeedd7d406b283a3df9f939b5965acb00efcb33d0c6235c195a516", urls = ["https://github.com/Gcenx/DXVK-macOS/releases/download/v1.10.3-20230507/dxvk-macOS-async-v1.10.3-20230507.tar.gz"], verification = "tofu", first_seen = "2026-11-01" }
+provenance = { licence = "Zlib", redistributable = true, source = { status = "published", urls = ["https://github.com/Gcenx/DXVK-macOS/tree/v1.10.3-20230507"] } }
+
+# DXVK-macOS 1.10.3 repack, native d3d10core + d3d11 only (byte-identical to the 20230507 ones).
+# In the catalog so `artifacts import-local` can adopt the spike download (INVENTORY #5); no
+# renderer uses it. Upstream publishes no digest; fetched once (2026-11-01).
+[[artifact]]
+id = "renderer/dxvk-macos-1.10.3-repack"
+name = "DXVK-macOS 1.10.3 (repack)"
+version = "1.10.3-20230507-repack"
+archive = { format = "tar.gz", size = 2793443, unpacked_size = 8399553, sha256 = "acd1520ad105d8ef124a09c8e11a259a5dc8bdc565ad18e0e52693f9807b2477", urls = ["https://github.com/Gcenx/DXVK-macOS/releases/download/v1.10.3-20230507-repack/dxvk-macOS-async-v1.10.3-20230507-repack.tar.gz"], verification = "tofu", first_seen = "2026-11-01" }
+provenance = { licence = "Zlib", redistributable = true, source = { status = "published", urls = ["https://github.com/Gcenx/DXVK-macOS/tree/v1.10.3-20230507-repack"] } }
+
+# MoltenVK 1.4.2, the official universal build. 1.4.0 (Gcenx's) breaks every 32-bit Vulkan path;
+# 1.4.2 is pinned through VK_DRIVER_FILES on every lane with a loader [M S02 §2].
+[[artifact]]
+id = "renderer/moltenvk-1.4.2"
+name = "MoltenVK 1.4.2"
+version = "1.4.2"
+onboarding = true
+archive = { format = "tar", size = 59563008, unpacked_size = 59496527, sha256 = "f95765a6229cb7b915990a2890ce12ebe36a730b021545d3d52ae69ce4c4024e", urls = ["https://github.com/KhronosGroup/MoltenVK/releases/download/v1.4.2/MoltenVK-macos.tar"], verification = "upstream-digest" }
+provenance = { licence = "Apache-2.0", redistributable = true, source = { status = "published", urls = ["https://github.com/KhronosGroup/MoltenVK/tree/v1.4.2"] } }
+
+# WineMetalGL 3.9.0: OpenGL 1.0–4.6 on Metal, x86_64 unix half (the `x87sidecar` helper inside is
+# arm64) [M INVENTORY #11, S02 §10]. 3.7.0 → 3.9.0 (research 09 item 1, U8; 3.8.0 fixed the
+# "Failed to wait for command fence" bug #84 seen in our own log): the release's upstream digest,
+# also in its SHA256SUMS.txt, re-hashed from $DEV/downloads on 2026-11-09; same tree layout and
+# PE stamps as 3.7.0 (`winemetalgl.dll` builtin-stamped, `opengl32.dll` native).
+[[artifact]]
+id = "renderer/winemetalgl-3.9.0"
+name = "Metal OpenGL 3.9.0"
+version = "3.9.0"
+onboarding = true
+unix_arch = "x86_64"
+archive = { format = "tar.gz", size = 9345471, unpacked_size = 80966848, sha256 = "1c17a7f412977250e22c2c36a003809350dee66be33679213a3cee1847d72513", urls = ["https://github.com/metalsharp/WineMetalGL/releases/download/winemetalgl-3.9.0/winemetalgl-3.9.0-x86_64.tar.gz"], verification = "upstream-digest" }
+provenance = { licence = "LGPL-3.0-or-later", redistributable = true, source = { status = "published", urls = ["https://github.com/metalsharp/WineMetalGL/tree/winemetalgl-3.9.0"] } }
+
+# cnc-ddraw 7.1.0.0, the latest non-prerelease: `ddraw.dll` (PE32, native) at the archive root.
+[[artifact]]
+id = "renderer/cnc-ddraw-7.1.0.0"
+name = "cnc-ddraw 7.1"
+version = "7.1.0.0"
+onboarding = true
+archive = { format = "zip", size = 2688079, unpacked_size = 5758144, sha256 = "0b13ab89a64c9918189b1dadd449ef6ed3cb3b7b19cabd96d8adbd95505bb908", urls = ["https://github.com/FunkyFr3sh/cnc-ddraw/releases/download/v7.1.0.0/cnc-ddraw.zip"], verification = "tofu", first_seen = "2026-11-01" }
+provenance = { licence = "MIT", redistributable = true, source = { status = "published", urls = ["https://github.com/FunkyFr3sh/cnc-ddraw/tree/v7.1.0.0"] } }
+
+# --- Experimental: opt-in, fetched on the user's Mac only, never bundled or exported (§10.2) ---
+
+# VKD3D-Proton-MacOS 4.8, x86_64 package: native d3d12, d3d12core and the DXVK-derived dxgi, d3d11
+# and d3d10core. Runs only as the whole package on its own MoltenVK fork [M S02 §5]. AGPL-3.0
+# packaging (its LICENSE) over LGPL-2.1 vkd3d-proton and Zlib DXVK. No i386 build.
+[[artifact]]
+id = "renderer/vkd3d-proton-macos-4.8-x86_64"
+name = "VKD3D-Proton 4.8"
+version = "4.8"
+archive = { format = "tar.zst", size = 3378247, unpacked_size = 16615651, sha256 = "f4370bbb5017c65e3a9df8717725ee3d6a6b43afd32a8ab300bd34388713d3b2", urls = ["https://github.com/metalsharp/VKD3D-Proton-MacOS/releases/download/v4.8/vkd3d-proton-v4.8-x86_64.tar.zst"], verification = "upstream-digest" }
+provenance = { licence = "AGPL-3.0-only AND LGPL-2.1-or-later AND Zlib", redistributable = false, user_fetched = true, source = { status = "published", urls = ["https://github.com/metalsharp/VKD3D-Proton-MacOS/tree/v4.8"] } }
+
+# VKD3D-Proton-MacOS 4.8, arm64 package (aarch64-windows d3d12/d3d12core): for an ARM64 Wine lane
+# (M9) only. In the catalog for `import-local` (INVENTORY #9); no renderer uses it yet.
+[[artifact]]
+id = "renderer/vkd3d-proton-macos-4.8-arm64"
+name = "VKD3D-Proton 4.8 (Arm)"
+version = "4.8"
+archive = { format = "tar.zst", size = 4764033, unpacked_size = 22591946, sha256 = "f74d2c5eb08b3829a1dba1c329d68387d7aefdc64455a0b04100a973574d7e63", urls = ["https://github.com/metalsharp/VKD3D-Proton-MacOS/releases/download/v4.8/vkd3d-proton-v4.8-arm64.tar.zst"], verification = "upstream-digest" }
+provenance = { licence = "AGPL-3.0-only AND LGPL-2.1-or-later AND Zlib", redistributable = false, user_fetched = true, source = { status = "published", urls = ["https://github.com/metalsharp/VKD3D-Proton-MacOS/tree/v4.8"] } }
+
+# The MoltenVK fork shipped with VKD3D-Proton-MacOS 4.8 (reports 1.4.3; geometry-shader emulation)
+# plus Apple's Metal Shader Converter (`libmetalirconverter.dylib`, Apple licence): never bundle
+# [M INVENTORY #9, S02 §4].
+[[artifact]]
+id = "renderer/vkd3d-proton-macos-4.8-moltenvk"
+name = "MoltenVK for VKD3D-Proton 4.8"
+version = "4.8"
+archive = { format = "tar.zst", size = 16471311, unpacked_size = 73457062, sha256 = "d50daa98c62069c0ff32e26e1ca7d13423e0ec5d8c6a304a9d6f2f5d8300f190", urls = ["https://github.com/metalsharp/VKD3D-Proton-MacOS/releases/download/v4.8/moltenvk-v4.8-universal.tar.zst"], verification = "upstream-digest" }
+provenance = { licence = "Apache-2.0 AND LicenseRef-Apple-Metal-Shader-Converter", redistributable = false, user_fetched = true, source = { status = "missing", note = "the MoltenVK fork's patches are published with VKD3D-Proton-MacOS; Apple's Metal Shader Converter is closed source" } }
+
+# Upstream DXVK 3.1.1 (native d3d8/d3d9/d3d10core/d3d11/dxgi). Needs `geometryShader`, which stock
+# MoltenVK lacks, so it runs only on the MoltenVK fork [M S02 §4].
+[[artifact]]
+id = "renderer/dxvk-3.1.1"
+name = "DXVK 3.1.1"
+version = "3.1.1"
+archive = { format = "tar.gz", size = 18041512, unpacked_size = 45666444, sha256 = "40565b4a724aadc4433fa4e010b4b23916d9b1f1baeee64e17186db94f54e608", urls = ["https://github.com/doitsujin/dxvk/releases/download/v3.1.1/dxvk-3.1.1.tar.gz"], verification = "upstream-digest" }
+provenance = { licence = "Zlib", redistributable = false, user_fetched = true, source = { status = "published", urls = ["https://github.com/doitsujin/dxvk/tree/v3.1.1"] } }
+
+# Upstream DXVK 3.1, superseded by 3.1.1. In the catalog for `import-local` (INVENTORY #7); no
+# renderer uses it.
+[[artifact]]
+id = "renderer/dxvk-3.1"
+name = "DXVK 3.1"
+version = "3.1"
+archive = { format = "tar.gz", size = 18056721, unpacked_size = 45703308, sha256 = "30f9cc326874be344285582275446968cfa4c069db31ce56df312d6644179154", urls = ["https://github.com/doitsujin/dxvk/releases/download/v3.1/dxvk-3.1.tar.gz"], verification = "upstream-digest" }
+provenance = { licence = "Zlib", redistributable = false, user_fetched = true, source = { status = "published", urls = ["https://github.com/doitsujin/dxvk/tree/v3.1"] } }
+
+# The LunarG Vulkan SDK 1.4.363.0, the only official prebuilt KosmicKrisp. Its KK dylib and
+# framework are arm64-only, so no x86_64 Wine can load them, and it lacks `geometryShader`
+# [M INVENTORY #8, S02 §2]. The zip holds a Qt installer: the files come from carving its
+# `installer.dat` (INVENTORY #8), which wtm-fetch does not do. In the catalog for `import-local`;
+# the KosmicKrisp vulkan-driver renderer arrives with an arm64 lane (M9). Digest from LunarG's
+# published sha file.
+[[artifact]]
+id = "renderer/kosmickrisp-sdk-1.4.363.0"
+name = "KosmicKrisp 1.4.363"
+version = "1.4.363.0"
+unix_arch = "arm64"
+archive = { format = "zip", size = 396088200, unpacked_size = 455507069, sha256 = "163431e0203c8215286a17cf393643ce6b951f77d1b4f74ab30821a1f0beb09b", urls = ["https://sdk.lunarg.com/sdk/download/1.4.363.0/mac/vulkansdk-macos-1.4.363.0.zip"], verification = "published-checksum-file" }
+provenance = { licence = "LicenseRef-LunarG-Vulkan-SDK", redistributable = false, user_fetched = true, source = { status = "missing", note = "KosmicKrisp (MIT) is built by LunarG from aitor/mesa@269a955c; the SDK bundle is under LunarG's SDK terms" } }
+
+# ---------------------------------------------------------------------------------------------
+# Renderers. The first strategy rule whose `when` the lane satisfies decides the install mode.
+
+# DXMT on a CX lane with WINEDLLPATH_DXMT (Sikarugir): nothing touches the prefix or the runtime;
+# FL 11_1 [M S01 Q4, S02 §8]. dappermint has no such variable: its stock-DXMT RuntimeClone is
+# untested (S02 §15), so DXMT is not offered there.
+[[renderer]]
+id = "dxmt-0.80"
+kind = "overlay"
+artifact = "renderer/dxmt-0.80"
+apis = ["d3d10", "d3d11"]
+bitness = ["x64", "x86"]
+unix_arch = "x86_64"
+needs = { macdrv_functions = true }
+tier = "stable"
+pe_flavours = { builtin = { x64 = "v0.80/x86_64-windows", x86 = "v0.80/i386-windows" } }
+strategies = [{ when = { cx_prepend = "DXMT" }, strategy = { kind = "env-prepend", var = "DXMT", dir = "v0.80" } }]
+dll_overrides = { d3d11 = "b", dxgi = "b", d3d10core = "b" }
+signatures = ["dxmt-device-error"]
+
+# DXVK-macOS 1.10.3 through Sikarugir's WINEDLLPATH_DXVK with the lane's own dxgi; FL 11_0
+# [M S01 Q4, S02 §8].
+[[renderer]]
+id = "dxvk-macos-1.10.3"
+kind = "overlay"
+artifact = "renderer/dxvk-macos-1.10.3-repack-builtin"
+apis = ["d3d10", "d3d11"]
+bitness = ["x64", "x86"]
+tier = "stable"
+vulkan_driver = { candidates = ["moltenvk-1.4.2"] }
+pe_flavours = { builtin = { x64 = "dxvk-macOS-async-v1.10.3-20230507-repack-builtin/x86_64-windows", x86 = "dxvk-macOS-async-v1.10.3-20230507-repack-builtin/i386-windows" } }
+strategies = [{ when = { cx_prepend = "DXVK" }, strategy = { kind = "env-prepend", var = "DXVK", dir = "dxvk-macOS-async-v1.10.3-20230507-repack-builtin" } }]
+dll_overrides = { d3d11 = "b", d3d10core = "b" }
+signatures = ["dxvk-init-failed", "dxvk-device-failed", "dxvk-error"]
+
+# DXVK-macOS 1.10.3 as native DLLs linked into system32/syswow64 with `n,b` overrides: the mode
+# that works on every lane (upstream, dappermint, Sikarugir) [M S01 Q4, S02 §3]. Not in a default
+# chain: on Sikarugir it would repeat `dxvk-macos-1.10.3` as an extra attempt (see
+# docs/design/contract-changes.md, CCR-0.5-1). Recipes select it, for example for the upstream
+# lane's DXVK titles (§8.2).
+[[renderer]]
+id = "dxvk-macos-1.10.3-native"
+kind = "overlay"
+artifact = "renderer/dxvk-macos-1.10.3-20230507"
+apis = ["d3d10", "d3d11"]
+bitness = ["x64", "x86"]
+tier = "stable"
+vulkan_driver = { candidates = ["moltenvk-1.4.2"] }
+pe_flavours = { native = { x64 = "dxvk-macOS-async-v1.10.3-20230507/x64", x86 = "dxvk-macOS-async-v1.10.3-20230507/x32" } }
+strategies = [{ strategy = { kind = "prefix-link", links = [
+    { name = "d3d11", arch = "x64", file = "dxvk-macOS-async-v1.10.3-20230507/x64/d3d11.dll" },
+    { name = "dxgi", arch = "x64", file = "dxvk-macOS-async-v1.10.3-20230507/x64/dxgi.dll" },
+    { name = "d3d10core", arch = "x64", file = "dxvk-macOS-async-v1.10.3-20230507/x64/d3d10core.dll" },
+    { name = "d3d11", arch = "x86", file = "dxvk-macOS-async-v1.10.3-20230507/x32/d3d11.dll" },
+    { name = "dxgi", arch = "x86", file = "dxvk-macOS-async-v1.10.3-20230507/x32/dxgi.dll" },
+    { name = "d3d10core", arch = "x86", file = "dxvk-macOS-async-v1.10.3-20230507/x32/d3d10core.dll" },
+], overrides = { d3d11 = "n,b", dxgi = "n,b", d3d10core = "n,b" } } }]
+signatures = ["dxvk-init-failed", "dxvk-device-failed", "dxvk-error"]
+
+[[renderer]]
+id = "moltenvk-1.4.2"
+kind = "vulkan-driver"
+artifact = "renderer/moltenvk-1.4.2"
+tier = "stable"
+icd = "MoltenVK/MoltenVK/dynamic/dylib/macOS/MoltenVK_icd.json"
+
+# wined3d's Vulkan renderer: real adapter name, vsync-paced [M S02 §9]. On Sikarugir + MoltenVK
+# 1.4.2 it draws nothing for SM1–3 vertex shaders and reports success; the
+# `wined3d-vk-shader-compile` signature sees it on probation (err+all) [M WP-0R.2]. Whether D3D8/
+# D3D9 put it before or after wined3d-GL is open (CCR-0R.2-2). 32-bit wined3d is unstable on the
+# upstream lane (`wow64_wined3d_stable = false`, §10.3): the planner applies that per bitness.
+[[renderer]]
+id = "wined3d-vk"
+kind = "builtin"
+apis = ["d3d9", "d3d8", "d3d7"]
+bitness = ["x64", "x86"]
+tier = "stable"
+vulkan_driver = { candidates = ["moltenvk-1.4.2"] }
+strategies = [{ strategy = { kind = "env-only" } }]
+env = [{ key = "WINE_D3D_CONFIG", value = "renderer=vulkan" }]
+signatures = ["wined3d-vk-shader-compile"]
+
+# wined3d's GL renderer (Wine's default): draws every D3D8/D3D9 path tested; fake "NVIDIA GeForce
+# 6800" adapter, windowed vsync not honoured (≈2000 fps) [M S02 §2, WP-0R.2].
+[[renderer]]
+id = "wined3d-gl"
+kind = "builtin"
+apis = ["d3d9", "d3d8", "d3d7", "ddraw"]
+bitness = ["x64", "x86"]
+tier = "stable"
+strategies = [{ strategy = { kind = "env-only" } }]
+env = [{ key = "WINE_D3D_CONFIG", value = "renderer=gl" }]
+
+# Wine's vkd3d on MoltenVK 1.4.2: FL 11_0, SM 6.0 (x64 and x86; x86 needs 1.4.2) [M S02 §2, §7, §8].
+[[renderer]]
+id = "vkd3d-wine"
+kind = "builtin"
+apis = ["d3d12"]
+bitness = ["x64", "x86"]
+tier = "stable"
+vulkan_driver = { candidates = ["moltenvk-1.4.2"] }
+strategies = [{ strategy = { kind = "env-only" } }]
+
+# winevulkan. The MoltenVK fork is its experimental second driver (§10.2 Vulkan row).
+[[renderer]]
+id = "winevulkan"
+kind = "builtin"
+apis = ["vulkan"]
+bitness = ["x64", "x86"]
+tier = "stable"
+vulkan_driver = { candidates = ["moltenvk-1.4.2", "moltenvk-fork-1.4.3"] }
+strategies = [{ strategy = { kind = "env-only" } }]
+
+# WineMetalGL: `WINEDLLPATH=<module>` (the builtin-stamped `winemetalgl.dll` and its unix half),
+# plus `opengl32.dll` (a native forwarder) **and** `winemetalgl.dll` in system32 and syswow64, and
+# `opengl32=n`. With `opengl32.dll` alone every case failed (`ChoosePixelFormat failed (127)`)
+# [M S02 §10]. The stamped `winemetalgl.dll` link conflicts with §9.2's "PrefixLink links only the
+# native flavour"; see CCR-0.5-2.
+[[renderer]]
+id = "winemetalgl-3.9.0"
+kind = "gl-module"
+artifact = "renderer/winemetalgl-3.9.0"
+apis = ["opengl"]
+bitness = ["x64", "x86"]
+unix_arch = "x86_64"
+tier = "stable"
+pe_flavours = { builtin = { x64 = "winemetalgl-3.9.0-x86_64/module/x86_64-windows", x86 = "winemetalgl-3.9.0-x86_64/module/i386-windows" }, native = { x64 = "winemetalgl-3.9.0-x86_64/module/x86_64-windows", x86 = "winemetalgl-3.9.0-x86_64/module/i386-windows" } }
+strategies = [{ strategy = { kind = "prefix-link", links = [
+    { name = "opengl32", arch = "x64", file = "winemetalgl-3.9.0-x86_64/module/x86_64-windows/opengl32.dll" },
+    { name = "winemetalgl", arch = "x64", file = "winemetalgl-3.9.0-x86_64/module/x86_64-windows/winemetalgl.dll" },
+    { name = "opengl32", arch = "x86", file = "winemetalgl-3.9.0-x86_64/module/i386-windows/opengl32.dll" },
+    { name = "winemetalgl", arch = "x86", file = "winemetalgl-3.9.0-x86_64/module/i386-windows/winemetalgl.dll" },
+], overrides = { opengl32 = "n" } } }]
+env = [{ key = "WINEDLLPATH", value = "{root}/winemetalgl-3.9.0-x86_64/module", op = "prepend-path" }]
+
+# Apple's OpenGL through winemac: ≤ 4.1; on Sikarugir only legacy or forward-compatible contexts
+# (`gl_core_requires_forward_compat`) [M S02 §8].
+[[renderer]]
+id = "apple-gl"
+kind = "builtin"
+apis = ["opengl"]
+bitness = ["x64", "x86"]
+tier = "stable"
+strategies = [{ strategy = { kind = "env-only" } }]
+
+# cnc-ddraw for 2D DirectDraw (`PrefixLink ddraw=n,b`, §10.2). Its PE is 32-bit only. Untested in
+# the spikes (no DirectDraw test app); WINEDLLPATH_CNCD would need a stamped copy.
+#
+# Its `ddraw.ini`: cnc-ddraw 7.1 reads the one beside its own DLL (the prefix's `syswow64`), never
+# the game's folder, and writes its own default there on a load that finds none (`windowed=false`:
+# exclusive fullscreen; contract-changes "M4: WP-4.4a" W1). So the link's `config` writes the
+# archive's own `ddraw.ini` there with three keys of its `[ddraw]` section changed
+# (`PrefixOp::Seed`): borderless fullscreen with the aspect ratio kept, the default the user chose
+# on 2026-11-10 (the game fills the screen in a borderless window, no display mode change,
+# Cmd+Tab works). The archive's ini documents all three: `windowed` runs in a window instead of
+# exclusive fullscreen, `fullscreen` stretches to the screen, the two together being its
+# "windowed-fullscreen aka borderless mode", and `maintas` keeps the aspect ratio. Its per-game
+# sections still override them for the games it lists. A `ddraw.ini` the user (or cnc-ddraw's own
+# save of the window state on exit) changed is never overwritten.
+[[renderer]]
+id = "cnc-ddraw-7.1.0.0"
+kind = "overlay"
+artifact = "renderer/cnc-ddraw-7.1.0.0"
+apis = ["ddraw"]
+bitness = ["x86"]
+tier = "stable"
+strategies = [{ strategy = { kind = "prefix-link", links = [{ name = "ddraw", arch = "x86", file = "ddraw.dll", config = { file = "ddraw.ini", section = "ddraw", set = { windowed = "true", fullscreen = "true", maintas = "true" } } }], overrides = { ddraw = "n,b" } } }]
+
+# The user's GPTK import (§8.4): never downloaded, never bundled, so no artifact. `{root}` is the
+# import's root. Sikarugir: WINEDLLPATH_D3DMETAL plus env. dappermint: an APFS clone of the runtime
+# filled as its `lib/external/README` says (copies in lib/external, `.so` links, the PE DLLs).
+# All of it is [I] until the M2 import (WP-2.4).
+[[renderer]]
+id = "d3dmetal"
+kind = "imported"
+apis = ["d3d12", "d3d11"]
+bitness = ["x64"]
+unix_arch = "x86_64"
+tier = "user-imported"
+needs = { macdrv_functions = true }
+strategies = [
+    { when = { cx_prepend = "D3DMETAL" }, strategy = { kind = "env-prepend", var = "D3DMETAL", dir = "redist/lib/wine" } },
+    { strategy = { kind = "runtime-clone", mutations = [
+        { kind = "replace", dest = "lib/external/D3DMetal.framework", source = "redist/lib/external/D3DMetal.framework" },
+        { kind = "replace", dest = "lib/external/libd3dshared.dylib", source = "redist/lib/external/libd3dshared.dylib" },
+        { kind = "link", dest = "lib/wine/x86_64-unix/d3d10.so", source = "redist/lib/wine/x86_64-unix/d3d10.so" },
+        { kind = "link", dest = "lib/wine/x86_64-unix/d3d11.so", source = "redist/lib/wine/x86_64-unix/d3d11.so" },
+        { kind = "link", dest = "lib/wine/x86_64-unix/d3d12.so", source = "redist/lib/wine/x86_64-unix/d3d12.so" },
+        { kind = "link", dest = "lib/wine/x86_64-unix/dxgi.so", source = "redist/lib/wine/x86_64-unix/dxgi.so" },
+        { kind = "replace", dest = "lib/wine/x86_64-windows/d3d10.dll", source = "redist/lib/wine/x86_64-windows/d3d10.dll" },
+        { kind = "replace", dest = "lib/wine/x86_64-windows/d3d11.dll", source = "redist/lib/wine/x86_64-windows/d3d11.dll" },
+        { kind = "replace", dest = "lib/wine/x86_64-windows/d3d12.dll", source = "redist/lib/wine/x86_64-windows/d3d12.dll" },
+        { kind = "replace", dest = "lib/wine/x86_64-windows/dxgi.dll", source = "redist/lib/wine/x86_64-windows/dxgi.dll" },
+    ] } },
+]
+env = [
+    { key = "CX_APPLEGPTK_LIBD3DSHARED_PATH", value = "{root}/redist/lib/external/libd3dshared.dylib" },
+    { key = "DYLD_FALLBACK_LIBRARY_PATH", value = "{root}/redist/lib/external", op = "prepend-path" },
+    { key = "WINEESYNC", value = "1" },   # D3DMetal checks for esync (S02 §11)
+]
+dll_overrides = { d3d12 = "b", d3d12core = "b", d3d11 = "b", d3d10 = "b", dxgi = "b" }
+
+# --- Experimental (`tier = "experimental"`: opt-in, user-fetched, never in a default chain) ---
+
+# VKD3D-Proton-MacOS 4.8 as the whole package: all five DLLs, its own dxgi included (with Wine's
+# dxgi it null-derefs), on its MoltenVK fork; FL 12_1, SM 6.7 [M S02 §5, §13].
+[[renderer]]
+id = "vkd3d-proton-macos-4.8"
+kind = "overlay"
+artifact = "renderer/vkd3d-proton-macos-4.8-x86_64"
+apis = ["d3d12"]
+bitness = ["x64"]
+tier = "experimental"
+vulkan_driver = { candidates = ["moltenvk-fork-1.4.3"] }
+pe_flavours = { native = { x64 = "vkd3d-proton-v4.8-x86_64/x86_64-windows" } }
+strategies = [{ strategy = { kind = "prefix-link", links = [
+    { name = "d3d12", arch = "x64", file = "vkd3d-proton-v4.8-x86_64/x86_64-windows/d3d12.dll" },
+    { name = "d3d12core", arch = "x64", file = "vkd3d-proton-v4.8-x86_64/x86_64-windows/d3d12core.dll" },
+    { name = "dxgi", arch = "x64", file = "vkd3d-proton-v4.8-x86_64/x86_64-windows/dxgi.dll" },
+    { name = "d3d11", arch = "x64", file = "vkd3d-proton-v4.8-x86_64/x86_64-windows/d3d11.dll" },
+    { name = "d3d10core", arch = "x64", file = "vkd3d-proton-v4.8-x86_64/x86_64-windows/d3d10core.dll" },
+], overrides = { d3d12 = "n,b", d3d12core = "n,b", dxgi = "n,b", d3d11 = "n,b", d3d10core = "n,b" } } }]
+
+[[renderer]]
+id = "moltenvk-fork-1.4.3"
+kind = "vulkan-driver"
+artifact = "renderer/vkd3d-proton-macos-4.8-moltenvk"
+tier = "experimental"
+icd = "moltenvk-v4.8-universal/MoltenVK_icd.json"
+
+# Upstream DXVK 3.1.1 on the MoltenVK fork, for D3D9 and D3D10/11 (§10.2 experimental column)
+# [M S02 §4].
+[[renderer]]
+id = "dxvk-3.1.1"
+kind = "overlay"
+artifact = "renderer/dxvk-3.1.1"
+apis = ["d3d9", "d3d10", "d3d11"]
+bitness = ["x64", "x86"]
+tier = "experimental"
+vulkan_driver = { candidates = ["moltenvk-fork-1.4.3"] }
+pe_flavours = { native = { x64 = "dxvk-3.1.1/x64", x86 = "dxvk-3.1.1/x32" } }
+strategies = [{ strategy = { kind = "prefix-link", links = [
+    { name = "d3d11", arch = "x64", file = "dxvk-3.1.1/x64/d3d11.dll" },
+    { name = "dxgi", arch = "x64", file = "dxvk-3.1.1/x64/dxgi.dll" },
+    { name = "d3d10core", arch = "x64", file = "dxvk-3.1.1/x64/d3d10core.dll" },
+    { name = "d3d9", arch = "x64", file = "dxvk-3.1.1/x64/d3d9.dll" },
+    { name = "d3d11", arch = "x86", file = "dxvk-3.1.1/x32/d3d11.dll" },
+    { name = "dxgi", arch = "x86", file = "dxvk-3.1.1/x32/dxgi.dll" },
+    { name = "d3d10core", arch = "x86", file = "dxvk-3.1.1/x32/d3d10core.dll" },
+    { name = "d3d9", arch = "x86", file = "dxvk-3.1.1/x32/d3d9.dll" },
+], overrides = { d3d11 = "n,b", dxgi = "n,b", d3d10core = "n,b", d3d9 = "n,b" } } }]
+signatures = ["dxvk-init-failed", "dxvk-device-failed", "dxvk-error"]

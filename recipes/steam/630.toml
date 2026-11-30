@@ -1,0 +1,47 @@
+# Alien Swarm (630), an acceptance title (research 05 §4.1 #1): Direct3D 9.0c, Source (2010),
+# 32-bit, Windows-only, no VAC flag. It exercises the D3D9 x86 row and Source's `timedemo`.
+# Source's Direct3D 9 path draws with vs_2_0+ shaders, which wined3d-Vulkan draws nothing for on
+# Sikarugir (CCR-0R.2-2), so the row's wined3d-GL first step (with WP-3.9's frame cap, R30) is
+# kept and no chain is set here; M3 exit criterion 4 names wined3d-VK (contract-changes, WP-3.4).
+# Rev 2 (WP-3.4) states the routing and launch; no run on macOS yet.
+# Rev 3 (M3 sitting, 2026-11-08): Source's fullscreen start asks for a display mode change that
+# Wine's mac driver refuses (NtUserChangeDisplaySettings -2), so the D3D9 device fails ("Failed to
+# create D3D device!"). A titled 1280x800 window draws and quits cleanly; borderless at Source's default
+# size gave a small window and a page fault on quit.
+# Rev 4 (fix/m3-small, 2026-11-09): launch args may now name the main display's size,
+# `{display.width}` and `{display.height}` (points, or pixels under RetinaMode; recipes/README.md
+# "Placeholders"). The default stays rev 3's titled 1280x800 window, the one start checked on
+# screen. The borderless variant at the screen's size is not on by default: the one borderless run
+# (at Source's default size) page-faulted on quit, and none has run at the display's size yet. To
+# try it, replace `args` below with
+#   args = ["-windowed", "-noborder", "-w", "{display.width}", "-h", "{display.height}", "-novid"]
+# and check on screen that the menu fills the display and Quit exits cleanly before making it the
+# default.
+schema = 1
+id = "alien-swarm"
+title = "Alien Swarm"
+license = "CC0-1.0"
+rev = 4
+rating = "untested"
+
+[match]
+steam_appids = [630]
+
+[runtime]
+# Steamworks (every Source title runs against the Steam client): the launch gates on the Windows
+# client in the Steam prefix (§12.2 step 8).
+needs_steam_client = true
+
+[steam]
+launch = "direct"
+
+[launch]
+args = ["-windowed", "-w", "1280", "-h", "800", "-novid"]
+
+[known_issues]
+flags = ["32bit-only"]
+notes = "32-bit Direct3D 9 (Source 2010): wined3d-GL first; wined3d-Vulkan draws no geometry for its shaders on Sikarugir (CCR-0R.2-2). Starts in a titled 1280x800 window: Source's fullscreen start needs a display mode change Wine's mac driver refuses."
+
+[sources]
+protondb = "https://www.protondb.com/app/630"
+pcgamingwiki = "https://www.pcgamingwiki.com/wiki/Alien_Swarm"

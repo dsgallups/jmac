@@ -1,0 +1,17 @@
+# Test fixture (see runtimes.toml).
+schema = 1
+
+[[redist]]
+id = "vcrun2022-x64"
+name = "Microsoft Visual C++ 2015-2022 Redistributable (x64)"
+common_redist = ["vcredist/2022/VC_redist.x64.exe"]
+installscript = ["VC_redist.x64.exe"]
+args = ["/install", "/quiet", "/norestart"]
+deadline = 300000
+allow = true
+
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Microsoft\VisualStudio\14.0\VC\Runtimes\x64'
+value = "Installed"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }

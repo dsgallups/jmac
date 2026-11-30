@@ -1,0 +1,208 @@
+# Downloadable components that are neither runtimes nor renderers (ARCHITECTURE §6). Owner after
+# M0: Store team (WP-0.5 seeded it). WP-4.3 added the winetricks script, its verbs' payloads and the
+# compat build inputs (`build_input = true`, never installed).
+schema = 1
+
+# Valve's NSIS bootstrapper (`SteamSetup.exe /S`, §12.2 step 9). Valve publishes no checksum; the
+# same bytes (ETag "664bcd75-245400", Last-Modified 2024-05-20) come from all three CDN hosts
+# [M S03, HEAD re-checked 2026-11-02]. In the onboarding set: the Steam client is built from it and
+# no other path fetches it, so without this a clean machine cannot provision the client.
+[[component]]
+id = "component/steamsetup-20240520"
+name = "Valve's Steam installer"
+version = "20240520"
+entry = "SteamSetup.exe"
+onboarding = true
+archive = { format = "file", size = 2380800, unpacked_size = 2380800, sha256 = "7d3654531c32d941b8cae81c4137fc542172bfa9635f169cb392f245a0a12bcb", urls = ["https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe", "https://cdn.akamai.steamstatic.com/client/installer/SteamSetup.exe", "https://steamcdn-a.akamaihd.net/client/installer/SteamSetup.exe"], verification = "tofu", first_seen = "2026-11-01" }
+provenance = { licence = "LicenseRef-Valve-Steam-Subscriber-Agreement", redistributable = false, source = { status = "missing", note = "proprietary Valve installer" } }
+
+# DepotDownloader 3.4.0, the fallback downloader (§12.2): a Mach-O arm64 single-file .NET app.
+# GitHub records no digest for 3.4.0's assets (published before digests existed); two independent
+# fetches gave the same sha256 [M S03].
+[[component]]
+id = "component/depotdownloader-3.4.0"
+name = "DepotDownloader 3.4.0"
+version = "3.4.0"
+entry = "DepotDownloader"
+unix_arch = "arm64"
+archive = { format = "zip", size = 32245964, unpacked_size = 85803916, sha256 = "60e80c7c496f3f9a079cd3c62036b35d088c27bc0149baf38f009eb57a52f6a5", urls = ["https://github.com/SteamRE/DepotDownloader/releases/download/DepotDownloader_3.4.0/DepotDownloader-macos-arm64.zip"], verification = "tofu", first_seen = "2026-11-01" }
+provenance = { licence = "GPL-2.0-only", redistributable = true, source = { status = "published", urls = ["https://github.com/SteamRE/DepotDownloader/tree/DepotDownloader_3.4.0"] } }
+
+# winetricks 20260125 (LGPL-2.1-or-later), the script `WineTool::Winetricks` runs (§14
+# "winetricks"; M4 contracts C7, C8). Upstream publishes only a signature for the release tarball,
+# no digest for the script; two independent fetches (raw.githubusercontent.com and
+# github.com/…/raw/, 2026-11-03) gave the same sha256. Only `catalog/winetricks.toml`'s verbs run,
+# and only from the pinned payloads below (`wtm_compat::winetricks`).
+[[component]]
+id = "component/winetricks-20260125"
+name = "Windows add-on helper"
+version = "20260125"
+entry = "winetricks"
+archive = { format = "file", size = 830687, unpacked_size = 830687, sha256 = "431f82fc74000e6c864409f1d8fb495d696c03928808e3e8acffc45179312a7b", urls = ["https://raw.githubusercontent.com/Winetricks/winetricks/20260125/src/winetricks"], verification = "tofu", first_seen = "2026-11-03" }
+provenance = { licence = "LGPL-2.1-or-later", redistributable = true, source = { status = "published", urls = ["https://github.com/Winetricks/winetricks/tree/20260125"] } }
+
+# --- The payloads of `catalog/winetricks.toml`'s verbs (WP-4.3; M4 contracts A13). Each sha256 is
+# the one the pinned winetricks 20260125 itself records in that verb's `w_download` line (checked
+# against the script by `crates/wtm-compat/tests/pinned_data.rs`); the size is the Content-Length
+# an HTTPS HEAD of the URL answered on 2026-11-09. None of these files was downloaded while
+# authoring this catalog (decision U1 of 2026-11-09 does not cover them): `tofu` here means "first
+# recorded by winetricks, not re-hashed by us", and the first fetch on a user's Mac verifies both.
+# The exception is `vcrun2010`'s two (the user approved them for kickoff Q5 on 2026-11-09): Core
+# fetched each once from its URL into `$DEV/downloads/wt-vcrun2010/`, and size and sha256 matched.
+# The core fetches them through wtm-fetch into winetricks' cache (`W_CACHE/<verb>/<file>`) before a
+# verb runs, so winetricks never downloads anything itself. Vendor installers: never
+# redistributable, never in a bundle or an export.
+
+# Microsoft's d3dcompiler_47.dll (32-bit), as winetricks takes it from mozilla/fxc2 (winetricks `d3dcompiler_47`).
+[[component]]
+id = "component/wt-d3dcompiler-47-x86"
+name = "D3DCompiler 47 (32-bit)"
+version = "20260125"
+archive = { format = "file", size = 3657992, unpacked_size = 3657992, sha256 = "2ad0d4987fc4624566b190e747c9d95038443956ed816abfd1e2d389b5ec0851", urls = ["https://raw.githubusercontent.com/mozilla/fxc2/master/dll/d3dcompiler_47_32.dll"], verification = "tofu", first_seen = "2026-11-09" }
+provenance = { licence = "LicenseRef-Microsoft-DirectX-Runtime", redistributable = false, source = { status = "missing", note = "proprietary vendor installer, fetched on the user's Mac for winetricks `d3dcompiler_47`" } }
+
+# Microsoft's d3dcompiler_47.dll (64-bit), as winetricks takes it from mozilla/fxc2 (winetricks `d3dcompiler_47`).
+[[component]]
+id = "component/wt-d3dcompiler-47-x64"
+name = "D3DCompiler 47 (64-bit)"
+version = "20260125"
+archive = { format = "file", size = 4346120, unpacked_size = 4346120, sha256 = "4432bbd1a390874f3f0a503d45cc48d346abc3a8c0213c289f4b615bf0ee84f3", urls = ["https://raw.githubusercontent.com/mozilla/fxc2/master/dll/d3dcompiler_47.dll"], verification = "tofu", first_seen = "2026-11-09" }
+provenance = { licence = "LicenseRef-Microsoft-DirectX-Runtime", redistributable = false, source = { status = "missing", note = "proprietary vendor installer, fetched on the user's Mac for winetricks `d3dcompiler_47`" } }
+
+# Creative's OpenAL runtime installer (winetricks `openal`).
+[[component]]
+id = "component/wt-openal"
+name = "OpenAL"
+version = "20260125"
+archive = { format = "file", size = 590434, unpacked_size = 590434, sha256 = "d165bcb7628fd950d14847585468cc11943b2a1da92a59a839d397c68f9d4b06", urls = ["https://www.openal.org/downloads/oalinst.zip"], verification = "tofu", first_seen = "2026-11-09" }
+provenance = { licence = "LicenseRef-Creative-OpenAL-Installer", redistributable = false, source = { status = "missing", note = "proprietary vendor installer, fetched on the user's Mac for winetricks `openal`" } }
+
+# NVIDIA PhysX System Software 9.23.1019 (winetricks `physx`).
+[[component]]
+id = "component/wt-physx-9.23.1019"
+name = "PhysX 9.23"
+version = "20260125"
+archive = { format = "file", size = 29417888, unpacked_size = 29417888, sha256 = "9b42b84e881769d681e09f62a1b51532616b2e6a2d5d99d0ccae6eb5fbbc208c", urls = ["https://us.download.nvidia.com/Windows/9.23.1019/PhysX_9.23.1019_SystemSoftware.exe"], verification = "tofu", first_seen = "2026-11-09" }
+provenance = { licence = "LicenseRef-NVIDIA-PhysX-System-Software", redistributable = false, source = { status = "missing", note = "proprietary vendor installer, fetched on the user's Mac for winetricks `physx`" } }
+
+# Visual C++ 2005 SP1 redistributable (x86) (winetricks `vcrun2005`).
+[[component]]
+id = "component/wt-vcrun2005-x86"
+name = "Visual C++ 2005 runtime (32-bit)"
+version = "20260125"
+archive = { format = "file", size = 2710520, unpacked_size = 2710520, sha256 = "8648c5fc29c44b9112fe52f9a33f80e7fc42d10f3b5b42b2121542a13e44adfd", urls = ["https://download.microsoft.com/download/8/B/4/8B42259F-5D70-43F4-AC2E-4B208FD8D66A/vcredist_x86.EXE"], verification = "tofu", first_seen = "2026-11-09" }
+provenance = { licence = "LicenseRef-Microsoft-VC-Redist", redistributable = false, source = { status = "missing", note = "proprietary vendor installer, fetched on the user's Mac for winetricks `vcrun2005`" } }
+
+# Visual C++ 2005 SP1 redistributable (x64) (winetricks `vcrun2005`).
+[[component]]
+id = "component/wt-vcrun2005-x64"
+name = "Visual C++ 2005 runtime (64-bit)"
+version = "20260125"
+archive = { format = "file", size = 3179000, unpacked_size = 3179000, sha256 = "4487570bd86e2e1aac29db2a1d0a91eb63361fcaac570808eb327cd4e0e2240d", urls = ["https://download.microsoft.com/download/8/B/4/8B42259F-5D70-43F4-AC2E-4B208FD8D66A/vcredist_x64.EXE"], verification = "tofu", first_seen = "2026-11-09" }
+provenance = { licence = "LicenseRef-Microsoft-VC-Redist", redistributable = false, source = { status = "missing", note = "proprietary vendor installer, fetched on the user's Mac for winetricks `vcrun2005`" } }
+
+# Visual C++ 2008 SP1 redistributable (x86) (winetricks `vcrun2008`).
+[[component]]
+id = "component/wt-vcrun2008-x86"
+name = "Visual C++ 2008 runtime (32-bit)"
+version = "20260125"
+archive = { format = "file", size = 4483040, unpacked_size = 4483040, sha256 = "8742bcbf24ef328a72d2a27b693cc7071e38d3bb4b9b44dec42aa3d2c8d61d92", urls = ["https://download.microsoft.com/download/5/D/8/5D8C65CB-C849-4025-8E95-C3966CAFD8AE/vcredist_x86.exe"], verification = "tofu", first_seen = "2026-11-09" }
+provenance = { licence = "LicenseRef-Microsoft-VC-Redist", redistributable = false, source = { status = "missing", note = "proprietary vendor installer, fetched on the user's Mac for winetricks `vcrun2008`" } }
+
+# Visual C++ 2008 SP1 redistributable (x64) (winetricks `vcrun2008`).
+[[component]]
+id = "component/wt-vcrun2008-x64"
+name = "Visual C++ 2008 runtime (64-bit)"
+version = "20260125"
+archive = { format = "file", size = 5211080, unpacked_size = 5211080, sha256 = "c5e273a4a16ab4d5471e91c7477719a2f45ddadb76c7f98a38fa5074a6838654", urls = ["https://download.microsoft.com/download/5/D/8/5D8C65CB-C849-4025-8E95-C3966CAFD8AE/vcredist_x64.exe"], verification = "tofu", first_seen = "2026-11-09" }
+provenance = { licence = "LicenseRef-Microsoft-VC-Redist", redistributable = false, source = { status = "missing", note = "proprietary vendor installer, fetched on the user's Mac for winetricks `vcrun2008`" } }
+
+# Visual C++ 2010 redistributable (x86) (winetricks `vcrun2010`). Fetched by Core on 2026-11-09
+# (kickoff Q5): 5,076,456 bytes and this sha256, as winetricks 20260125 records it. Microsoft
+# publishes no digest for the file, so the pin stays `tofu`.
+[[component]]
+id = "component/wt-vcrun2010-x86"
+name = "Visual C++ 2010 runtime (32-bit)"
+version = "20260125"
+archive = { format = "file", size = 5076456, unpacked_size = 5076456, sha256 = "31d32fa39d52cac9a765a43660431f7a127eee784b54b2f5e2af3e2b763a1af8", urls = ["https://download.microsoft.com/download/5/B/C/5BC5DBB3-652D-4DCE-B14A-475AB85EEF6E/vcredist_x86.exe"], verification = "tofu", first_seen = "2026-11-09" }
+provenance = { licence = "LicenseRef-Microsoft-VC-Redist", redistributable = false, source = { status = "missing", note = "proprietary vendor installer, fetched on the user's Mac for winetricks `vcrun2010`" } }
+
+# Visual C++ 2010 redistributable (x64) (winetricks `vcrun2010`). Fetched by Core on 2026-11-09
+# (kickoff Q5): 5,677,032 bytes and this sha256, as winetricks 20260125 records it. Microsoft
+# publishes no digest for the file, so the pin stays `tofu`.
+[[component]]
+id = "component/wt-vcrun2010-x64"
+name = "Visual C++ 2010 runtime (64-bit)"
+version = "20260125"
+archive = { format = "file", size = 5677032, unpacked_size = 5677032, sha256 = "2fddbc3aaaab784c16bc673c3bae5f80929d5b372810dbc28649283566d33255", urls = ["https://download.microsoft.com/download/A/8/0/A80747C3-41BD-45DF-B505-E9710D2744E0/vcredist_x64.exe"], verification = "tofu", first_seen = "2026-11-09" }
+provenance = { licence = "LicenseRef-Microsoft-VC-Redist", redistributable = false, source = { status = "missing", note = "proprietary vendor installer, fetched on the user's Mac for winetricks `vcrun2010`" } }
+
+# Visual C++ 2012 Update 4 redistributable (x86) (winetricks `vcrun2012`).
+[[component]]
+id = "component/wt-vcrun2012-x86"
+name = "Visual C++ 2012 runtime (32-bit)"
+version = "20260125"
+archive = { format = "file", size = 6554576, unpacked_size = 6554576, sha256 = "b924ad8062eaf4e70437c8be50fa612162795ff0839479546ce907ffa8d6e386", urls = ["https://download.microsoft.com/download/1/6/B/16B06F60-3B20-4FF2-B699-5E9B7962F9AE/VSU_4/vcredist_x86.exe"], verification = "tofu", first_seen = "2026-11-09" }
+provenance = { licence = "LicenseRef-Microsoft-VC-Redist", redistributable = false, source = { status = "missing", note = "proprietary vendor installer, fetched on the user's Mac for winetricks `vcrun2012`" } }
+
+# Visual C++ 2012 Update 4 redistributable (x64) (winetricks `vcrun2012`).
+[[component]]
+id = "component/wt-vcrun2012-x64"
+name = "Visual C++ 2012 runtime (64-bit)"
+version = "20260125"
+archive = { format = "file", size = 7186992, unpacked_size = 7186992, sha256 = "681be3e5ba9fd3da02c09d7e565adfa078640ed66a0d58583efad2c1e3cc4064", urls = ["https://download.microsoft.com/download/1/6/B/16B06F60-3B20-4FF2-B699-5E9B7962F9AE/VSU_4/vcredist_x64.exe"], verification = "tofu", first_seen = "2026-11-09" }
+provenance = { licence = "LicenseRef-Microsoft-VC-Redist", redistributable = false, source = { status = "missing", note = "proprietary vendor installer, fetched on the user's Mac for winetricks `vcrun2012`" } }
+
+# Visual C++ 2013 redistributable (x86) (winetricks `vcrun2013`).
+[[component]]
+id = "component/wt-vcrun2013-x86"
+name = "Visual C++ 2013 runtime (32-bit)"
+version = "20260125"
+archive = { format = "file", size = 6510544, unpacked_size = 6510544, sha256 = "89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17", urls = ["https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe"], verification = "tofu", first_seen = "2026-11-09" }
+provenance = { licence = "LicenseRef-Microsoft-VC-Redist", redistributable = false, source = { status = "missing", note = "proprietary vendor installer, fetched on the user's Mac for winetricks `vcrun2013`" } }
+
+# Visual C++ 2013 redistributable (x64) (winetricks `vcrun2013`).
+[[component]]
+id = "component/wt-vcrun2013-x64"
+name = "Visual C++ 2013 runtime (64-bit)"
+version = "20260125"
+archive = { format = "file", size = 7201032, unpacked_size = 7201032, sha256 = "20e2645b7cd5873b1fa3462b99a665ac8d6e14aae83ded9d875fea35ffdd7d7e", urls = ["https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x64.exe"], verification = "tofu", first_seen = "2026-11-09" }
+provenance = { licence = "LicenseRef-Microsoft-VC-Redist", redistributable = false, source = { status = "missing", note = "proprietary vendor installer, fetched on the user's Mac for winetricks `vcrun2013`" } }
+
+# --- Build inputs of the compat side-cars and the protonfixes import (WP-4.3; M4 contracts A13).
+# Pinned here by hard rule 3; `cargo xtask protondb` and `cargo xtask recipes import-protonfixes`
+# read them from $DEV/downloads. `build_input = true`: never installed on a Mac (`InstallSpec::all`
+# skips them). Each was fetched twice from two hosts with the same sha256 on 2026-11-03 (tofu; no
+# upstream digest), and re-hashed on 2026-11-09 before this port.
+
+# The ProtonDB reports export of 2026-11-01 (bdefore/protondb-data commit beb76600, "nov 2026
+# update"): one `reports_piiremoved.json`, ODbL-1.0 (contents DbCL-1.0). `cargo xtask protondb`
+# derives `compat/protondb-202611.json` from it (snapshot = the first six digits of `version`).
+[[component]]
+id = "component/protondb-reports-20261101"
+name = "ProtonDB reports"
+version = "20261101"
+build_input = true
+archive = { format = "file", size = 72586929, unpacked_size = 72586929, sha256 = "1b32ce9a5a2a6568549109b11625fa27bab840060b1623a68c3ee6ab593f4101", urls = ["https://raw.githubusercontent.com/bdefore/protondb-data/beb766004cd58e386e59e85e86f5212728f86a63/reports/reports_nov1_2026.tar.gz"], verification = "tofu", first_seen = "2026-11-03" }
+provenance = { licence = "ODbL-1.0", redistributable = true, source = { status = "published", urls = ["https://github.com/bdefore/protondb-data"] } }
+
+# umu-protonfixes at 28a02c25 (2026-11-03), BSD-2-Clause: the GitHub archive of the commit.
+# `cargo xtask recipes import-protonfixes --fetch <dir>` unpacks it (parse only, nothing runs).
+[[component]]
+id = "component/umu-protonfixes-28a02c25"
+name = "Proton game fixes"
+version = "28a02c25e4b895131c9ebdeda411ec3646b38151"
+build_input = true
+archive = { format = "tar.gz", size = 104814, unpacked_size = 319641, sha256 = "2f9098ada6997c8b46a71399f13bbcb65e1bd43a917eaf6580e0daaabab0d12a", urls = ["https://github.com/Open-Wine-Components/umu-protonfixes/archive/28a02c25e4b895131c9ebdeda411ec3646b38151.tar.gz"], verification = "tofu", first_seen = "2026-11-03" }
+provenance = { licence = "BSD-2-Clause", redistributable = true, source = { status = "published", urls = ["https://github.com/Open-Wine-Components/umu-protonfixes/tree/28a02c25e4b895131c9ebdeda411ec3646b38151"] } }
+
+# AreWeAntiCheatYet's `games.json` at 6c26305e (2026-10-24). The repository is MIT-licensed and
+# names no other licence for the data (docs/design/licences.md, re-checked at this commit):
+# `cargo xtask protondb` derives `compat/anticheat-202610.json` from it, with the MIT notice.
+[[component]]
+id = "component/areweanticheatyet-20261024"
+name = "Anti-cheat list"
+version = "20261024"
+build_input = true
+archive = { format = "file", size = 469570, unpacked_size = 469570, sha256 = "0efecbb16b75f1c447039292d13099d07616b2e14ac3c9a3a987cffd2dbdf70f", urls = ["https://raw.githubusercontent.com/AreWeAntiCheatYet/AreWeAntiCheatYet/6c26305efc3dccdbf84ebf55a2d6118c2778848f/games.json"], verification = "tofu", first_seen = "2026-11-03" }
+provenance = { licence = "MIT", redistributable = true, source = { status = "published", urls = ["https://github.com/AreWeAntiCheatYet/AreWeAntiCheatYet/tree/6c26305efc3dccdbf84ebf55a2d6118c2778848f"] } }

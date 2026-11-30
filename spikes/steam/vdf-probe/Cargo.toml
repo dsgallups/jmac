@@ -1,0 +1,16 @@
+[package]
+name = "vdf-probe"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "GPL-3.0-or-later"
+description = "Spike 03: read-only probe of native macOS Steam data. Prints structure and counts only, never values."
+
+[dependencies]
+keyvalues-parser = "=0.2.4"
+steam-vdf-parser = "=0.1.2"
+
+[profile.release]
+debug = false
+
+[workspace]

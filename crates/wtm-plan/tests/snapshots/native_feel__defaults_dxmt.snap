@@ -1,0 +1,6 @@
+---
+source: crates/wtm-plan/tests/native_feel.rs
+expression: shown(&p)
+---
+renderer=dxmt-0.80
+env WINEDLLPATH_DXMT=$DATA/artifacts/renderers/dxmt-0.80-8f260e36/v0.80 ({"kind":"renderer","renderer":"dxmt-0.80"})

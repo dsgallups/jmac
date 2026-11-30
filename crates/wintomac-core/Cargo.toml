@@ -1,0 +1,62 @@
+[package]
+name = "wintomac-core"
+description = "composition root: Core, CoreApi, FakeCore, JobManager, EventBus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Derives specta::Type on the IPC DTOs; used by app/src-tauri. No Tauri dependency.
+specta = ["dep:specta", "wtm-model/specta"]
+
+[dependencies]
+wtm-model.workspace = true
+wtm-sys.workspace = true
+wtm-store.workspace = true
+wtm-fetch.workspace = true
+wtm-catalog.workspace = true
+wtm-pe.workspace = true
+wtm-compat.workspace = true
+wtm-plan.workspace = true
+wtm-runtime.workspace = true
+wtm-render.workspace = true
+wtm-prefix.workspace = true
+wtm-supervisor.workspace = true
+wtm-shim.workspace = true
+wtm-steam.workspace = true
+wtm-export.workspace = true
+wtm-launchspec.workspace = true
+wtm-diag.workspace = true
+wtm-linux.workspace = true
+specta = { workspace = true, optional = true }
+serde.workspace = true
+# `config.toml` (the user settings, §5).
+toml.workspace = true
+thiserror.workspace = true
+async-trait.workspace = true
+tokio-util.workspace = true
+# Logging (CLAUDE.md "Logging"): the CLI installs a stderr subscriber; with `log`, the app's
+# `tauri-plugin-log` receives the same events while no tracing subscriber is installed there.
+tracing = { workspace = true, features = ["log"] }
+# The core runs on tokio (ARCHITECTURE §3.3 "Async"); jobs and FakeCore's scripts use timers.
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "sync", "time", "macros"] }
+# `services::update`'s GitHub feed and its cache (contract-changes "WP-3.8" item 1): both already
+# locked through wtm-fetch and wtm-steam. Until Export swaps `CurlFeed` and `update/json.rs` for
+# them, nothing in the core uses either.
+reqwest.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+# The services' seam tests inject the testkit fakes.
+wtm-testkit.workspace = true
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "sync", "time", "macros", "test-util"] }
+tempfile.workspace = true
+insta.workspace = true
+# `specta_export`: exports the DTOs the way tauri-specta rc.26 does (moved only with the triple).
+specta-typescript.workspace = true
+specta-serde.workspace = true

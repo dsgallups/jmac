@@ -1,0 +1,22 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+file=recipes/steam/356670.toml
+new_file=true
+---
+schema = 1
+id = "spooky-s-jump-scare-mansion"
+title = "Spooky's Jump Scare Mansion"
+license = "CC0-1.0"
+rev = 1
+
+[match]
+steam_appids = [356670]
+
+[[tested]]
+rating = "silver"
+macos = "26.1"
+hw = "Mac16,1"
+renderer = "wined3d-vk"

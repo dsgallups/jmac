@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "appid": 3000006,
+  "name": "Fixture Ubisoft Services Game",
+  "oslist": ["windows"],
+  "installdir": "FixtureUbisoft",
+  "buildids": { "public": 600 },
+  "cloud": false,
+  "auto_cloud": false,
+  "windows_exe": "Game.exe",
+  "change_number": 6,
+  "fetched_at": 1793000000,
+  "launch": [
+    { "index": 0, "executable": "Game.exe", "arguments": "-upc_ucs_mode -uplay_steam_mode", "kind": "default" }
+  ],
+  "depots": [
+    { "depot": 3000061, "oslist": ["windows"], "osarch": 64 }
+  ]
+}

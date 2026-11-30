@@ -1,0 +1,246 @@
+# The no-account end-to-end games (ARCHITECTURE §6, §19 T4; research 05 §4.2). Owner: Quality team
+# (WP-3.6 added the first titles). Each archive comes from the upstream release the research names
+# and is sha256-pinned. GitHub publishes a sha256 digest for these release assets (the `digest`
+# field of its release API), so they are `upstream-digest`; two independent fetches on 2026-11-03
+# gave those bytes. godot-benchmarks has no releases: its archive is GitHub's zip of one commit,
+# pinned on first use (`tofu`), and two fetches gave the same bytes.
+#
+# WP-4.4 (2026-11-09, downloads approved by the user's decision U1) adds Xonotic 0.8.6, UZDoom
+# 5.0.3 with Freedoom 0.13.0, and Cave Story 1.0.0.6, each fetched from its upstream URL into
+# `$DEV/downloads/<name>/` and checked as its line says before it was pinned.
+#
+# The archives are `component/` artifacts (§5: `artifacts/components/<name>-<sha8>/`); they never
+# join a template, a prefix or an export. A `[[game]]` names its archives in order: the first tree
+# is the game directory, and every further tree is merged into it with its single wrapper folder
+# dropped (`lite/id1/` → `id1/`). `wtm_diag::testgames::assemble` builds that directory as a
+# writable APFS clone under `$DATA/library/<game id>/` (`docs/design/interfaces/wtm-diag.md`).
+schema = 1
+
+# vkQuake 1.37.0 (GPL-2.0), the Windows x64 build: native Vulkan → winevulkan → MoltenVK 1.4.2.
+[[artifact]]
+id = "component/vkquake-1.37.0"
+name = "vkQuake 1.37.0"
+version = "1.37.0"
+entry = "vkQuake.exe"
+archive = { format = "zip", size = 5762231, unpacked_size = 14744063, sha256 = "c2f9a6c591c119681ada626aed029719871790bd8208bbae08b58185b62a7d83", urls = ["https://github.com/Novum/vkQuake/releases/download/1.37.0/vkQuake-1.37.0_windows_x64.zip"], verification = "upstream-digest" }
+provenance = { licence = "GPL-2.0-only", redistributable = false, source = { status = "published", urls = ["https://github.com/Novum/vkQuake/tree/1.37.0"] } }
+
+# LibreQuake v0.09-beta `lite.zip`: free Quake content (`lite/id1/pak0.pak`, `pak1.pak`, music),
+# so no id Software data is needed. Models, textures and sounds are BSD-3-Clause; the QuakeC
+# (`progs.dat`) and `pop.lmp` are GPL-2.0 (`lite/id1/docs/README-IMPORTANT-LICENCE-INFO`).
+[[artifact]]
+id = "component/librequake-0.09-beta-lite"
+name = "LibreQuake 0.09 beta"
+version = "0.09-beta"
+archive = { format = "zip", size = 55987573, unpacked_size = 82707943, sha256 = "428e736b2f01d953e09a08c60bee975bdc4a0ac2219e97fa095c8af41754da83", urls = ["https://github.com/lavenderdotpet/LibreQuake/releases/download/v0.09-beta/lite.zip"], verification = "upstream-digest" }
+provenance = { licence = "BSD-3-Clause AND GPL-2.0-only", redistributable = false, source = { status = "published", urls = ["https://github.com/lavenderdotpet/LibreQuake/tree/v0.09-beta"] } }
+
+# Godot Engine 4.7.2 (MIT), the official Windows x64 editor binary (it also runs projects) and its
+# console wrapper. The renderer follows `--rendering-driver`: d3d12 (Wine vkd3d → MoltenVK 1.4.2,
+# or D3DMetal when imported) or vulkan (winevulkan → MoltenVK 1.4.2).
+[[artifact]]
+id = "component/godot-4.7.2"
+name = "Godot 4.7.2"
+version = "4.7.2"
+entry = "Godot_v4.7.2-stable_win64.exe"
+archive = { format = "zip", size = 86013866, unpacked_size = 181057040, sha256 = "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953", urls = ["https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip"], verification = "upstream-digest" }
+provenance = { licence = "MIT", redistributable = false, source = { status = "published", urls = ["https://github.com/godotengine/godot/tree/4.7.2-stable"] } }
+
+# godot-benchmarks (MIT) at main's head on 2026-11-03 (commit b059e38, "Fix links for the
+# contributing docs refactor (#144)"): the project behind `-- --run-benchmarks --save-json`.
+[[artifact]]
+id = "component/godot-benchmarks-b059e38"
+name = "Godot benchmarks"
+version = "b059e38a81230a87293828bbf65ab247b6b2d2a8"
+archive = { format = "zip", size = 78407898, unpacked_size = 104981671, sha256 = "49a55223ef5f61be30e2384580ac470945869225ff6d3cc1eef05b692312ff24", urls = ["https://github.com/godotengine/godot-benchmarks/archive/b059e38a81230a87293828bbf65ab247b6b2d2a8.zip"], verification = "tofu", first_seen = "2026-11-03" }
+provenance = { licence = "MIT", redistributable = false, source = { status = "published", urls = ["https://github.com/godotengine/godot-benchmarks/tree/b059e38a81230a87293828bbf65ab247b6b2d2a8"] } }
+
+# Xonotic 0.8.6 (GPL-3.0-or-later; its DarkPlaces engine is GPL-2.0-or-later): the release zip,
+# which carries the Windows, Linux and macOS builds and the data. Upstream publishes a sha512 only,
+# in an unsigned checksum file (https://dl.xonotic.org/xonotic-0.8.6.sha512, linked from
+# xonotic.org/download); the fetch of 2026-11-09 matched its line for this zip (cb39879e…c996c2a6),
+# and the sha256 below is of those bytes. `the-big-keybench.dem` ships inside
+# `Xonotic/data/xonotic-20230620-data.pk3` as `demos/the-big-keybench.dem` (12,979,923 B; checked
+# with `unzip -l` on 2026-11-09), so the benchmark needs no other download.
+[[artifact]]
+id = "component/xonotic-0.8.6"
+name = "Xonotic 0.8.6"
+version = "0.8.6"
+entry = "Xonotic/xonotic.exe"
+archive = { format = "zip", size = 1238439495, unpacked_size = 1353022920, sha256 = "50850f8d800e7499722f6ea61e478e96464a375494b5a24da93aa0598cbe964d", urls = ["https://dl.xonotic.org/xonotic-0.8.6.zip"], verification = "published-checksum-file" }
+provenance = { licence = "GPL-3.0-or-later AND GPL-2.0-or-later", redistributable = false, source = { status = "published", urls = ["https://gitlab.com/xonotic/xonotic/-/tree/xonotic-v0.8.6"] } }
+
+# UZDoom 5.0.3 (GPL-3.0-or-later), the Windows x86_64 build. GitHub's release API publishes its
+# sha256 (`digest`), and the release's `_release.json` lists the same digest; the fetch of
+# 2026-11-09 matched both. `_release.json` has a `.asc` signature, which was not fetched or
+# verified.
+[[artifact]]
+id = "component/uzdoom-5.0.3"
+name = "UZDoom 5.0.3"
+version = "5.0.3"
+entry = "uzdoom.exe"
+archive = { format = "zip", size = 29337585, unpacked_size = 46026070, sha256 = "3a41131845415bc4bb5474f8de301a77736bd858e2ab489926325a2675e8263f", urls = ["https://github.com/UZDoom/UZDoom/releases/download/5.0.3/Windows-UZDoom-Release-x86_64.zip"], verification = "upstream-digest" }
+provenance = { licence = "GPL-3.0-or-later", redistributable = false, source = { status = "published", urls = ["https://github.com/UZDoom/UZDoom/tree/5.0.3"] } }
+
+# Freedoom 0.13.0 (BSD-3-Clause): free Doom IWADs (`freedoom1.wad`, `freedoom2.wad`), so no id
+# Software data is needed. The project publishes a PGP clear-signed checksum file beside the
+# release (`freedoom-0.13.0-CHECKSUM`); the fetch of 2026-11-09 matched its SHA256 line. The
+# signature itself was not verified (no key in this repo).
+[[artifact]]
+id = "component/freedoom-0.13.0"
+name = "Freedoom 0.13.0"
+version = "0.13.0"
+archive = { format = "zip", size = 24143781, unpacked_size = 61716528, sha256 = "3f9b264f3e3ce503b4fb7f6bdcb1f419d93c7b546f4df3e874dd878db9688f59", urls = ["https://github.com/freedoom/freedoom/releases/download/v0.13.0/freedoom-0.13.0.zip"], verification = "published-checksum-file" }
+provenance = { licence = "BSD-3-Clause", redistributable = false, source = { status = "published", urls = ["https://github.com/freedoom/freedoom/tree/v0.13.0"] } }
+
+# Cave Story (Doukutsu Monogatari) 1.0.0.6, Studio Pixel's Japanese freeware (2004): a 32-bit
+# DirectDraw game (`Doukutsu.exe` is PE32, machine 0x14c), the cnc-ddraw row of M4 exit
+# criterion 8 (`docs/design/m4/research/4.4-titles.md` §1). Studio Pixel publishes no digest and no
+# licence text, so the digest is trust-on-first-use: two fetches on 2026-11-09 gave the same bytes.
+[[artifact]]
+id = "component/cavestory-1.0.0.6"
+name = "Cave Story 1.0.0.6"
+version = "1.0.0.6"
+entry = "doukutsu/Doukutsu.exe"
+archive = { format = "zip", size = 921985, unpacked_size = 3768348, sha256 = "68d0dfab0afa2bfb0c6f750638d6a8883576cbbe33f65be8ff51d74272d0eea0", urls = ["https://studiopixel.jp/binaries/dou_1006.zip"], verification = "tofu", first_seen = "2026-11-09" }
+provenance = { licence = "LicenseRef-freeware", redistributable = false, source = { status = "missing", note = "Studio Pixel's freeware: no source and no licence text are published (the CSE2 decompilation is a separate project)" } }
+
+# vkQuake on LibreQuake (`id1/` beside the exe). Its `no-account` benchmark is WP-4.4's;
+# LibreQuake's lite set ships three demos it can use (`demo1.dem` to `demo3.dem` in
+# `lite/id1/pak0.pak`). A windowed case adds its own window and frame-cap arguments (§19 windowed
+# budget). The title is the bare name: WP-5.1's gate finds the game by `title=vkQuake` and exports
+# `vkQuake.app`.
+[[game]]
+id = "vkquake-librequake"
+title = "vkQuake"
+artifacts = ["component/vkquake-1.37.0", "component/librequake-0.09-beta-lite"]
+entry = "vkQuake.exe"
+args = []
+api = "vulkan"
+bitness = "x64"
+suites = ["no-account"]
+# WP-4.4: Quake's `timedemo` plays `demo1.dem` as fast as it can and prints `<n> frames <s>
+# seconds <f> fps` on the console (`wine.log`). vkQuake stays at its console afterwards, so the
+# run's `timeout_s` stop ladder ends it, and the bench ends the measured window at the printed
+# frame count (the idle console is never measured). Windowed (`-window`), so no Game Mode: its
+# window starts at the first frame + 1 s, and each run records that (`window_from`).
+benchmark = { args = ["-window", "-width", "1280", "-height", "720", "+timedemo", "demo1"], min_frames = 600, timeout_s = 90, reader = { kind = "timedemo-console" } }
+
+# Godot 4.7.2 running one godot-benchmarks scene (5 s) on the D3D12 driver. The project is
+# imported once before its first run (`--headless --import`, no GPU). `--save-json` is relative to
+# the project directory: the game directory, which is the launch's working directory. A windowed
+# case adds `--windowed --resolution … --max-fps 60` (300 frames, §19 windowed budget).
+# `min_frames` is read only by WP-4.4's `no-account` suite, not by the windowed e2e cases: Godot's
+# results file has no frame count. 300 is the windowed run, below the 600 a T4 case needs (§19), so
+# WP-4.4 chooses the scene and the count for a T4 run (the Vulkan twin's 20 s scene below).
+[[game]]
+id = "godot-benchmarks-d3d12"
+title = "Godot 4.7.2 benchmarks (D3D12)"
+artifacts = ["component/godot-4.7.2", "component/godot-benchmarks-b059e38"]
+entry = "Godot_v4.7.2-stable_win64.exe"
+args = ["--path", ".", "--rendering-driver", "d3d12"]
+api = "d3d12"
+bitness = "x64"
+benchmark = { args = ["--", "--run-benchmarks", "--include-benchmarks=rendering/culling/basic_cull", "--save-json=benchmark.json"], min_frames = 300, timeout_s = 240 }
+
+# The same scene on the Vulkan driver (held for 20 s in the suite, below).
+[[game]]
+id = "godot-benchmarks-vulkan"
+title = "Godot 4.7.2 benchmarks (Vulkan)"
+artifacts = ["component/godot-4.7.2", "component/godot-benchmarks-b059e38"]
+entry = "Godot_v4.7.2-stable_win64.exe"
+args = ["--path", ".", "--rendering-driver", "vulkan"]
+api = "vulkan"
+bitness = "x64"
+suites = ["no-account"]
+# WP-4.4's suite case: `basic_cull` held for 20 s (decision 15 (a), 2026-11-22). godot-benchmarks
+# fixes every scene at 5 s (`benchmark.gd`'s `benchmark_time := 5e6`) and takes no argument that
+# changes it, and 5 s at the built-in panel's 120 Hz is 600 frames before the window's first second
+# is taken off. So `files` adds a five-line script that extends `culling.gd` and sets
+# `benchmark_time = 20e6` (as godot-benchmarks' own physics scenes set 10e6), and the include glob
+# names it (`<path under benchmarks/ without .gd>/basic_cull`): about 2,390 frames a run at 120 Hz,
+# about 2,270 from the first frame + 1 s, 3.8 times `min_frames`. It lives in our own `wintomac/`
+# folder, which no archive has. The windowed e2e cases keep the 5 s scene
+# (`wtm_diag::testgames::GODOT_BASIC_CULL_5S`). The project is imported once first (`setup`: A13's
+# argv, here the game's own exe with Godot's `--headless --import`, not measured), after the file
+# is written, so Godot gives the script its `.uid`. The D3D12 twin stays out of the suite: Godot
+# draws nothing on Wine vkd3d (contract-changes "WP-3.6" item 4).
+benchmark = { args = ["--", "--run-benchmarks", "--include-benchmarks=wintomac/basic_cull_20s/basic_cull", "--save-json=benchmark.json"], min_frames = 600, timeout_s = 240, reader = { kind = "godot-json", file = "benchmark.json" }, setup = [["Godot_v4.7.2-stable_win64.exe", "--headless", "--import", "--path", "."]], files = [{ path = "benchmarks/wintomac/basic_cull_20s.gd", text = "extends \"res://benchmarks/rendering/culling.gd\"\n\nfunc _init() -> void:\n\tsuper()\n\tbenchmark_time = 20e6\n" }] }
+
+# Xonotic 0.8.6 on OpenGL (the WineMetalGL row of M4 exit criterion 8), the 64-bit SDL build.
+# `-nohome` keeps its config and `data/benchmark.log` in the game directory (the user's decision U7
+# on the Windows build over the native Mac one is open: the suite measures the Windows path). A
+# windowed case adds `+vid_fullscreen 0 +vid_width … +vid_height …`. Its exe also names
+# `d3d9.dll` and `vulkan-1.dll`, and the planner tries D3D9 before OpenGL, so it plans wined3d-GL
+# until a recipe puts OpenGL first (contract-changes "M4: WP-4.4" R14); until then the bench
+# records the case as not run and the e2e case stops before Wine.
+[[game]]
+id = "xonotic"
+title = "Xonotic"
+artifacts = ["component/xonotic-0.8.6"]
+entry = "Xonotic/xonotic.exe"
+args = ["-nohome"]
+api = "opengl"
+bitness = "x64"
+suites = ["no-account"]
+# DarkPlaces' `-benchmark`: play the demo as a timedemo `-benchmarkruns` times (the first run
+# skipped from its summary) and quit, appending one result line per run to `data/benchmark.log`.
+benchmark = { args = ["-benchmark", "demos/the-big-keybench.dem", "-benchmarkruns", "4", "-benchmarkruns_skipfirst"], min_frames = 600, timeout_s = 600, reader = { kind = "darkplaces-log", file = "Xonotic/data/benchmark.log" } }
+
+# UZDoom 5.0.3 on Freedoom: Phase 1 (`freedoom1.wad` beside the exe), on Vulkan
+# (`+vid_preferbackend 1`; winevulkan → MoltenVK) and on OpenGL (`+vid_preferbackend 0`). The
+# ZDoom family's `-timedemo demo1` plays the IWAD's first demo as fast as it can and reports
+# `<n> gametics in <m> realtics (<f> fps)` (one frame per tic in a timedemo), through its fatal
+# error path ("This is not really an error"). A Win32 build writes its console to stdout only with
+# `-stdout` (the exe's own help text), so both games pass it and the console reaches `wine.log`.
+#
+# Neither game is in the `no-account` suite: `-timedemo demo1` gives no result. Freedoom's
+# `DEMO1` is a vanilla demo (version byte 109, the Doom 1.9 format), and UZDoom plays only its
+# own demo format. On real Wine (contract-changes "M4: WP-4.4" Q10e and §8 finding 1) it showed
+# no demo and printed no result, and every run reached its `timeout_s`, so each row was
+# `invalid`, and ATTENDED_QUEUE row 56 stores a baseline only when no row is invalid. Core took
+# the OpenGL game out of the suite on 2026-11-09. A UZDoom-format demo, recorded on real Wine
+# (CC0 or the project's own), could bring it back with `suites` and a `benchmark` that plays it.
+# The `benchmark` lines below are not run by the suite. Both games stay for their e2e
+# first-window cases (`e2e_uzdoom_*`).
+#
+# The exe names `opengl32.dll` and `vulkan-1.dll`, and the planner tries OpenGL first, so both
+# games plan WineMetalGL; a recipe matched on `uzdoom.exe` cannot tell the two apart. The Vulkan
+# game would also need a per-game layer that puts Vulkan first (contract-changes "M4: WP-4.4"
+# R15); its e2e case is ignored and stops before Wine.
+[[game]]
+id = "uzdoom-freedoom-vulkan"
+title = "UZDoom (Freedoom, Vulkan)"
+artifacts = ["component/uzdoom-5.0.3", "component/freedoom-0.13.0"]
+entry = "uzdoom.exe"
+args = ["-stdout", "-iwad", "freedoom1.wad", "+vid_preferbackend", "1"]
+api = "vulkan"
+bitness = "x64"
+benchmark = { args = ["-timedemo", "demo1"], min_frames = 600, timeout_s = 180, reader = { kind = "timedemo-console" } }
+
+[[game]]
+id = "uzdoom-freedoom-opengl"
+title = "UZDoom (Freedoom, OpenGL)"
+artifacts = ["component/uzdoom-5.0.3", "component/freedoom-0.13.0"]
+entry = "uzdoom.exe"
+args = ["-stdout", "-iwad", "freedoom1.wad", "+vid_preferbackend", "0"]
+api = "opengl"
+bitness = "x64"
+# Not in the `no-account` suite: UZDoom cannot time Freedoom's vanilla `DEMO1` (above).
+benchmark = { args = ["-timedemo", "demo1"], min_frames = 600, timeout_s = 180, reader = { kind = "timedemo-console" } }
+
+# Cave Story 1.0.0.6, DirectDraw (the cnc-ddraw row of M4 exit criterion 8): not a benchmark (it
+# has no scripted demo). Without `Config.dat` it asks DirectDraw for 640x480 at 16 bpp in
+# exclusive fullscreen, which cnc-ddraw presents in a window when its `ddraw.ini` says
+# `windowed=true`. cnc-ddraw 7.1 reads that ini beside its own DLL in the prefix, not in the game's
+# folder (WP-4.4a's W1 on int/m4). The product writes its own there (renderers.toml: borderless
+# fullscreen, aspect ratio kept; `e2e_cavestory_borderless`); `e2e_cavestory_first_window`
+# replaces it with a windowed one after `game warm`.
+[[game]]
+id = "cavestory"
+title = "Cave Story"
+artifacts = ["component/cavestory-1.0.0.6"]
+entry = "doukutsu/Doukutsu.exe"
+args = []
+api = "ddraw"
+bitness = "x86"

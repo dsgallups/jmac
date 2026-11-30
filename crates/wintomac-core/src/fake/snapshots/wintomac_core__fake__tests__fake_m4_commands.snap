@@ -1,0 +1,293 @@
+---
+source: crates/wintomac-core/src/fake/tests.rs
+expression: "serde_json::to_string_pretty(&shapes).unwrap()"
+---
+{
+  "anticheatHint": {
+    "anticheats": [
+      "easy-anti-cheat"
+    ],
+    "appid": 3000004,
+    "flags": [
+      "anticheat-kernel",
+      "anticheat-eac"
+    ],
+    "label": "Kernel anti-cheat: not supported",
+    "snapshot": "202610",
+    "support": "notSupported"
+  },
+  "canaryReports": [
+    {
+      "at": "2026-11-09T09:00:00Z",
+      "case": "d3d11tri-x64-dxmt-0.80",
+      "renderer": "dxmt-0.80",
+      "runtime": "runtime/sikarugir-11.0_1",
+      "verdict": "pass"
+    },
+    {
+      "at": "2026-11-09T09:00:00Z",
+      "case": "d3d11tri-x64-dxvk-macos-1.10.3",
+      "renderer": "dxvk-macos-1.10.3",
+      "runtime": "runtime/sikarugir-11.0_1",
+      "verdict": "pass"
+    },
+    {
+      "at": "2026-11-09T09:00:00Z",
+      "case": "d3d9tri32-x86-wined3d-vk",
+      "renderer": "wined3d-vk",
+      "runtime": "runtime/sikarugir-11.0_1",
+      "verdict": "pass"
+    },
+    {
+      "at": "2026-11-09T09:00:00Z",
+      "case": "gltri-x64-winemetalgl-3.9.0",
+      "renderer": "winemetalgl-3.9.0",
+      "runtime": "runtime/sikarugir-11.0_1",
+      "verdict": "pass"
+    },
+    {
+      "at": "2026-11-09T09:00:00Z",
+      "case": "d3d12tri32-x86-vkd3d-wine",
+      "renderer": "vkd3d-wine",
+      "runtime": "runtime/sikarugir-11.0_1",
+      "verdict": "fail"
+    }
+  ],
+  "controllersSetRawHid": [
+    {
+      "batteryPercent": 80,
+      "duplicate": false,
+      "id": "054c:0ce6",
+      "name": "DualSense Wireless Controller",
+      "rawHid": true,
+      "seenByMacos": true,
+      "seenByWine": true
+    },
+    {
+      "batteryPercent": null,
+      "duplicate": true,
+      "id": "045e:0b13",
+      "name": "Xbox Wireless Controller",
+      "rawHid": false,
+      "seenByMacos": true,
+      "seenByWine": true
+    }
+  ],
+  "doctor": {
+    "checks": [
+      {
+        "id": "macos",
+        "message": "macOS 26.1 (25B78) meets the 15.0 floor",
+        "status": "ok"
+      },
+      {
+        "id": "rosetta",
+        "message": "Rosetta 2 is installed",
+        "status": "ok"
+      },
+      {
+        "id": "apfs",
+        "message": "The data root is on APFS",
+        "status": "ok"
+      },
+      {
+        "id": "space",
+        "message": "80.0 GiB free, 5.0 GiB reserve",
+        "status": "ok"
+      }
+    ],
+    "installed": 6,
+    "killed": null,
+    "leaks": [],
+    "reindexed": null,
+    "shimRegistrations": 3,
+    "stagingLeftovers": 0,
+    "staleShimRegistrations": 1
+  },
+  "gameOpenExternal": {
+    "linuxOnly": {
+      "action": "run",
+      "handler": "steamac",
+      "launched": true
+    },
+    "macNative": {
+      "action": "install",
+      "handler": "nativeSteam",
+      "launched": true
+    }
+  },
+  "gameOverridesGet": {
+    "args": null,
+    "chain": null,
+    "commandIsCtrl": null,
+    "cursorClipping": null,
+    "d3dmetalMtl4": null,
+    "dxr": null,
+    "env": null,
+    "experimental": null,
+    "hud": true,
+    "launchVariant": 1,
+    "maxFps": 60,
+    "metalfx": null,
+    "optionIsAlt": null,
+    "retina": null,
+    "source": null,
+    "steamLaunch": null,
+    "sync": null
+  },
+  "gameShareResult": {
+    "newFile": {
+      "file": "recipes/steam/3000004.toml",
+      "newFile": true,
+      "text": "schema = 1\nid = \"fake-anti-cheat-game\"\ntitle = \"Fake Anti-Cheat Game\"\nlicense = \"CC0-1.0\"\nrev = 1\n\n[match]\nsteam_appids = [3000004]\n\n[[tested]]\nrating = \"borked\"\nmacos = \"26.1\"\nhw = \"Mac16,1\"\nrenderer = \"dxmt-0.80\"\n"
+    },
+    "row": {
+      "file": "recipes/steam/588430.toml",
+      "newFile": false,
+      "text": "[[tested]]\nrating = \"gold\"\nmacos = \"26.1\"\nhw = \"Mac16,1\"\nrenderer = \"dxvk-macos-1.10.3\"\nfps_median = 118\nfps_p1_low = 92\n"
+    }
+  },
+  "libraryFoldersList": [
+    {
+      "apps": 2,
+      "connected": true,
+      "display": "/Users/fake/Library/Application Support/wintomac/steam/library",
+      "drive": "s",
+      "free": 85899345920,
+      "id": "default",
+      "path": "fake:library-folder/default"
+    },
+    {
+      "apps": 3,
+      "connected": true,
+      "display": "/Volumes/Games/SteamLibrary",
+      "drive": "t",
+      "free": 442381631488,
+      "id": "lf-2",
+      "path": "fake:library-folder/lf-2"
+    },
+    {
+      "apps": 1,
+      "connected": false,
+      "display": "/Volumes/Backup/SteamLibrary",
+      "drive": "u",
+      "id": "lf-3",
+      "path": "fake:library-folder/lf-3"
+    }
+  ],
+  "protondbHint": {
+    "pending": {
+      "appid": 3000004,
+      "fetchedAt": "2026-11-09T08:00:00Z",
+      "pending": true,
+      "reports": 2,
+      "snapshot": "live",
+      "source": "live",
+      "tier": "untested"
+    },
+    "sidecar": {
+      "appid": 588430,
+      "bestTier": "platinum",
+      "confidence": "strong",
+      "oobRateMilli": 640,
+      "reports": 412,
+      "snapshot": "202610",
+      "source": "sidecar",
+      "tier": "gold",
+      "trendingTier": "gold"
+    }
+  },
+  "sessionFrames": {
+    "frames": 660,
+    "points": [
+      {
+        "frameMilli": 33340,
+        "tMs": 1840
+      },
+      {
+        "frameMilli": 16670,
+        "tMs": 2298
+      },
+      {
+        "frameMilli": 8330,
+        "tMs": 2756
+      },
+      {
+        "frameMilli": 8330,
+        "tMs": 3215
+      },
+      {
+        "frameMilli": 8330,
+        "tMs": 3673
+      },
+      {
+        "frameMilli": 8330,
+        "tMs": 4131
+      },
+      {
+        "frameMilli": 8330,
+        "tMs": 4590
+      },
+      {
+        "frameMilli": 8330,
+        "tMs": 5048
+      },
+      {
+        "frameMilli": 8330,
+        "tMs": 5506
+      },
+      {
+        "frameMilli": 8330,
+        "tMs": 5965
+      },
+      {
+        "frameMilli": 8330,
+        "tMs": 6423
+      },
+      {
+        "frameMilli": 8330,
+        "tMs": 6881
+      }
+    ],
+    "session": "<session>",
+    "steadyFrom": 60
+  },
+  "sessionView": {
+    "game": "steam:588430",
+    "id": "<session>",
+    "nativeFeel": {
+      "commandIsCtrl": false,
+      "hud": false,
+      "logPixels": 192,
+      "maxFps": null,
+      "optionIsAlt": true,
+      "retina": true
+    },
+    "prefix": "steam-5f3c2a10-67e29fb3",
+    "renderer": "dxvk-macos-1.10.3",
+    "state": {
+      "state": "starting"
+    },
+    "title": "Fallout Shelter"
+  },
+  "storageReport.volumes": [
+    {
+      "dataRoot": true,
+      "folders": [
+        "default"
+      ],
+      "free": 85899345920,
+      "mount": "fake:volume/Macintosh HD",
+      "total": 1067299373056
+    },
+    {
+      "dataRoot": false,
+      "folders": [
+        "lf-2"
+      ],
+      "free": 442381631488,
+      "mount": "fake:volume/Games",
+      "total": 2000381018112
+    }
+  ]
+}

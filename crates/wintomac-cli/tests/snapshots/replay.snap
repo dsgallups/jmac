@@ -1,0 +1,8 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+plan=/Users/fake/plan.json
+inputs_hash=c6acfd8482a2e47cc6acfd8482a2e47cc6acfd8482a2e47cc6acfd8482a2e47c
+matches=true

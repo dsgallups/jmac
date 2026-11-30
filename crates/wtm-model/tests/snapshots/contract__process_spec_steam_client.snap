@@ -1,0 +1,46 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: spec
+---
+{
+  "prefix": "steam-1a2b3c4d-67e29fb3",
+  "program": {
+    "exe": "C:\\Tools\\Launcher.exe\\steam.exe",
+    "args": [
+      "-silent",
+      "-cef-disable-gpu",
+      "-cef-disable-gpu-compositing",
+      "-no-cef-sandbox"
+    ],
+    "cwd": null
+  },
+  "extra_env": [
+    {
+      "key": "LC_ALL",
+      "value": "en_US.UTF-8",
+      "source": {
+        "kind": "steam"
+      },
+      "secret": false
+    }
+  ],
+  "launch_model": {
+    "kind": "direct-shim",
+    "bundle": "/Users/test/Library/Application Support/wintomac-dev/home/shims/steam-client-67e29fb3.app"
+  },
+  "class": "steam",
+  "qos": "user-initiated",
+  "log": "/Users/test/Library/Application Support/wintomac-dev/home/logs/steam-client.log",
+  "ready": {
+    "kind": "registry",
+    "check": {
+      "hive": "user",
+      "key": "Software\\Valve\\Steam\\ActiveProcess",
+      "value": "ActiveUser",
+      "expect": {
+        "kind": "non-zero"
+      }
+    }
+  },
+  "ready_deadline": 60000
+}

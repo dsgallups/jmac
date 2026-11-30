@@ -1,0 +1,12 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+template=tmpl-67e29fb3-r1
+runtime=runtime/sikarugir-11.0_1
+ready=true
+reused=false
+canaries_passed=5
+canaries_failed=0
+elapsed_ms=28400

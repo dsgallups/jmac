@@ -1,0 +1,61 @@
+[package]
+name = "wtm-steam"
+description = "Steam auth, library, PICS, downloaders, acf, client host, package server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+wtm-model.workspace = true
+wtm-fetch.workspace = true
+wtm-store.workspace = true
+wtm-prefix.workspace = true
+wtm-sys.workspace = true
+# WP-1.8a (web side, Keychain, downloaders).
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+async-trait.workspace = true
+tracing.workspace = true
+sha2.workspace = true
+# The SHA-1 pre-pass of an installed depot (`download::steamroom`).
+sha1.workspace = true
+hex.workspace = true
+# depot.config is raw-deflate protobuf (DepotDownloader, spike 03 Q2).
+flate2.workspace = true
+# The Steam Web API (IAuthenticationService, IPlayerService): rustls + platform verifier, the
+# workspace default features (no `form`/`query`/`json`: the module encodes those itself).
+reqwest.workspace = true
+# WP-1.8a needs rt/sync/time/macros; WP-1.8b's package server and client host add net, io-util,
+# fs and process.
+tokio = { workspace = true, features = ["rt", "net", "io-util", "fs", "time", "sync", "macros", "process"] }
+# The sign-in QR code (§12.2 step 2), rendered to SVG by `auth::qr` (no `image`/`svg` features).
+qrcode.workspace = true
+# The steamroom backend (§12.2 steps 4 and 6, §12.2 step 3.2): one CM client (logon with our refresh
+# token or anonymous), PICS, depot keys, manifest request codes, CDN download with delta patching,
+# and CM `Player.GetOwnedGames`. `steamroom` is the protocol crate `steamroom-client` builds on
+# (its types are in `steamroom-client`'s API); `prost` encodes the service-method bodies.
+steamroom-client.workspace = true
+steamroom.workspace = true
+prost.workspace = true
+bytes.workspace = true
+# --- WP-1.8b (client host, package server, health) ---
+# The package server is hand-written HTTP/1.1 on tokio (the workspace has no HTTP server crate);
+# pre-fetching uses reqwest until wtm-fetch (WP-1.1) offers a downloader (contract-changes
+# "WP-1.8b").
+toml.workspace = true
+# The wineserver liveness probe (`fcntl(F_GETLK)` on Wine's server lock), through nix's safe API.
+nix = { workspace = true, features = ["fs"] }
+
+[dev-dependencies]
+wtm-testkit.workspace = true
+tempfile.workspace = true
+proptest.workspace = true
+# The `auth_` HTTP tests run the real reqwest transport against a local mock of the Steam Web API.
+httpmock.workspace = true
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "net", "io-util", "fs", "time", "sync", "macros", "test-util"] }

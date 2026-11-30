@@ -1,0 +1,80 @@
+# nextest profiles (ARCHITECTURE §19). Every test has a hard deadline: a hang is a failure.
+
+[store]
+dir = "target/nextest"
+
+[profile.default]
+fail-fast = false
+retries = 0
+# Warn after 30 s, kill after 4 periods (2 min).
+slow-timeout = { period = "30s", terminate-after = 4 }
+leak-timeout = "500ms"
+
+# The self-healing loop over fake Wine, two Plays of two attempts each (`services::learned`, open
+# item `second-failure-no-fallback`). Every attempt ends with the fake server's linger, which is
+# Wine's own 3 s, and Play 1 runs the fallback step's probe as well: about 20 s alone and about
+# 30 s in a full run (29.985 s and 30.523 s measured on 2026-11-16), with nothing wrong. One 60 s period keeps the SLOW warning for a real
+# slowdown; the kill stays at 2 min.
+[[profile.default.overrides]]
+filter = "package(wintomac-core) & test(=services::learned::tests::a_second_play_through_the_loop_falls_back_again_after_a_short_run)"
+slow-timeout = { period = "60s", terminate-after = 2 }
+
+# One Wine process tree per machine. Inside one nextest run the `wine` group serialises cases;
+# across processes and worktrees each case also takes $DEV/wine.lock (wtm-testkit::locks).
+[test-groups]
+wine = { max-threads = 1 }
+
+# `cargo xtask it` = `cargo nextest run -p wtm-it --features wine-it --profile wine`.
+[profile.wine]
+fail-fast = false
+retries = 0
+# Warn after 60 s, kill after 5 periods (5 min): Wine cases are bounded inside the test as well.
+slow-timeout = { period = "60s", terminate-after = 5 }
+leak-timeout = "2s"
+
+[[profile.wine.overrides]]
+filter = "package(wtm-it)"
+test-group = "wine"
+
+# A cold root: an onboarding over a slow line and a Godot import pass the 5 min bound with nothing
+# wrong (WP-3.6 item 7). `e2e_support::CASE_BOUND` and `RUN_DEADLINE` in `onboard_network.rs` follow
+# this override, so a hung game is still stopped by the product's ladder before nextest kills it.
+# The signed-in Steam cases need the same room: killing one at 5 min, during `-applaunch` or a
+# title's window, would leave the signed-in client and the game running.
+[[profile.wine.overrides]]
+filter = "test(onboard_) | test(e2e_) | test(launch_steam_signed_in_) | test(prefix_scoped_steam_client_sik)"
+slow-timeout = { period = "60s", terminate-after = 10 }
+
+# The no-account bench cases (WP-4.4, M4 contracts F8): `bench_*` in `crates/wtm-it/tests/bench_*.rs`
+# run 1 warm-up and 3 measured runs per case, with cold and warm caches apart, so one case can pass
+# the `e2e_` override's 10 min with nothing wrong. Only these cases get the longer bound; a hung run
+# is still stopped by the product's ladder (each run has its own `--timeout`) before nextest kills it.
+# 20 min stays under the 30 min a waiter gives a held `wine.lock` before it gives up.
+[[profile.wine.overrides]]
+filter = "package(wtm-it) & test(/^bench_/)"
+slow-timeout = { period = "60s", terminate-after = 20 }
+
+# Kickoff Q5 (WP-4.3, `compat_winetricks_*` in `crates/wtm-it/tests/compat_winetricks.rs`): a cold
+# template (about 2 min) is built once per root, then winetricks runs two Visual C++ installers
+# under the stage's own 900 s deadline, so a case can pass 5 min with nothing wrong. The case bounds
+# each job it waits on (23.5 min in all), so its own bounds and sweep act before nextest's 25 min,
+# which stays under the 30 min a waiter gives a held `wine.lock`.
+[[profile.wine.overrides]]
+filter = "package(wtm-it) & test(/^compat_winetricks_/)"
+slow-timeout = { period = "60s", terminate-after = 25 }
+
+# Row 52's capture experiment (`native_feel_experiment_capture_displays_sik` in
+# `crates/wtm-it/tests/native_feel_sik.rs`; `#[ignore]`, attended-lite only): four runs under
+# `frontmost-host`, each with a prefix, a shim and a pre-warm of its own, two of them 1800 frames
+# and two 3600 with vsync off. Estimated at 2 to 3 min in all (not yet run on real Wine). The bound
+# is not that estimate but the longest the case can take by its own bounds
+# (`native_feel_support::case_bound`). Each run ends by the host's 120 s deadline, and the first
+# run that is not measured (the deadline passed, the helper or the game did not end cleanly, the
+# game was never frontmost) ends the case at once, so the longest case is four runs at the
+# deadline: 4 x (120 s + 10 s of prefix, shim and pre-warm) + 30 s for a host that hung + 30 s for
+# the case's end = 580 s. nextest's kill skips the case's `CaptureGuard` (a display left captured)
+# and its `WineCase` drop (the game and wineserver a killed helper left), so it must not come
+# first: 10 min, which `native_feel_harness.rs` checks against this file.
+[[profile.wine.overrides]]
+filter = "package(wtm-it) & test(=native_feel_experiment_capture_displays_sik)"
+slow-timeout = { period = "60s", terminate-after = 10 }

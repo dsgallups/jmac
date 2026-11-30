@@ -1,0 +1,18 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+count=2
+pad[0].id=054c:0ce6
+pad[0].name=DualSense Wireless Controller
+pad[0].seen_by_macos=true
+pad[0].seen_by_wine=true
+pad[0].duplicate=false
+pad[0].raw_hid=on
+pad[1].id=045e:0b13
+pad[1].name=Xbox Wireless Controller
+pad[1].seen_by_macos=true
+pad[1].seen_by_wine=true
+pad[1].duplicate=true
+pad[1].raw_hid=auto

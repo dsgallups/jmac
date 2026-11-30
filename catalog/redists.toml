@@ -1,0 +1,486 @@
+# Known redistributables (ARCHITECTURE §6, §12.2 step 6): the installers a depot ships under
+# `_CommonRedist/` or runs from `installscript.vdf` → silent arguments, registry checks, allowlist.
+# Owner: Compat team. WP-3.4 seeded the entries; WP-3.1's dependencies stage turns them into
+# `RedistStep`s; WP-4.3 adds more. `wtm-pe`'s scan maps a depot's files to these ids, and
+# `wintomac recipe lint` (so `cargo xtask check`) checks this file (`wtm_compat::redists`).
+#
+# How an entry is read:
+# - `common_redist`: lowercase globs relative to `_CommonRedist/` (`*` never crosses a `/`). The
+#   scan takes the first entry whose glob matches, so no path may match two entries (tested in
+#   `crates/wtm-compat/tests/redists.rs` against the layouts Steam's redist depots use).
+# - `installscript`: bare file names, for a process `installscript.vdf` runs from outside
+#   `_CommonRedist/`. They match by name alone, so a name several entries share (2005–2013 all
+#   ship `vcredist_x86.exe`) is listed nowhere and stays "Needs: <name>".
+# - `args`: the silent switches. An `.msi` runs as `msiexec /i <file> <args>`; one entry's
+#   installers are all `.exe` or all `.msi`.
+# - `done_if`: the step is skipped when every check passes (`reg query` in the target prefix,
+#   §9.3). Every entry has one at least (an empty list would always pass). A check that fails on
+#   a prefix that has the runtime costs one silent run, after which `AppliedState` records the
+#   step and it does not run again.
+# - `deadline`: milliseconds for the installer run.
+# - `allow`: only allowlisted entries run; when the check of any other fails, the game page shows
+#   "Needs: <name>".
+#
+# [M] = measured on this Mac: the registry of a product template (`tmpl-67e29fb3-r2`, Sikarugir
+# 11.0_1) and of a spike prefix that has wine-mono 10.4.1's support package installed (excerpts in
+# `crates/wtm-compat/tests/fixtures/`). [I] = Microsoft's or Valve's installer conventions, to be
+# confirmed against the first real depots (WP-2.3's redistributables list, WP-3.1's scans).
+schema = 1
+
+# --- Visual C++ 2015–2022: the v14 runtime, one binary-compatible runtime with one registry key
+# for every year. Wine registers it as installed in every prefix [M: `Installed` = 1, `Version`
+# 14.42.34433.0 on Sikarugir, in both registry views], so these steps are skipped and Wine's
+# builtin msvcp140/vcruntime140 serve. A game that needs Microsoft's own DLLs gets the allowlisted
+# winetricks `vcrun2022` (M4).
+
+[[redist]]
+id = "vcrun2022-x64"
+name = "Microsoft Visual C++ 2015-2022 Redistributable (x64)"
+common_redist = ["vcredist/*/vc_redist.x64.exe"]
+installscript = ["VC_redist.x64.exe"]
+args = ["/install", "/quiet", "/norestart"]
+deadline = 300000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\x64'
+value = "Installed"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+[[redist]]
+id = "vcrun2022-x86"
+name = "Microsoft Visual C++ 2015-2022 Redistributable (x86)"
+common_redist = ["vcredist/*/vc_redist.x86.exe"]
+installscript = ["VC_redist.x86.exe"]
+args = ["/install", "/quiet", "/norestart"]
+deadline = 300000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\x86'
+value = "Installed"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+# --- Visual C++ 2012 and 2013 (Burn bundles). The `Runtimes` key the bundle writes, in the 32-bit
+# view as for v14 [I]; Wine registers neither [M], so the game's own installer runs once.
+
+[[redist]]
+id = "vcrun2013-x64"
+name = "Microsoft Visual C++ 2013 Redistributable (x64)"
+common_redist = ["vcredist/2013/vcredist_x64.exe"]
+args = ["/install", "/quiet", "/norestart"]
+deadline = 300000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Microsoft\VisualStudio\12.0\VC\Runtimes\x64'
+value = "Installed"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+[[redist]]
+id = "vcrun2013-x86"
+name = "Microsoft Visual C++ 2013 Redistributable (x86)"
+common_redist = ["vcredist/2013/vcredist_x86.exe"]
+args = ["/install", "/quiet", "/norestart"]
+deadline = 300000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Microsoft\VisualStudio\12.0\VC\Runtimes\x86'
+value = "Installed"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+[[redist]]
+id = "vcrun2012-x64"
+name = "Microsoft Visual C++ 2012 Redistributable (x64)"
+common_redist = ["vcredist/2012/vcredist_x64.exe"]
+args = ["/install", "/quiet", "/norestart"]
+deadline = 300000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Microsoft\VisualStudio\11.0\VC\Runtimes\x64'
+value = "Installed"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+[[redist]]
+id = "vcrun2012-x86"
+name = "Microsoft Visual C++ 2012 Redistributable (x86)"
+common_redist = ["vcredist/2012/vcredist_x86.exe"]
+args = ["/install", "/quiet", "/norestart"]
+deadline = 300000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Microsoft\VisualStudio\11.0\VC\Runtimes\x86'
+value = "Installed"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+# --- Visual C++ 2010: `VCRedist\<arch>`, the x64 one in the 64-bit view (a 64-bit MSI) [I].
+
+[[redist]]
+id = "vcrun2010-x64"
+name = "Microsoft Visual C++ 2010 Redistributable (x64)"
+common_redist = ["vcredist/2010/vcredist_x64.exe"]
+args = ["/q", "/norestart"]
+deadline = 300000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Microsoft\VisualStudio\10.0\VC\VCRedist\x64'
+value = "Installed"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+[[redist]]
+id = "vcrun2010-x86"
+name = "Microsoft Visual C++ 2010 Redistributable (x86)"
+common_redist = ["vcredist/2010/vcredist_x86.exe"]
+args = ["/q", "/norestart"]
+deadline = 300000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Microsoft\VisualStudio\10.0\VC\VCRedist\x86'
+value = "Installed"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+# --- Visual C++ 2005 and 2008 (MSI in an IExpress wrapper, side-by-side assemblies): no runtime
+# key, so the check is the product's uninstall entry, whose `WindowsInstaller` = 1 Wine's msi
+# writes as Windows does [M: wine-mono's support package]. The product codes are those of the MFC
+# security updates (8.0.61001, 9.0.30729.6161) that Steam's redist depots ship [I]; an older build
+# has another code, so its installer runs once (side by side, harmlessly).
+
+[[redist]]
+id = "vcrun2008-x64"
+name = "Microsoft Visual C++ 2008 Redistributable (x64)"
+common_redist = ["vcredist/2008/vcredist_x64.exe"]
+args = ["/q"]
+deadline = 300000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{5FCE6D76-F5DC-37AB-B2B8-22AB8CEDB1D4}'
+value = "WindowsInstaller"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+[[redist]]
+id = "vcrun2008-x86"
+name = "Microsoft Visual C++ 2008 Redistributable (x86)"
+common_redist = ["vcredist/2008/vcredist_x86.exe"]
+args = ["/q"]
+deadline = 300000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{9BE518E6-ECC6-35A9-88E4-87755C07200F}'
+value = "WindowsInstaller"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+[[redist]]
+id = "vcrun2005-x64"
+name = "Microsoft Visual C++ 2005 Redistributable (x64)"
+common_redist = ["vcredist/2005/vcredist_x64.exe"]
+args = ["/q"]
+deadline = 300000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{AD8A2FA1-06E7-4B0D-927D-6E54B3D31028}'
+value = "WindowsInstaller"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+[[redist]]
+id = "vcrun2005-x86"
+name = "Microsoft Visual C++ 2005 Redistributable (x86)"
+common_redist = ["vcredist/2005/vcredist_x86.exe"]
+args = ["/q"]
+deadline = 300000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{710F4C1C-CC18-4C49-8CBF-51240C89A1A2}'
+value = "WindowsInstaller"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+# --- DirectX June 2010 (d3dx9/10/11, d3dcompiler_43, XInput 1.3, XAudio2 2.7, X3DAudio). Wine
+# registers DirectX `Version` 4.09.00.0904 in every prefix [M], which says nothing about this
+# redist, and DXSETUP leaves no key of its own [I]. The check is the marker Steam's install script
+# writes once it has run DXSETUP (its `HasRunKey`) [I], so a Steam prefix whose Windows client
+# already ran it skips it. Wine prefers the native d3dx/d3dcompiler DLLs it installs, as Proton's
+# prefixes do after the same script.
+
+[[redist]]
+id = "directx-jun2010"
+name = "DirectX End-User Runtimes (June 2010)"
+common_redist = ["directx/jun2010/dxsetup.exe"]
+installscript = ["DXSETUP.exe"]
+args = ["/silent"]
+deadline = 600000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Valve\Steam\Apps\CommonRedist\DirectX\Jun2010'
+value = "dxsetup"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+# --- Older DirectX redists (WP-4.3; contract-changes "WP-3.4" item 6): depots that predate June 2010
+# ship the redist of their SDK under its own folder (`DirectX/Aug2009/`). Its DXSETUP installs the
+# d3dx/XInput/XAudio DLLs up to that release, all of which June 2010's also carries, so a prefix
+# where June 2010's ran needs nothing more: that marker is the check [I]. Otherwise it runs once and
+# `AppliedState` records it. Every folder is listed (a glob `directx/*/` would also match June 2010,
+# and the scan is first-match).
+
+[[redist]]
+id = "directx-legacy"
+name = "DirectX End-User Runtimes (before June 2010)"
+common_redist = [
+    "directx/feb2010/dxsetup.exe",
+    "directx/aug2009/dxsetup.exe",
+    "directx/mar2009/dxsetup.exe",
+    "directx/nov2008/dxsetup.exe",
+    "directx/aug2008/dxsetup.exe",
+    "directx/jun2008/dxsetup.exe",
+    "directx/mar2008/dxsetup.exe",
+    "directx/nov2007/dxsetup.exe",
+    "directx/aug2007/dxsetup.exe",
+    "directx/jun2007/dxsetup.exe",
+    "directx/apr2007/dxsetup.exe",
+    "directx/feb2007/dxsetup.exe",
+    "directx/dec2006/dxsetup.exe",
+    "directx/oct2006/dxsetup.exe",
+    "directx/aug2006/dxsetup.exe",
+    "directx/jun2006/dxsetup.exe",
+    "directx/apr2006/dxsetup.exe",
+    "directx/feb2006/dxsetup.exe",
+]
+args = ["/silent"]
+deadline = 600000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Valve\Steam\Apps\CommonRedist\DirectX\Jun2010'
+value = "dxsetup"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+# --- .NET Framework: never run. Microsoft's installers do not install over wine-mono, which runs
+# .NET programs in every prefix (R22, `nethello`). The checks are the setup keys both Microsoft's
+# installers and wine-mono's support package write [M: `NDP\v4\Full` `Install` = 1, `Release`
+# 533320, and `NDP\v3.5` `Install` = 1 with wine-mono 10.4.1]. `RegExpect` has no minimum, so the
+# 4.5–4.8 entries accept any 4.5+ `Release`. A prefix without the support package (the product
+# template `tmpl-67e29fb3-r2` has none [M]) shows "Needs: <name>" (contract-changes, WP-3.4).
+
+[[redist]]
+id = "dotnet48"
+name = ".NET Framework 4.8"
+common_redist = ["dotnet/*/ndp48-x86-x64-allos-enu.exe", "dotnet/*/ndp48-web.exe"]
+installscript = ["ndp48-x86-x64-allos-enu.exe", "ndp48-web.exe"]
+args = ["/q", "/norestart"]
+deadline = 1800000
+allow = false
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Microsoft\NET Framework Setup\NDP\v4\Full'
+value = "Release"
+expect = { kind = "non-zero" }
+
+[[redist]]
+id = "dotnet472"
+name = ".NET Framework 4.7.2"
+common_redist = ["dotnet/*/ndp472-kb4054530-x86-x64-allos-enu.exe", "dotnet/*/ndp472-kb4054531-web.exe"]
+installscript = ["NDP472-KB4054530-x86-x64-AllOS-ENU.exe", "NDP472-KB4054531-Web.exe"]
+args = ["/q", "/norestart"]
+deadline = 1800000
+allow = false
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Microsoft\NET Framework Setup\NDP\v4\Full'
+value = "Release"
+expect = { kind = "non-zero" }
+
+[[redist]]
+id = "dotnet462"
+name = ".NET Framework 4.6.2"
+common_redist = ["dotnet/*/ndp462-kb3151800-x86-x64-allos-enu.exe", "dotnet/*/ndp462-kb3151802-web.exe"]
+installscript = ["NDP462-KB3151800-x86-x64-AllOS-ENU.exe", "NDP462-KB3151802-Web.exe"]
+args = ["/q", "/norestart"]
+deadline = 1800000
+allow = false
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Microsoft\NET Framework Setup\NDP\v4\Full'
+value = "Release"
+expect = { kind = "non-zero" }
+
+[[redist]]
+id = "dotnet452"
+name = ".NET Framework 4.5.2"
+common_redist = ["dotnet/*/ndp452-kb2901907-x86-x64-allos-enu.exe", "dotnet/*/ndp452-kb2901954-web.exe"]
+installscript = ["NDP452-KB2901907-x86-x64-AllOS-ENU.exe", "NDP452-KB2901954-Web.exe"]
+args = ["/q", "/norestart"]
+deadline = 1800000
+allow = false
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Microsoft\NET Framework Setup\NDP\v4\Full'
+value = "Release"
+expect = { kind = "non-zero" }
+
+[[redist]]
+id = "dotnet40"
+name = ".NET Framework 4.0"
+common_redist = ["dotnet/*/dotnetfx40_full_x86_x64.exe", "dotnet/*/dotnetfx40_client_x86_x64.exe"]
+installscript = ["dotNetFx40_Full_x86_x64.exe", "dotNetFx40_Client_x86_x64.exe"]
+args = ["/q", "/norestart"]
+deadline = 1800000
+allow = false
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Microsoft\NET Framework Setup\NDP\v4\Full'
+value = "Install"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+[[redist]]
+id = "dotnet35"
+name = ".NET Framework 3.5 SP1"
+common_redist = ["dotnet/*/dotnetfx35.exe", "dotnet/*/dotnetfx35setup.exe"]
+installscript = ["dotnetfx35.exe", "dotnetfx35setup.exe"]
+args = ["/q", "/norestart"]
+deadline = 1800000
+allow = false
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Microsoft\NET Framework Setup\NDP\v3.5'
+value = "Install"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+# --- XNA Framework 4.0: never run. wine-mono carries its own XNA 4.0 implementation and registers
+# it [M: `XNA\Framework\v4.0` `Installed` = 1, `ProductVersion` 4.0.20823.0, the key Microsoft's
+# redist writes]; Microsoft's MSI requires the .NET 4 Client Profile, which wine-mono stands in for.
+
+[[redist]]
+id = "xna40"
+name = "Microsoft XNA Framework Redistributable 4.0"
+common_redist = ["xna/*/xnafx40_redist.msi"]
+installscript = ["xnafx40_redist.msi"]
+args = ["/quiet", "/norestart"]
+deadline = 300000
+allow = false
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Microsoft\XNA\Framework\v4.0'
+value = "Installed"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+# --- XNA Framework 3.0 and 3.1 (WP-4.3; contract-changes "WP-3.4" item 6): never run, like 4.0.
+# Microsoft's MSIs need the .NET 2.0/3.5 runtime, which wine-mono stands in for, and wine-mono
+# registers no XNA 3.x [I], so a game that ships one shows "Needs: <name>" until it is checked on
+# macOS. No allowlisted winetricks verb covers them.
+
+[[redist]]
+id = "xna31"
+name = "Microsoft XNA Framework Redistributable 3.1"
+common_redist = ["xna/*/xnafx31_redist.msi"]
+installscript = ["xnafx31_redist.msi"]
+args = ["/quiet", "/norestart"]
+deadline = 300000
+allow = false
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Microsoft\XNA\Framework\v3.1'
+value = "Installed"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+[[redist]]
+id = "xna30"
+name = "Microsoft XNA Framework Redistributable 3.0"
+common_redist = ["xna/*/xnafx30_redist.msi"]
+installscript = ["xnafx30_redist.msi"]
+args = ["/quiet", "/norestart"]
+deadline = 300000
+allow = false
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Microsoft\XNA\Framework\v3.0'
+value = "Installed"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+# --- OpenAL (contract-changes "WP-3.4" item 6): not catalogued yet. Its entry is ready
+# (contract-changes "M4: WP-4.3" item 4: `common_redist = ["openal/*/oalinst.exe"]`,
+# `args = ["/silent"]`, `allow = false`, `done_if` its uninstall entry) but waits until the tests
+# of WP-4.6 and Core that use `OpenAL/<ver>/oalinst.exe` as their example of an unknown installer
+# take another example; until then a game that ships it shows "Needs: OpenAL/<ver>/oalinst.exe".
+
+# --- NVIDIA PhysX System Software (PhysX 2.x and the 9.x "legacy" runtime, CPU fallback under
+# Wine): run, as Proton's install scripts and winetricks' `physx` verb do [I]. Steam's depots ship
+# the MSI (`PhysX-9.13.0604-SystemSoftware-Legacy.msi`) and newer builds an EXE; both register
+# their version under the AGEIA key [I].
+
+[[redist]]
+id = "physx-legacy"
+name = "NVIDIA PhysX System Software (legacy, MSI)"
+common_redist = ["physx/*/physx-*-systemsoftware*.msi", "physx/*/physx_*_systemsoftware*.msi"]
+args = ["/quiet", "/norestart"]
+deadline = 300000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\AGEIA Technologies'
+value = "PhysX Version"
+expect = { kind = "exists" }
+
+[[redist]]
+id = "physx"
+name = "NVIDIA PhysX System Software"
+common_redist = ["physx/*/physx-*-systemsoftware*.exe", "physx/*/physx_*_systemsoftware*.exe"]
+args = ["/s"]
+deadline = 300000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\AGEIA Technologies'
+value = "PhysX Version"
+expect = { kind = "exists" }
+
+# --- Unreal Engine prerequisites (`Engine/Extras/Redist/en-us/`, run from `installscript.vdf`):
+# the v14 Visual C++ runtime plus June 2010 DirectX DLLs that Wine ships as builtins. The check is
+# the v14 runtime key, which Wine registers [M], so these are skipped wherever Wine's runtime
+# serves; they run only in a prefix that lacks it.
+
+[[redist]]
+id = "ue4-prereqs-x64"
+name = "Unreal Engine 4 Prerequisites (x64)"
+installscript = ["UE4PrereqSetup_x64.exe"]
+args = ["/quiet", "/norestart"]
+deadline = 600000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\x64'
+value = "Installed"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+[[redist]]
+id = "ue4-prereqs-x86"
+name = "Unreal Engine 4 Prerequisites (x86)"
+installscript = ["UE4PrereqSetup_x86.exe"]
+args = ["/quiet", "/norestart"]
+deadline = 600000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\x86'
+value = "Installed"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }
+
+[[redist]]
+id = "ue5-prereqs-x64"
+name = "Unreal Engine 5 Prerequisites (x64)"
+installscript = ["UEPrereqSetup_x64.exe"]
+args = ["/quiet", "/norestart"]
+deadline = 600000
+allow = true
+[[redist.done_if]]
+hive = "system"
+key = 'Software\Wow6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\x64'
+value = "Installed"
+expect = { kind = "equals", data = { type = "dword", value = 1 } }

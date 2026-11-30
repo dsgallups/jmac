@@ -1,0 +1,26 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+target=suite:no-account
+runs=3
+focus=cli
+case[0].id=vkquake-1.37.0
+case[0].fps_median=240
+case[0].fps_p1_low=180
+case[0].cache=warm
+case[0].stutter_per_min_milli=1500
+case[0].frames=43200
+case[0].renderer=moltenvk-1.4.2
+case[0].results=/Users/fake/Library/Application Support/wintomac/diag/bench/20261109T090000Z/vkquake-1.37.0.json
+case[0].own_fps_milli=239800
+case[0].fps_capped_at_hz=240
+case[1].id=godot-4.7.2
+case[1].fps_median=118
+case[1].fps_p1_low=92
+case[1].cache=warm
+case[1].stutter_per_min_milli=4000
+case[1].frames=21240
+case[1].renderer=moltenvk-1.4.2
+case[1].results=/Users/fake/Library/Application Support/wintomac/diag/bench/20261109T090000Z/godot-4.7.2.json

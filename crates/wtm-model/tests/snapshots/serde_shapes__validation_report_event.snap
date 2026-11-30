@@ -1,0 +1,38 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: ev
+---
+{
+  "type": "artifact",
+  "kind": "validated",
+  "report": {
+    "runtime": {
+      "id": "runtime/sikarugir-11.0_1",
+      "version": "11.0_1",
+      "sha256": "67e29fb3d74f363af39c69ba11f9b13a79812c5db07cf4748672658e4a200a0e"
+    },
+    "template": "tmpl-67e29fb3-r1",
+    "profile_rev": 1,
+    "ready": true,
+    "results": [
+      {
+        "canary": "d3d11tri-x64-dxmt-0.80",
+        "app": "d3d11tri.exe",
+        "renderer": "dxmt-0.80",
+        "bitness": "x64",
+        "passed": true,
+        "elapsed": 3400,
+        "signature": null
+      },
+      {
+        "canary": "vktri32-moltenvk-1.4.2",
+        "app": "vktri32.exe",
+        "renderer": "winevulkan",
+        "bitness": "x86",
+        "passed": false,
+        "elapsed": 20000,
+        "signature": "vk-device-lost"
+      }
+    ]
+  }
+}

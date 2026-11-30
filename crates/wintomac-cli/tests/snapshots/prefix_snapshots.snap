@@ -1,0 +1,14 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+count=2
+snapshot[0].id=20261101T120000Z
+snapshot[0].created=2026-11-01T12:00:00Z
+snapshot[0].size_bytes=3145728
+snapshot[0].last_good=false
+snapshot[1].id=last-good
+snapshot[1].created=2026-11-01T18:30:00Z
+snapshot[1].size_bytes=1048576
+snapshot[1].last_good=true

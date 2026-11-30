@@ -1,0 +1,16 @@
+[package]
+name = "wintomac-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "wintomac"
+path = "src/main.rs"
+
+[dependencies]
+wintomac-core = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+tokio-util = { workspace = true }

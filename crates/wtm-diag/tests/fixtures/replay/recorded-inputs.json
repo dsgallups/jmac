@@ -1,0 +1,1858 @@
+{
+  "schema": 1,
+  "inputs": {
+    "kind": {
+      "kind": "game"
+    },
+    "game": {
+      "id": "local:0f8fad5b-d9cb-469f-a165-70867728950e",
+      "slug": "xonotic",
+      "title": "Xonotic",
+      "install": {
+        "platform": "windows",
+        "root": "/Users/test/Library/Application Support/wintomac-dev/home/library/xonotic",
+        "entry": {
+          "exe": "xonotic-x86_64.exe",
+          "args": [],
+          "cwd": null
+        },
+        "fingerprint": {
+          "steam_buildid": null,
+          "exe_sha256": "0707070707070707070707070707070707070707070707070707070707070707",
+          "pe_stamp": {
+            "time_date_stamp": 1700000000,
+            "size_of_image": 4194304
+          }
+        },
+        "scan": null
+      },
+      "drm": {
+        "kind": "none"
+      },
+      "steam_appid": null
+    },
+    "scan": {
+      "apis": [
+        "d3d9",
+        "opengl",
+        "vulkan"
+      ],
+      "bitness": "x64",
+      "engine": "darkplaces",
+      "drm": {
+        "kind": "none"
+      },
+      "anticheat": [],
+      "launcher": null,
+      "redists": [],
+      "dlss": false
+    },
+    "config": {
+      "lane": {
+        "value": {
+          "lane": "cx",
+          "runtime": null
+        },
+        "layer": {
+          "kind": "global"
+        },
+        "origin": {
+          "file": "builtin",
+          "key": "runtime.lane"
+        }
+      },
+      "sync": {
+        "value": "msync",
+        "layer": {
+          "kind": "global"
+        },
+        "origin": {
+          "file": "builtin",
+          "key": "runtime.sync"
+        }
+      },
+      "graphics": {
+        "chains": {
+          "d3d9": {
+            "value": [
+              "wined3d-gl",
+              "wined3d-vk"
+            ],
+            "layer": {
+              "kind": "global"
+            },
+            "origin": {
+              "file": "builtin",
+              "key": "graphics.d3d9"
+            }
+          }
+        },
+        "api_switch": {
+          "value": [],
+          "layer": {
+            "kind": "global"
+          },
+          "origin": {
+            "file": "builtin",
+            "key": "graphics.api_switch"
+          }
+        },
+        "vulkan_driver": {
+          "value": "moltenvk",
+          "layer": {
+            "kind": "global"
+          },
+          "origin": {
+            "file": "builtin",
+            "key": "graphics.vulkan_driver"
+          }
+        },
+        "vendor_override": {
+          "value": null,
+          "layer": {
+            "kind": "global"
+          },
+          "origin": {
+            "file": "builtin",
+            "key": "graphics.vendor_override"
+          }
+        },
+        "max_fps": {
+          "value": null,
+          "layer": {
+            "kind": "global"
+          },
+          "origin": {
+            "file": "builtin",
+            "key": "graphics.max_fps"
+          }
+        },
+        "metalfx": {
+          "value": false,
+          "layer": {
+            "kind": "global"
+          },
+          "origin": {
+            "file": "builtin",
+            "key": "graphics.metalfx_spatial"
+          }
+        },
+        "experimental_ok": {
+          "value": false,
+          "layer": {
+            "kind": "global"
+          },
+          "origin": {
+            "file": "builtin",
+            "key": "graphics.experimental_ok"
+          }
+        }
+      },
+      "native_feel": {
+        "retina": {
+          "value": false,
+          "layer": {
+            "kind": "global"
+          },
+          "origin": {
+            "file": "builtin",
+            "key": "runtime.retina"
+          }
+        },
+        "log_pixels": {
+          "value": 96,
+          "layer": {
+            "kind": "global"
+          },
+          "origin": {
+            "file": "builtin",
+            "key": "runtime.dpi"
+          }
+        },
+        "option_is_alt": {
+          "value": true,
+          "layer": {
+            "kind": "global"
+          },
+          "origin": {
+            "file": "builtin",
+            "key": "input.option_is_alt"
+          }
+        },
+        "command_is_ctrl": {
+          "value": false,
+          "layer": {
+            "kind": "global"
+          },
+          "origin": {
+            "file": "builtin",
+            "key": "input.command_is_ctrl"
+          }
+        },
+        "advertise_avx": {
+          "value": false,
+          "layer": {
+            "kind": "global"
+          },
+          "origin": {
+            "file": "builtin",
+            "key": "runtime.advertise_avx"
+          }
+        },
+        "hud": {
+          "value": false,
+          "layer": {
+            "kind": "global"
+          },
+          "origin": {
+            "file": "builtin",
+            "key": "graphics.hud"
+          }
+        }
+      },
+      "env": [],
+      "dll_overrides": [],
+      "registry": [],
+      "files": [],
+      "winetricks": {
+        "value": [],
+        "layer": {
+          "kind": "global"
+        },
+        "origin": {
+          "file": "builtin",
+          "key": "winetricks.verbs"
+        }
+      },
+      "launch": {
+        "value": {
+          "args": [],
+          "replace_exe": {},
+          "working_dir": null,
+          "first_window_timeout": null
+        },
+        "layer": {
+          "kind": "global"
+        },
+        "origin": {
+          "file": "builtin",
+          "key": "launch"
+        }
+      },
+      "needs_steam_client": {
+        "value": false,
+        "layer": {
+          "kind": "global"
+        },
+        "origin": {
+          "file": "builtin",
+          "key": "runtime.needs_steam_client"
+        }
+      },
+      "drives": {
+        "value": "scoped",
+        "layer": {
+          "kind": "global"
+        },
+        "origin": {
+          "file": "builtin",
+          "key": "runtime.drives"
+        }
+      },
+      "user_dirs": {
+        "value": {
+          "kind": "real-dirs"
+        },
+        "layer": {
+          "kind": "global"
+        },
+        "origin": {
+          "file": "builtin",
+          "key": "runtime.user_dirs"
+        }
+      },
+      "deadlines": {
+        "value": {
+          "first_window": 60000,
+          "early_exit": 20000,
+          "exit_grace": 10000,
+          "stop_graceful": 5000,
+          "stop_term": 3000,
+          "tool_default": 120000
+        },
+        "layer": {
+          "kind": "global"
+        },
+        "origin": {
+          "file": "builtin",
+          "key": "launch.deadlines"
+        }
+      },
+      "steam_launch": {
+        "value": "direct",
+        "layer": {
+          "kind": "global"
+        },
+        "origin": {
+          "file": "builtin",
+          "key": "steam.launch"
+        }
+      },
+      "export_launch": {
+        "value": "exec",
+        "layer": {
+          "kind": "global"
+        },
+        "origin": {
+          "file": "builtin",
+          "key": "export.launch"
+        }
+      },
+      "known_issues": [],
+      "tested": []
+    },
+    "catalog": {
+      "rev": "2026-11-01.1",
+      "runtimes": [
+        {
+          "artifact": {
+            "id": "runtime/sikarugir-11.0_1",
+            "version": "11.0_1",
+            "sha256": "67e29fb3d74f363af39c69ba11f9b13a79812c5db07cf4748672658e4a200a0e"
+          },
+          "lane": "cx",
+          "flavor": {
+            "kind": "crossover-derived",
+            "cx": "26"
+          },
+          "translator": {
+            "kind": "rosetta2"
+          },
+          "unix_arch": "x86_64",
+          "layout": {
+            "root": "wswine.bundle",
+            "bin": "bin",
+            "loader": "lib/wine/x86_64-unix/wine",
+            "ntdll": "lib/wine/x86_64-unix/ntdll.so",
+            "wineserver": "bin/wineserver",
+            "lib_wine": "lib/wine"
+          },
+          "caps": {
+            "msync": true,
+            "cx_prepend_vars": [
+              "DXMT",
+              "DXVK",
+              "D9VK",
+              "D3DMETAL",
+              "CNCD"
+            ],
+            "macdrv_functions": true,
+            "winebus": [
+              "sdl2",
+              "iohid"
+            ],
+            "gl_core_requires_forward_compat": true,
+            "gstreamer": "yes",
+            "self_contained": false,
+            "wow64_wined3d_stable": true,
+            "webhelper_in_process_gpu": true
+          },
+          "quirks": [
+            {
+              "key": "SikarugirAppWine11",
+              "value": "1",
+              "op": "set"
+            }
+          ],
+          "requires": [
+            {
+              "role": "dylib-provider",
+              "artifact": "runtime/gcenx-wine-devel-11.21",
+              "subpath": "Wine Devel.app/Contents/Resources/wine/lib",
+              "extra_subpaths": [
+                "Wine Devel.app/Contents/Resources/wine/lib/GStreamer.framework/Libraries"
+              ],
+              "env": "DYLD_FALLBACK_LIBRARY_PATH",
+              "append": [
+                "/usr/lib"
+              ],
+              "must_reach": [
+                "wine",
+                "wineserver"
+              ]
+            }
+          ],
+          "vulkan": {
+            "hosting": "loader",
+            "icd_required": true
+          },
+          "min_macos": "15.0",
+          "provenance": {
+            "urls": [
+              "https://github.com/Sikarugir-App/Engines/releases/download/v1.0/WS12WineSikarugir11.0_1.tar.xz"
+            ],
+            "verification": "upstream-digest",
+            "first_seen": null,
+            "licence": "LGPL-2.1-or-later",
+            "source": {
+              "status": "missing",
+              "note": "built from Gcenx wine-private (S03); corresponding source not located (research 01 §8)"
+            },
+            "redistributable": false
+          },
+          "requires_entitlement": null
+        },
+        {
+          "artifact": {
+            "id": "runtime/gcenx-wine-devel-11.21",
+            "version": "11.21",
+            "sha256": "9909b486657e10ab66c7279371ae1f990345b596b3b1b3a0cf21f28af24fa0ce"
+          },
+          "lane": "upstream",
+          "flavor": {
+            "kind": "upstream"
+          },
+          "translator": {
+            "kind": "rosetta2"
+          },
+          "unix_arch": "x86_64",
+          "layout": {
+            "root": "Wine Devel.app/Contents/Resources/wine",
+            "bin": "bin",
+            "loader": "lib/wine/x86_64-unix/wine",
+            "ntdll": "lib/wine/x86_64-unix/ntdll.so",
+            "wineserver": "bin/wineserver",
+            "lib_wine": "lib/wine"
+          },
+          "caps": {
+            "msync": false,
+            "cx_prepend_vars": [],
+            "macdrv_functions": false,
+            "winebus": [
+              "sdl2",
+              "iohid"
+            ],
+            "gl_core_requires_forward_compat": false,
+            "gstreamer": "yes",
+            "self_contained": true,
+            "wow64_wined3d_stable": false,
+            "webhelper_in_process_gpu": false
+          },
+          "quirks": [],
+          "requires": [],
+          "vulkan": {
+            "hosting": "loader",
+            "icd_required": true
+          },
+          "min_macos": "15.0",
+          "provenance": {
+            "urls": [
+              "https://github.com/Gcenx/macOS_Wine_builds/releases/download/11.21/wine-devel-11.21-osx64.tar.xz"
+            ],
+            "verification": "upstream-digest",
+            "first_seen": null,
+            "licence": "LGPL-2.1-or-later",
+            "source": {
+              "status": "published",
+              "urls": [
+                "https://gitlab.winehq.org/wine/wine/-/tree/wine-11.21"
+              ]
+            },
+            "redistributable": true
+          },
+          "requires_entitlement": null
+        },
+        {
+          "artifact": {
+            "id": "runtime/dappermint-winecx-gptk-4.8.1",
+            "version": "4.8.1",
+            "sha256": "e8b23bafa4e41be6c8ad468581bc92b86758bfd13c6fb4091585a33a4ec257d7"
+          },
+          "lane": "cx",
+          "flavor": {
+            "kind": "crossover-derived",
+            "cx": "26.3"
+          },
+          "translator": {
+            "kind": "rosetta2"
+          },
+          "unix_arch": "x86_64",
+          "layout": {
+            "root": "Libraries/Wine",
+            "bin": "bin",
+            "loader": "lib/wine/x86_64-unix/wine",
+            "ntdll": "lib/wine/x86_64-unix/ntdll.so",
+            "wineserver": "bin/wineserver",
+            "lib_wine": "lib/wine"
+          },
+          "caps": {
+            "msync": true,
+            "cx_prepend_vars": [],
+            "macdrv_functions": true,
+            "winebus": [
+              "iohid"
+            ],
+            "gl_core_requires_forward_compat": false,
+            "gstreamer": "yes",
+            "self_contained": true,
+            "wow64_wined3d_stable": true,
+            "webhelper_in_process_gpu": false
+          },
+          "quirks": [],
+          "requires": [],
+          "vulkan": {
+            "hosting": "direct-moltenvk"
+          },
+          "min_macos": "26.0",
+          "provenance": {
+            "urls": [
+              "https://github.com/dappermint/winecx-gptk/releases/download/runtime-v4.8.1/Libraries.tar.gz"
+            ],
+            "verification": "upstream-digest",
+            "first_seen": null,
+            "licence": "LGPL-2.1-or-later",
+            "source": {
+              "status": "missing",
+              "note": "no licence file in the release; licence to be clarified"
+            },
+            "redistributable": false
+          },
+          "requires_entitlement": null
+        }
+      ],
+      "renderers": [
+        {
+          "id": "dxmt-0.80",
+          "kind": "overlay",
+          "artifact": {
+            "id": "renderer/dxmt-0.80",
+            "version": "0.80",
+            "sha256": "8f260e36b5739e68f3bad613381441385c4dc7b85b78ba8de653d5a6a264529d"
+          },
+          "apis": [
+            "d3d11",
+            "d3d10"
+          ],
+          "bitness": [
+            "x86",
+            "x64"
+          ],
+          "pe_flavours": {
+            "builtin": {
+              "x64": "v0.80/x86_64-windows",
+              "x86": "v0.80/i386-windows",
+              "transform": null
+            },
+            "native": null
+          },
+          "unix_arch": "x86_64",
+          "needs": {
+            "lanes": [],
+            "msync": null,
+            "cx_prepend": null,
+            "macdrv_functions": true,
+            "wow64_wined3d_stable": null,
+            "self_contained": null
+          },
+          "vulkan_driver": null,
+          "tier": "stable",
+          "strategies": [
+            {
+              "when": {
+                "lanes": [],
+                "msync": null,
+                "cx_prepend": "DXMT",
+                "macdrv_functions": null,
+                "wow64_wined3d_stable": null,
+                "self_contained": null
+              },
+              "strategy": {
+                "kind": "env-prepend",
+                "var": "DXMT",
+                "dir": "v0.80"
+              }
+            }
+          ],
+          "env": [],
+          "dll_overrides": {
+            "d3d10core": "b",
+            "d3d11": "b",
+            "dxgi": "b"
+          },
+          "signatures": [
+            "dxmt-device-error"
+          ],
+          "icd": null
+        },
+        {
+          "id": "dxvk-macos-1.10.3",
+          "kind": "overlay",
+          "artifact": {
+            "id": "renderer/dxvk-macos-1.10.3-repack-builtin",
+            "version": "1.10.3-20230507-repack",
+            "sha256": "810b1e5caf8ce975b784fae866a130ad23fa0ea233b0e5609cbc4a45f3ef6f00"
+          },
+          "apis": [
+            "d3d11",
+            "d3d10"
+          ],
+          "bitness": [
+            "x86",
+            "x64"
+          ],
+          "pe_flavours": {
+            "builtin": {
+              "transform": null,
+              "x64": "dxvk-macOS-async-v1.10.3-20230507-repack-builtin/x86_64-windows",
+              "x86": "dxvk-macOS-async-v1.10.3-20230507-repack-builtin/i386-windows"
+            },
+            "native": null
+          },
+          "unix_arch": null,
+          "needs": {
+            "lanes": [],
+            "msync": null,
+            "cx_prepend": null,
+            "macdrv_functions": null,
+            "wow64_wined3d_stable": null,
+            "self_contained": null
+          },
+          "vulkan_driver": {
+            "candidates": [
+              "moltenvk-1.4.2"
+            ]
+          },
+          "tier": "stable",
+          "strategies": [
+            {
+              "when": {
+                "lanes": [],
+                "msync": null,
+                "cx_prepend": "DXVK",
+                "macdrv_functions": null,
+                "wow64_wined3d_stable": null,
+                "self_contained": null
+              },
+              "strategy": {
+                "kind": "env-prepend",
+                "var": "DXVK",
+                "dir": "dxvk-macOS-async-v1.10.3-20230507-repack-builtin"
+              }
+            }
+          ],
+          "env": [],
+          "dll_overrides": {
+            "d3d10core": "b",
+            "d3d11": "b"
+          },
+          "signatures": [
+            "dxvk-init-failed",
+            "dxvk-device-failed",
+            "dxvk-error"
+          ],
+          "icd": null
+        },
+        {
+          "id": "moltenvk-1.4.2",
+          "kind": "vulkan-driver",
+          "artifact": {
+            "id": "renderer/moltenvk-1.4.2",
+            "version": "1.4.2",
+            "sha256": "f95765a6229cb7b915990a2890ce12ebe36a730b021545d3d52ae69ce4c4024e"
+          },
+          "apis": [],
+          "bitness": [],
+          "pe_flavours": {
+            "builtin": null,
+            "native": null
+          },
+          "unix_arch": null,
+          "needs": {
+            "lanes": [],
+            "msync": null,
+            "cx_prepend": null,
+            "macdrv_functions": null,
+            "wow64_wined3d_stable": null,
+            "self_contained": null
+          },
+          "vulkan_driver": null,
+          "tier": "stable",
+          "strategies": [],
+          "env": [],
+          "dll_overrides": {},
+          "signatures": [],
+          "icd": "MoltenVK/MoltenVK/dynamic/dylib/macOS/MoltenVK_icd.json"
+        },
+        {
+          "id": "wined3d-vk",
+          "kind": "builtin",
+          "artifact": null,
+          "apis": [
+            "d3d9",
+            "d3d8",
+            "d3d7"
+          ],
+          "bitness": [
+            "x86",
+            "x64"
+          ],
+          "pe_flavours": {
+            "builtin": null,
+            "native": null
+          },
+          "unix_arch": null,
+          "needs": {
+            "lanes": [],
+            "msync": null,
+            "cx_prepend": null,
+            "macdrv_functions": null,
+            "wow64_wined3d_stable": null,
+            "self_contained": null
+          },
+          "vulkan_driver": {
+            "candidates": [
+              "moltenvk-1.4.2"
+            ]
+          },
+          "tier": "stable",
+          "strategies": [
+            {
+              "when": {
+                "lanes": [],
+                "msync": null,
+                "cx_prepend": null,
+                "macdrv_functions": null,
+                "wow64_wined3d_stable": null,
+                "self_contained": null
+              },
+              "strategy": {
+                "kind": "env-only"
+              }
+            }
+          ],
+          "env": [
+            {
+              "key": "WINE_D3D_CONFIG",
+              "value": "renderer=vulkan",
+              "op": "set"
+            }
+          ],
+          "dll_overrides": {},
+          "signatures": [
+            "wined3d-vk-shader-compile"
+          ],
+          "icd": null
+        },
+        {
+          "id": "wined3d-gl",
+          "kind": "builtin",
+          "artifact": null,
+          "apis": [
+            "d3d9",
+            "d3d8",
+            "d3d7",
+            "ddraw"
+          ],
+          "bitness": [
+            "x86",
+            "x64"
+          ],
+          "pe_flavours": {
+            "builtin": null,
+            "native": null
+          },
+          "unix_arch": null,
+          "needs": {
+            "lanes": [],
+            "msync": null,
+            "cx_prepend": null,
+            "macdrv_functions": null,
+            "wow64_wined3d_stable": null,
+            "self_contained": null
+          },
+          "vulkan_driver": null,
+          "tier": "stable",
+          "strategies": [
+            {
+              "when": {
+                "lanes": [],
+                "msync": null,
+                "cx_prepend": null,
+                "macdrv_functions": null,
+                "wow64_wined3d_stable": null,
+                "self_contained": null
+              },
+              "strategy": {
+                "kind": "env-only"
+              }
+            }
+          ],
+          "env": [
+            {
+              "key": "WINE_D3D_CONFIG",
+              "value": "renderer=gl",
+              "op": "set"
+            }
+          ],
+          "dll_overrides": {},
+          "signatures": [],
+          "icd": null
+        },
+        {
+          "id": "vkd3d-wine",
+          "kind": "builtin",
+          "artifact": null,
+          "apis": [
+            "d3d12"
+          ],
+          "bitness": [
+            "x86",
+            "x64"
+          ],
+          "pe_flavours": {
+            "builtin": null,
+            "native": null
+          },
+          "unix_arch": null,
+          "needs": {
+            "lanes": [],
+            "msync": null,
+            "cx_prepend": null,
+            "macdrv_functions": null,
+            "wow64_wined3d_stable": null,
+            "self_contained": null
+          },
+          "vulkan_driver": {
+            "candidates": [
+              "moltenvk-1.4.2"
+            ]
+          },
+          "tier": "stable",
+          "strategies": [
+            {
+              "when": {
+                "lanes": [],
+                "msync": null,
+                "cx_prepend": null,
+                "macdrv_functions": null,
+                "wow64_wined3d_stable": null,
+                "self_contained": null
+              },
+              "strategy": {
+                "kind": "env-only"
+              }
+            }
+          ],
+          "env": [],
+          "dll_overrides": {},
+          "signatures": [],
+          "icd": null
+        },
+        {
+          "id": "winevulkan",
+          "kind": "builtin",
+          "artifact": null,
+          "apis": [
+            "vulkan"
+          ],
+          "bitness": [
+            "x86",
+            "x64"
+          ],
+          "pe_flavours": {
+            "builtin": null,
+            "native": null
+          },
+          "unix_arch": null,
+          "needs": {
+            "lanes": [],
+            "msync": null,
+            "cx_prepend": null,
+            "macdrv_functions": null,
+            "wow64_wined3d_stable": null,
+            "self_contained": null
+          },
+          "vulkan_driver": {
+            "candidates": [
+              "moltenvk-1.4.2",
+              "moltenvk-fork-1.4.3"
+            ]
+          },
+          "tier": "stable",
+          "strategies": [
+            {
+              "when": {
+                "lanes": [],
+                "msync": null,
+                "cx_prepend": null,
+                "macdrv_functions": null,
+                "wow64_wined3d_stable": null,
+                "self_contained": null
+              },
+              "strategy": {
+                "kind": "env-only"
+              }
+            }
+          ],
+          "env": [],
+          "dll_overrides": {},
+          "signatures": [],
+          "icd": null
+        },
+        {
+          "id": "winemetalgl-3.7.0",
+          "kind": "gl-module",
+          "artifact": {
+            "id": "renderer/winemetalgl-3.7.0",
+            "version": "3.7.0",
+            "sha256": "7eaaf6d5525494a855ff368d6ce15b753fd213b7d16254f0eddd45b166eac2af"
+          },
+          "apis": [
+            "opengl"
+          ],
+          "bitness": [
+            "x86",
+            "x64"
+          ],
+          "pe_flavours": {
+            "builtin": {
+              "transform": null,
+              "x64": "winemetalgl-3.7.0-x86_64/module/x86_64-windows",
+              "x86": "winemetalgl-3.7.0-x86_64/module/i386-windows"
+            },
+            "native": {
+              "transform": null,
+              "x64": "winemetalgl-3.7.0-x86_64/module/x86_64-windows",
+              "x86": "winemetalgl-3.7.0-x86_64/module/i386-windows"
+            }
+          },
+          "unix_arch": "x86_64",
+          "needs": {
+            "lanes": [],
+            "msync": null,
+            "cx_prepend": null,
+            "macdrv_functions": null,
+            "wow64_wined3d_stable": null,
+            "self_contained": null
+          },
+          "vulkan_driver": null,
+          "tier": "stable",
+          "strategies": [
+            {
+              "when": {
+                "lanes": [],
+                "msync": null,
+                "cx_prepend": null,
+                "macdrv_functions": null,
+                "wow64_wined3d_stable": null,
+                "self_contained": null
+              },
+              "strategy": {
+                "kind": "prefix-link",
+                "links": [
+                  {
+                    "arch": "x64",
+                    "file": "winemetalgl-3.7.0-x86_64/module/x86_64-windows/opengl32.dll",
+                    "name": "opengl32"
+                  },
+                  {
+                    "arch": "x64",
+                    "file": "winemetalgl-3.7.0-x86_64/module/x86_64-windows/winemetalgl.dll",
+                    "name": "winemetalgl"
+                  },
+                  {
+                    "arch": "x86",
+                    "file": "winemetalgl-3.7.0-x86_64/module/i386-windows/opengl32.dll",
+                    "name": "opengl32"
+                  },
+                  {
+                    "arch": "x86",
+                    "file": "winemetalgl-3.7.0-x86_64/module/i386-windows/winemetalgl.dll",
+                    "name": "winemetalgl"
+                  }
+                ],
+                "overrides": {
+                  "opengl32": "n"
+                }
+              }
+            }
+          ],
+          "env": [
+            {
+              "key": "WINEDLLPATH",
+              "op": "prepend-path",
+              "value": "{root}/winemetalgl-3.7.0-x86_64/module"
+            }
+          ],
+          "dll_overrides": {},
+          "signatures": [],
+          "icd": null
+        },
+        {
+          "id": "apple-gl",
+          "kind": "builtin",
+          "artifact": null,
+          "apis": [
+            "opengl"
+          ],
+          "bitness": [
+            "x86",
+            "x64"
+          ],
+          "pe_flavours": {
+            "builtin": null,
+            "native": null
+          },
+          "unix_arch": null,
+          "needs": {
+            "lanes": [],
+            "msync": null,
+            "cx_prepend": null,
+            "macdrv_functions": null,
+            "wow64_wined3d_stable": null,
+            "self_contained": null
+          },
+          "vulkan_driver": null,
+          "tier": "stable",
+          "strategies": [
+            {
+              "when": {
+                "lanes": [],
+                "msync": null,
+                "cx_prepend": null,
+                "macdrv_functions": null,
+                "wow64_wined3d_stable": null,
+                "self_contained": null
+              },
+              "strategy": {
+                "kind": "env-only"
+              }
+            }
+          ],
+          "env": [],
+          "dll_overrides": {},
+          "signatures": [],
+          "icd": null
+        },
+        {
+          "id": "cnc-ddraw-7.1.0.0",
+          "kind": "overlay",
+          "artifact": {
+            "id": "renderer/cnc-ddraw-7.1.0.0",
+            "version": "7.1.0.0",
+            "sha256": "0b13ab89a64c9918189b1dadd449ef6ed3cb3b7b19cabd96d8adbd95505bb908"
+          },
+          "apis": [
+            "ddraw"
+          ],
+          "bitness": [
+            "x86"
+          ],
+          "pe_flavours": {
+            "builtin": null,
+            "native": null
+          },
+          "unix_arch": null,
+          "needs": {
+            "lanes": [],
+            "msync": null,
+            "cx_prepend": null,
+            "macdrv_functions": null,
+            "wow64_wined3d_stable": null,
+            "self_contained": null
+          },
+          "vulkan_driver": null,
+          "tier": "stable",
+          "strategies": [
+            {
+              "when": {
+                "lanes": [],
+                "msync": null,
+                "cx_prepend": null,
+                "macdrv_functions": null,
+                "wow64_wined3d_stable": null,
+                "self_contained": null
+              },
+              "strategy": {
+                "kind": "prefix-link",
+                "links": [
+                  {
+                    "name": "ddraw",
+                    "arch": "x86",
+                    "file": "ddraw.dll"
+                  }
+                ],
+                "overrides": {
+                  "ddraw": "n,b"
+                }
+              }
+            }
+          ],
+          "env": [],
+          "dll_overrides": {},
+          "signatures": [],
+          "icd": null
+        },
+        {
+          "id": "vkd3d-proton-macos-4.8",
+          "kind": "overlay",
+          "artifact": {
+            "id": "renderer/vkd3d-proton-macos-4.8-x86_64",
+            "version": "4.8",
+            "sha256": "f4370bbb5017c65e3a9df8717725ee3d6a6b43afd32a8ab300bd34388713d3b2"
+          },
+          "apis": [
+            "d3d12"
+          ],
+          "bitness": [
+            "x64"
+          ],
+          "pe_flavours": {
+            "builtin": null,
+            "native": {
+              "x64": "vkd3d-proton-v4.8-x86_64/x86_64-windows",
+              "x86": null,
+              "transform": null
+            }
+          },
+          "unix_arch": null,
+          "needs": {
+            "lanes": [],
+            "msync": null,
+            "cx_prepend": null,
+            "macdrv_functions": null,
+            "wow64_wined3d_stable": null,
+            "self_contained": null
+          },
+          "vulkan_driver": {
+            "candidates": [
+              "moltenvk-fork-1.4.3"
+            ]
+          },
+          "tier": "experimental",
+          "strategies": [
+            {
+              "when": {
+                "lanes": [],
+                "msync": null,
+                "cx_prepend": null,
+                "macdrv_functions": null,
+                "wow64_wined3d_stable": null,
+                "self_contained": null
+              },
+              "strategy": {
+                "kind": "prefix-link",
+                "links": [
+                  {
+                    "name": "d3d12",
+                    "arch": "x64",
+                    "file": "vkd3d-proton-v4.8-x86_64/x86_64-windows/d3d12.dll"
+                  },
+                  {
+                    "name": "d3d12core",
+                    "arch": "x64",
+                    "file": "vkd3d-proton-v4.8-x86_64/x86_64-windows/d3d12core.dll"
+                  },
+                  {
+                    "name": "dxgi",
+                    "arch": "x64",
+                    "file": "vkd3d-proton-v4.8-x86_64/x86_64-windows/dxgi.dll"
+                  },
+                  {
+                    "name": "d3d11",
+                    "arch": "x64",
+                    "file": "vkd3d-proton-v4.8-x86_64/x86_64-windows/d3d11.dll"
+                  },
+                  {
+                    "name": "d3d10core",
+                    "arch": "x64",
+                    "file": "vkd3d-proton-v4.8-x86_64/x86_64-windows/d3d10core.dll"
+                  }
+                ],
+                "overrides": {
+                  "d3d10core": "n,b",
+                  "d3d11": "n,b",
+                  "d3d12": "n,b",
+                  "d3d12core": "n,b",
+                  "dxgi": "n,b"
+                }
+              }
+            }
+          ],
+          "env": [],
+          "dll_overrides": {},
+          "signatures": [],
+          "icd": null
+        },
+        {
+          "id": "d3dmetal",
+          "kind": "imported",
+          "artifact": null,
+          "apis": [
+            "d3d12",
+            "d3d11"
+          ],
+          "bitness": [
+            "x64"
+          ],
+          "pe_flavours": {
+            "builtin": null,
+            "native": null
+          },
+          "unix_arch": "x86_64",
+          "needs": {
+            "lanes": [],
+            "msync": null,
+            "cx_prepend": null,
+            "macdrv_functions": true,
+            "wow64_wined3d_stable": null,
+            "self_contained": null
+          },
+          "vulkan_driver": null,
+          "tier": "user-imported",
+          "strategies": [
+            {
+              "when": {
+                "lanes": [],
+                "msync": null,
+                "cx_prepend": "D3DMETAL",
+                "macdrv_functions": null,
+                "wow64_wined3d_stable": null,
+                "self_contained": null
+              },
+              "strategy": {
+                "kind": "env-prepend",
+                "var": "D3DMETAL",
+                "dir": "redist/lib/wine"
+              }
+            },
+            {
+              "when": {
+                "lanes": [],
+                "msync": null,
+                "cx_prepend": null,
+                "macdrv_functions": null,
+                "wow64_wined3d_stable": null,
+                "self_contained": null
+              },
+              "strategy": {
+                "kind": "runtime-clone",
+                "mutations": [
+                  {
+                    "kind": "replace",
+                    "dest": "lib/external/D3DMetal.framework",
+                    "source": "redist/lib/external/D3DMetal.framework"
+                  },
+                  {
+                    "kind": "replace",
+                    "dest": "lib/external/libd3dshared.dylib",
+                    "source": "redist/lib/external/libd3dshared.dylib"
+                  },
+                  {
+                    "kind": "link",
+                    "dest": "lib/wine/x86_64-unix/d3d10.so",
+                    "source": "redist/lib/wine/x86_64-unix/d3d10.so"
+                  },
+                  {
+                    "kind": "link",
+                    "dest": "lib/wine/x86_64-unix/d3d11.so",
+                    "source": "redist/lib/wine/x86_64-unix/d3d11.so"
+                  },
+                  {
+                    "kind": "link",
+                    "dest": "lib/wine/x86_64-unix/d3d12.so",
+                    "source": "redist/lib/wine/x86_64-unix/d3d12.so"
+                  },
+                  {
+                    "kind": "link",
+                    "dest": "lib/wine/x86_64-unix/dxgi.so",
+                    "source": "redist/lib/wine/x86_64-unix/dxgi.so"
+                  },
+                  {
+                    "kind": "replace",
+                    "dest": "lib/wine/x86_64-windows/d3d10.dll",
+                    "source": "redist/lib/wine/x86_64-windows/d3d10.dll"
+                  },
+                  {
+                    "kind": "replace",
+                    "dest": "lib/wine/x86_64-windows/d3d11.dll",
+                    "source": "redist/lib/wine/x86_64-windows/d3d11.dll"
+                  },
+                  {
+                    "kind": "replace",
+                    "dest": "lib/wine/x86_64-windows/d3d12.dll",
+                    "source": "redist/lib/wine/x86_64-windows/d3d12.dll"
+                  },
+                  {
+                    "kind": "replace",
+                    "dest": "lib/wine/x86_64-windows/dxgi.dll",
+                    "source": "redist/lib/wine/x86_64-windows/dxgi.dll"
+                  }
+                ]
+              }
+            }
+          ],
+          "env": [
+            {
+              "key": "CX_APPLEGPTK_LIBD3DSHARED_PATH",
+              "op": "set",
+              "value": "{root}/redist/lib/external/libd3dshared.dylib"
+            },
+            {
+              "key": "DYLD_FALLBACK_LIBRARY_PATH",
+              "op": "prepend-path",
+              "value": "{root}/redist/lib/external"
+            },
+            {
+              "key": "WINEESYNC",
+              "op": "set",
+              "value": "1"
+            }
+          ],
+          "dll_overrides": {
+            "d3d10": "b",
+            "d3d11": "b",
+            "d3d12": "b",
+            "d3d12core": "b",
+            "dxgi": "b"
+          },
+          "signatures": [],
+          "icd": null
+        }
+      ],
+      "selection": {
+        "schema": 1,
+        "row": [
+          {
+            "api": "d3d12",
+            "bitness": "x64",
+            "chain": [
+              {
+                "step": "renderer",
+                "id": "d3dmetal",
+                "vulkan_driver": null,
+                "requires_import": true
+              },
+              {
+                "step": "renderer",
+                "id": "vkd3d-wine",
+                "vulkan_driver": "moltenvk-1.4.2",
+                "requires_import": false
+              },
+              {
+                "step": "engine-switch",
+                "to": "d3d11"
+              },
+              {
+                "step": "api",
+                "api": "d3d11"
+              }
+            ],
+            "experimental": [
+              "vkd3d-proton-macos-4.8"
+            ],
+            "never": [],
+            "note": null
+          },
+          {
+            "api": "d3d12",
+            "bitness": "x86",
+            "chain": [
+              {
+                "step": "renderer",
+                "id": "vkd3d-wine",
+                "vulkan_driver": "moltenvk-1.4.2",
+                "requires_import": false
+              },
+              {
+                "step": "engine-switch",
+                "to": "d3d11"
+              }
+            ],
+            "experimental": [],
+            "never": [
+              "d3dmetal",
+              "vkd3d-proton-macos-4.8"
+            ],
+            "note": "D3DMetal is x64 only; VKD3D-Proton has no i386 build"
+          },
+          {
+            "api": "d3d11",
+            "bitness": "x64",
+            "chain": [
+              {
+                "step": "renderer",
+                "id": "dxmt-0.80",
+                "vulkan_driver": null,
+                "requires_import": false
+              },
+              {
+                "step": "renderer",
+                "id": "dxvk-macos-1.10.3",
+                "vulkan_driver": "moltenvk-1.4.2",
+                "requires_import": false
+              },
+              {
+                "step": "renderer",
+                "id": "d3dmetal",
+                "vulkan_driver": null,
+                "requires_import": true
+              }
+            ],
+            "experimental": [],
+            "never": [
+              "wined3d-gl"
+            ],
+            "note": null
+          },
+          {
+            "api": "d3d11",
+            "bitness": "x86",
+            "chain": [
+              {
+                "step": "renderer",
+                "id": "dxmt-0.80",
+                "vulkan_driver": null,
+                "requires_import": false
+              },
+              {
+                "step": "renderer",
+                "id": "dxvk-macos-1.10.3",
+                "vulkan_driver": "moltenvk-1.4.2",
+                "requires_import": false
+              }
+            ],
+            "experimental": [],
+            "never": [],
+            "note": null
+          },
+          {
+            "api": "d3d10",
+            "bitness": null,
+            "chain": [
+              {
+                "step": "renderer",
+                "id": "dxmt-0.80",
+                "vulkan_driver": null,
+                "requires_import": false
+              },
+              {
+                "step": "renderer",
+                "id": "dxvk-macos-1.10.3",
+                "vulkan_driver": "moltenvk-1.4.2",
+                "requires_import": false
+              }
+            ],
+            "experimental": [],
+            "never": [],
+            "note": null
+          },
+          {
+            "api": "d3d9",
+            "bitness": null,
+            "chain": [
+              {
+                "step": "renderer",
+                "id": "wined3d-gl",
+                "vulkan_driver": null,
+                "requires_import": false
+              },
+              {
+                "step": "renderer",
+                "id": "wined3d-vk",
+                "vulkan_driver": "moltenvk-1.4.2",
+                "requires_import": false
+              }
+            ],
+            "experimental": [],
+            "never": [],
+            "note": null
+          },
+          {
+            "api": "d3d8",
+            "bitness": null,
+            "chain": [
+              {
+                "step": "api",
+                "api": "d3d9"
+              }
+            ],
+            "experimental": [],
+            "never": [],
+            "note": null
+          },
+          {
+            "api": "d3d7",
+            "bitness": null,
+            "chain": [
+              {
+                "step": "api",
+                "api": "d3d9"
+              }
+            ],
+            "experimental": [],
+            "never": [],
+            "note": null
+          },
+          {
+            "api": "ddraw",
+            "bitness": null,
+            "chain": [
+              {
+                "step": "renderer",
+                "id": "cnc-ddraw-7.1.0.0",
+                "vulkan_driver": null,
+                "requires_import": false
+              },
+              {
+                "step": "renderer",
+                "id": "wined3d-gl",
+                "vulkan_driver": null,
+                "requires_import": false
+              }
+            ],
+            "experimental": [],
+            "never": [],
+            "note": null
+          },
+          {
+            "api": "opengl",
+            "bitness": null,
+            "chain": [
+              {
+                "step": "renderer",
+                "id": "winemetalgl-3.7.0",
+                "vulkan_driver": null,
+                "requires_import": false
+              },
+              {
+                "step": "renderer",
+                "id": "apple-gl",
+                "vulkan_driver": null,
+                "requires_import": false
+              }
+            ],
+            "experimental": [],
+            "never": [],
+            "note": null
+          },
+          {
+            "api": "vulkan",
+            "bitness": null,
+            "chain": [
+              {
+                "step": "renderer",
+                "id": "winevulkan",
+                "vulkan_driver": "moltenvk-1.4.2",
+                "requires_import": false
+              }
+            ],
+            "experimental": [],
+            "never": [],
+            "note": null
+          }
+        ]
+      },
+      "macos": {
+        "schema": 1,
+        "entry": [
+          {
+            "artifact": "runtime/dappermint-winecx-gptk-4.8.1",
+            "known_good": [
+              "25G1009"
+            ],
+            "known_broken": [
+              {
+                "build": "24G5000",
+                "note": "minos 26.0 binaries"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "installed": {
+      "runtimes": [
+        {
+          "spec": {
+            "artifact": {
+              "id": "runtime/sikarugir-11.0_1",
+              "version": "11.0_1",
+              "sha256": "67e29fb3d74f363af39c69ba11f9b13a79812c5db07cf4748672658e4a200a0e"
+            },
+            "lane": "cx",
+            "flavor": {
+              "kind": "crossover-derived",
+              "cx": "26"
+            },
+            "translator": {
+              "kind": "rosetta2"
+            },
+            "unix_arch": "x86_64",
+            "layout": {
+              "root": "wswine.bundle",
+              "bin": "bin",
+              "loader": "lib/wine/x86_64-unix/wine",
+              "ntdll": "lib/wine/x86_64-unix/ntdll.so",
+              "wineserver": "bin/wineserver",
+              "lib_wine": "lib/wine"
+            },
+            "caps": {
+              "msync": true,
+              "cx_prepend_vars": [
+                "DXMT",
+                "DXVK",
+                "D9VK",
+                "D3DMETAL",
+                "CNCD"
+              ],
+              "macdrv_functions": true,
+              "winebus": [
+                "sdl2",
+                "iohid"
+              ],
+              "gl_core_requires_forward_compat": true,
+              "gstreamer": "yes",
+              "self_contained": false,
+              "wow64_wined3d_stable": true,
+              "webhelper_in_process_gpu": true
+            },
+            "quirks": [
+              {
+                "key": "SikarugirAppWine11",
+                "value": "1",
+                "op": "set"
+              }
+            ],
+            "requires": [
+              {
+                "role": "dylib-provider",
+                "artifact": "runtime/gcenx-wine-devel-11.21",
+                "subpath": "Wine Devel.app/Contents/Resources/wine/lib",
+                "extra_subpaths": [
+                  "Wine Devel.app/Contents/Resources/wine/lib/GStreamer.framework/Libraries"
+                ],
+                "env": "DYLD_FALLBACK_LIBRARY_PATH",
+                "append": [
+                  "/usr/lib"
+                ],
+                "must_reach": [
+                  "wine",
+                  "wineserver"
+                ]
+              }
+            ],
+            "vulkan": {
+              "hosting": "loader",
+              "icd_required": true
+            },
+            "min_macos": "15.0",
+            "provenance": {
+              "urls": [
+                "https://github.com/Sikarugir-App/Engines/releases/download/v1.0/WS12WineSikarugir11.0_1.tar.xz"
+              ],
+              "verification": "upstream-digest",
+              "first_seen": null,
+              "licence": "LGPL-2.1-or-later",
+              "source": {
+                "status": "missing",
+                "note": "built from Gcenx wine-private (S03); corresponding source not located (research 01 §8)"
+              },
+              "redistributable": false
+            },
+            "requires_entitlement": null
+          },
+          "root": "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/sikarugir-11.0_1-67e29fb3",
+          "loader": "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/sikarugir-11.0_1-67e29fb3/wswine.bundle/lib/wine/x86_64-unix/wine",
+          "ntdll": "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/sikarugir-11.0_1-67e29fb3/wswine.bundle/lib/wine/x86_64-unix/ntdll.so",
+          "wineserver": "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/sikarugir-11.0_1-67e29fb3/wswine.bundle/bin/wineserver",
+          "base_env": [
+            {
+              "key": "SikarugirAppWine11",
+              "value": "1",
+              "source": {
+                "kind": "runtime",
+                "artifact": "runtime/sikarugir-11.0_1"
+              },
+              "secret": false
+            }
+          ],
+          "requires": [
+            {
+              "role": "dylib-provider",
+              "artifact": "runtime/gcenx-wine-devel-11.21",
+              "path": "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486/Wine Devel.app/Contents/Resources/wine/lib",
+              "extra_paths": [
+                "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486/Wine Devel.app/Contents/Resources/wine/lib/GStreamer.framework/Libraries"
+              ],
+              "env": "DYLD_FALLBACK_LIBRARY_PATH",
+              "value": "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486/Wine Devel.app/Contents/Resources/wine/lib:/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486/Wine Devel.app/Contents/Resources/wine/lib/GStreamer.framework/Libraries:/usr/lib",
+              "must_reach": [
+                "wine",
+                "wineserver"
+              ]
+            }
+          ]
+        },
+        {
+          "spec": {
+            "artifact": {
+              "id": "runtime/gcenx-wine-devel-11.21",
+              "version": "11.21",
+              "sha256": "9909b486657e10ab66c7279371ae1f990345b596b3b1b3a0cf21f28af24fa0ce"
+            },
+            "lane": "upstream",
+            "flavor": {
+              "kind": "upstream"
+            },
+            "translator": {
+              "kind": "rosetta2"
+            },
+            "unix_arch": "x86_64",
+            "layout": {
+              "root": "Wine Devel.app/Contents/Resources/wine",
+              "bin": "bin",
+              "loader": "lib/wine/x86_64-unix/wine",
+              "ntdll": "lib/wine/x86_64-unix/ntdll.so",
+              "wineserver": "bin/wineserver",
+              "lib_wine": "lib/wine"
+            },
+            "caps": {
+              "msync": false,
+              "cx_prepend_vars": [],
+              "macdrv_functions": false,
+              "winebus": [
+                "sdl2",
+                "iohid"
+              ],
+              "gl_core_requires_forward_compat": false,
+              "gstreamer": "yes",
+              "self_contained": true,
+              "wow64_wined3d_stable": false,
+              "webhelper_in_process_gpu": false
+            },
+            "quirks": [],
+            "requires": [],
+            "vulkan": {
+              "hosting": "loader",
+              "icd_required": true
+            },
+            "min_macos": "15.0",
+            "provenance": {
+              "urls": [
+                "https://github.com/Gcenx/macOS_Wine_builds/releases/download/11.21/wine-devel-11.21-osx64.tar.xz"
+              ],
+              "verification": "upstream-digest",
+              "first_seen": null,
+              "licence": "LGPL-2.1-or-later",
+              "source": {
+                "status": "published",
+                "urls": [
+                  "https://gitlab.winehq.org/wine/wine/-/tree/wine-11.21"
+                ]
+              },
+              "redistributable": true
+            },
+            "requires_entitlement": null
+          },
+          "root": "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486",
+          "loader": "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486/Wine Devel.app/Contents/Resources/wine/lib/wine/x86_64-unix/wine",
+          "ntdll": "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486/Wine Devel.app/Contents/Resources/wine/lib/wine/x86_64-unix/ntdll.so",
+          "wineserver": "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486/Wine Devel.app/Contents/Resources/wine/bin/wineserver",
+          "base_env": [],
+          "requires": []
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact": {
+            "id": "renderer/winemetalgl-3.7.0",
+            "version": "3.7.0",
+            "sha256": "7eaaf6d5525494a855ff368d6ce15b753fd213b7d16254f0eddd45b166eac2af"
+          },
+          "kind": "renderer",
+          "root": "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/renderers/winemetalgl-3.7.0-7eaaf6d5"
+        }
+      ]
+    },
+    "prefix": {
+      "meta": {
+        "schema": 1,
+        "id": "g-xonotic-67e29fb3",
+        "role": {
+          "kind": "game",
+          "game": "local:0f8fad5b-d9cb-469f-a165-70867728950e"
+        },
+        "runtime": {
+          "id": "runtime/sikarugir-11.0_1",
+          "version": "11.0_1",
+          "sha256": "67e29fb3d74f363af39c69ba11f9b13a79812c5db07cf4748672658e4a200a0e"
+        },
+        "sync": "msync",
+        "template": "tmpl-67e29fb3-r1",
+        "drives": {
+          "kind": "scoped",
+          "map": [
+            {
+              "letter": "d",
+              "target": "/Users/test/Library/Application Support/wintomac-dev/home/library/xonotic"
+            }
+          ]
+        },
+        "user_dirs": {
+          "kind": "real-dirs"
+        },
+        "overlay": {
+          "links": []
+        },
+        "applied": {
+          "ops": [],
+          "redists": []
+        },
+        "runtime_path_at_fixup": "/Users/test/Library/Application Support/wintomac-dev/home/artifacts/runtimes/sikarugir-11.0_1-67e29fb3",
+        "profile_rev": 1
+      },
+      "dir": "/Users/test/Library/Application Support/wintomac-dev/home/prefixes/g-xonotic-67e29fb3",
+      "pfx": "/Users/test/Library/Application Support/wintomac-dev/home/prefixes/g-xonotic-67e29fb3/pfx"
+    },
+    "steam": null,
+    "template_report": null,
+    "host": {
+      "macos": "26.6",
+      "macos_build": "25G1009",
+      "rosetta": true,
+      "cpu": "arm64",
+      "displays": [
+        {
+          "id": 1,
+          "width": 1728,
+          "height": 1117,
+          "refresh_milli_hz": 120000,
+          "builtin": true,
+          "pixel_width": 3456,
+          "pixel_height": 2234
+        }
+      ],
+      "session": {
+        "home": "/Users/test",
+        "user": "test",
+        "logname": "test",
+        "tmpdir": "/var/folders/xy/T",
+        "lang": "en_US.UTF-8"
+      },
+      "signing": {
+        "kind": "ad-hoc"
+      }
+    },
+    "learned": null,
+    "cursor": {
+      "attempts": [],
+      "avx_retried": false
+    },
+    "shim": {
+      "bundle": "/Users/test/Library/Application Support/wintomac-dev/home/shims/xonotic-67e29fb3.app",
+      "executable": "/Users/test/Library/Application Support/wintomac-dev/home/shims/xonotic-67e29fb3.app/Contents/MacOS/xonotic",
+      "bundle_id": "io.github.dsgallups.wintomac.lib.xonotic"
+    }
+  }
+}

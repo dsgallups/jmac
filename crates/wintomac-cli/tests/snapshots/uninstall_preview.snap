@@ -1,0 +1,31 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=4
+confirmed=false
+total_bytes=4050649088
+item[0].kind=data
+item[0].label=wintomac data (artifacts, templates, caches)
+item[0].size_bytes=2044723200
+item[0].keep=false
+item[1].kind=prefix
+item[1].label=Game prefixes and saves
+item[1].size_bytes=2002780160
+item[1].keep=false
+item[2].kind=game
+item[2].label=Game files
+item[2].size_bytes=1702887424
+item[2].keep=true
+item[3].kind=export
+item[3].label=Exported apps
+item[3].size_bytes=0
+item[3].keep=false
+item[4].kind=shim
+item[4].label=Launch bundles
+item[4].size_bytes=3145728
+item[4].keep=false
+item[5].kind=keychain
+item[5].label=Steam sign-in (Keychain item)
+item[5].size_bytes=0
+item[5].keep=false

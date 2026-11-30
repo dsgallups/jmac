@@ -1,0 +1,5 @@
+
+
+[2026-11-01 19:32:08] Client version: 1792618285
+[2026-11-01 19:32:08] [ None ] SetLoginState: WaitingForCredentials - OK
+[2026-11-01 19:32:09] [ WaitingForCredentials ] UI Request: connect

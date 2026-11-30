@@ -1,0 +1,13 @@
+# Unity (ARCHITECTURE §10.2 "Engine profiles"). Unity ships a D3D11 renderer and `-force-d3d11`
+# selects it, so a D3D12 Unity title goes D3DMetal (if imported) → the engine's D3D11 switch →
+# DXMT (a direct Metal path) → Wine vkd3d. Above Global a chain is a head: the table's remaining
+# steps follow it. The M4 Ghostrunner benchmark (DX11+DXMT vs vkd3d) confirms or flips this.
+schema = 1
+engine = "unity"
+title = "Unity"
+license = "CC0-1.0"
+rev = 1
+
+[graphics]
+api_switch = ["-force-d3d11"]
+d3d12 = ["d3dmetal", "dxmt-0.80", "vkd3d-wine"]

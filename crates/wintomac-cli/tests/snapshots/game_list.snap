@@ -1,0 +1,35 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+count=6
+game[0].id=steam:588430
+game[0].title=Fallout Shelter
+game[0].state=installed
+game[0].rating=gold
+game[0].renderer=dxmt-0.80
+game[1].id=steam:356670
+game[1].title=Spooky's Jump Scare Mansion
+game[1].state=not_installed
+game[1].rating=silver
+game[1].renderer=wined3d-vk
+game[2].id=steam:967460
+game[2].title=Red Eclipse 2
+game[2].state=installed
+game[2].rating=platinum
+game[2].renderer=winemetalgl-3.9.0
+game[3].id=steam:3000001
+game[3].title=Fake Linux-only Game
+game[3].state=not_installed
+game[3].rating=untested
+game[4].id=steam:3000002
+game[4].title=Fake Launcher Game
+game[4].state=needs_attention
+game[4].rating=bronze
+game[4].renderer=dxmt-0.80
+game[5].id=local:00000000-0000-4000-8000-000000000001
+game[5].title=hello64
+game[5].state=installed
+game[5].rating=untested
+game[5].renderer=dxmt-0.80

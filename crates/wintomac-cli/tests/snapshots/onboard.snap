@@ -1,0 +1,18 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+installed=6
+fetched_bytes=492830720
+download_ms=14000
+template=tmpl-67e29fb3-r2
+canaries_passed=5
+canaries_run=5
+elapsed_ms=115000
+artifact[0]=runtime/sikarugir-11.0_1
+artifact[1]=renderer/dxmt-0.80
+artifact[2]=renderer/dxvk-macos-1.10.3-20230507
+artifact[3]=renderer/moltenvk-1.4.2
+artifact[4]=renderer/winemetalgl-3.9.0
+artifact[5]=component/steamsetup-20240520

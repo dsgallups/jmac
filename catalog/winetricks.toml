@@ -1,0 +1,57 @@
+# winetricks.toml (owner: Compat, WP-4.3): the winetricks verbs wintomac may run (ARCHITECTURE §14,
+# M4 contracts A13). Each `payloads` entry is a `components.toml` artifact (`format = "file"`,
+# sha256-pinned, with its licence; vendor installers are `redistributable = false`), so winetricks
+# runs only from pinned files in its cache and never downloads anything itself.
+#
+# The allowlist (`wtm_compat::vocab::WINETRICKS_VERBS` names the same verbs; `recipe lint` keeps
+# them equal) covers what a depot does not ship and needs nothing a Mac lacks: no `cabextract` or
+# `7z` in the verb's closure of the pinned script (decision U5, a bundled cabextract, is open).
+# The payloads are exactly the script's `w_download` lines for the verb (x86 first, then x64;
+# `crates/wtm-compat/tests/pinned_data.rs`).
+#
+# `macos_tested`: the verb ran on macOS through the product and worked. Until then a hand-written
+# recipe may not name the verb, an imported draft may (it changes nothing), and the core's stage
+# refuses to run it. `vcrun2010` is the one tested verb: kickoff Q5 (`wtm-it`
+# `compat_winetricks_vcrun2010_scratch`, 2026-11-09) ran it through the product's stage in a scratch
+# prefix on Sikarugir 11.0_1 (contract-changes "M4: WP-4.3" §12).
+schema = 1
+
+[[verb]]
+verb = "d3dcompiler_47"
+macos_tested = false
+payloads = ["component/wt-d3dcompiler-47-x86", "component/wt-d3dcompiler-47-x64"]
+
+[[verb]]
+verb = "openal"
+macos_tested = false
+payloads = ["component/wt-openal"]
+
+[[verb]]
+verb = "physx"
+macos_tested = false
+payloads = ["component/wt-physx-9.23.1019"]
+
+[[verb]]
+verb = "vcrun2005"
+macos_tested = false
+payloads = ["component/wt-vcrun2005-x86", "component/wt-vcrun2005-x64"]
+
+[[verb]]
+verb = "vcrun2008"
+macos_tested = false
+payloads = ["component/wt-vcrun2008-x86", "component/wt-vcrun2008-x64"]
+
+[[verb]]
+verb = "vcrun2010"
+macos_tested = true
+payloads = ["component/wt-vcrun2010-x86", "component/wt-vcrun2010-x64"]
+
+[[verb]]
+verb = "vcrun2012"
+macos_tested = false
+payloads = ["component/wt-vcrun2012-x86", "component/wt-vcrun2012-x64"]
+
+[[verb]]
+verb = "vcrun2013"
+macos_tested = false
+payloads = ["component/wt-vcrun2013-x86", "component/wt-vcrun2013-x64"]

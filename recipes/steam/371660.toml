@@ -1,0 +1,24 @@
+# Imported from umu-protonfixes gamefixes-steam/371660.py at 28a02c25 by
+# `cargo xtask recipes import-protonfixes` (BSD-2-Clause, see [sources] notice). Linux
+# and Proton fixes never ran on macOS, so this is a draft: it changes nothing until a
+# run tests it. To promote it, add that run's [[tested]] row and delete `draft = true`
+# (recipes/README.md). A re-import replaces this file only while it is a draft.
+# protonfixes says: Chokes on more than 31 cores
+schema = 1
+id = "far-cry-primal"
+title = "Far Cry Primal"
+license = "CC0-1.0"
+rev = 1
+draft = true
+rating = "untested"
+
+[match]
+steam_appids = [371660]
+
+[runtime]
+cpu_topology = "31:0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30"
+
+[sources]
+protondb = "https://www.protondb.com/app/371660"
+protonfixes = "gamefixes-steam/371660.py@28a02c25e4b895131c9ebdeda411ec3646b38151"
+notice = "Derived from umu-protonfixes (BSD-2-Clause, Copyright (c) 2018, Chris Simons; licence text in docs/design/licences.md)"

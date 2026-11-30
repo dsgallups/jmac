@@ -1,0 +1,9 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+prefix=g-red-eclipse-2-67e29fb3
+action=rollback
+snapshot=last-good
+kept_saves=true

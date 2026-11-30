@@ -1,0 +1,3 @@
+# The catalog revision (ARCHITECTURE §6: the date plus a counter, `YYYY-MM-DD.N`). Bump it with
+# every change to a file in catalog/; wtm-catalog compiles it in as `Catalog::rev`.
+rev = "2026-11-27.2"

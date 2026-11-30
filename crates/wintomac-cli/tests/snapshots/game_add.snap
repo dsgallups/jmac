@@ -1,0 +1,8 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+game=local:00000000-0000-4000-8000-000000000002
+title=Hello 64
+state=installed

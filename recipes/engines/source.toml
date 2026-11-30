@@ -1,0 +1,12 @@
+# Source (Valve, 2004–2020; the scan reports Source 2 as `source2`). Source renders through
+# Direct3D 9 on Windows and has no D3D12 renderer, so it has no engine switch: the profile says so
+# at the engine layer (an empty `api_switch` ends the D3D12 row at its engine-switch step, §10.2),
+# and the D3D9 row (wined3d-GL → wined3d-Vulkan, CCR-0R.2-2) applies unchanged.
+schema = 1
+engine = "source"
+title = "Source"
+license = "CC0-1.0"
+rev = 1
+
+[graphics]
+api_switch = []

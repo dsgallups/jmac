@@ -1,0 +1,7 @@
+clip.mp4 and clip.wmv: CC0 1.0 Universal (public domain dedication)
+
+Both clips are synthetic. mkclip.sh generates them with ffmpeg from four solid
+colour fields and a 440 Hz sine tone; they contain no third-party material.
+To the extent possible under law, the wintomac authors have waived all
+copyright and related or neighbouring rights to these two files.
+https://creativecommons.org/publicdomain/zero/1.0/

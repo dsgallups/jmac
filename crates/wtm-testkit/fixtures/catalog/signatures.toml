@@ -1,0 +1,60 @@
+# Test fixture (see runtimes.toml).
+schema = 1
+
+[[signature]]
+id = "steam-api-init-failed"
+class = "drm"
+source = "wine-log"
+contains = ["SteamAPI_Init failed", "[S_API FAIL]"]
+
+[[signature]]
+id = "disk-full"
+class = "disk-full"
+source = "wine-log"
+contains = ["No space left on device", "ERROR_DISK_FULL"]
+
+[[signature]]
+id = "dxvk-init-failed"
+class = "renderer"
+source = "wine-log"
+contains = ["Failed to initialize DXVK", "Device does not support required feature"]
+renderers = ["dxvk-macos-1.10.3"]
+
+[[signature]]
+id = "dxmt-device-error"
+class = "renderer"
+source = "wine-log"
+contains = ["D3D11CreateDevice failed"]
+renderers = ["dxmt-0.80"]
+
+[[signature]]
+id = "illegal-instruction"
+class = "cpu"
+source = "wine-log"
+contains = ["EXCEPTION_ILLEGAL_INSTRUCTION"]
+
+[[signature]]
+id = "msync-init"
+class = "msync"
+source = "wine-log"
+contains = ["err:sync:msync_init"]
+
+[[signature]]
+id = "setupapi-readonly-link"
+class = "expected"
+source = "wine-log"
+contains = ["err:setupapi:create_dest_file"]
+note = "wineboot -u over read-only PrefixLink targets (CCR-0R.3-2)"
+
+[[signature]]
+id = "ea-app-handoff"
+class = "launcher"
+source = "wine-log"
+contains = ["EADesktop.exe"]
+launcher = "ea-app"
+
+[[signature]]
+id = "cm-refused"
+class = "steam-client"
+source = "steam-connection"
+contains = ["client version is too old"]

@@ -1,0 +1,11 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+action=provision
+client_state=login_required
+prefix=s-steam-67e29fb3
+build=1791918634
+scratch=true
+elapsed_ms=74000

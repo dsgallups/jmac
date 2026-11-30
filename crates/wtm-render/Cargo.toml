@@ -1,0 +1,29 @@
+[package]
+name = "wtm-render"
+description = "renderer specs to InstallStrategy, builtin marking, D3DMetal import validator"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+wtm-model.workspace = true
+wtm-store.workspace = true
+wtm-fetch.workspace = true
+wtm-catalog.workspace = true
+wtm-sys.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+# receipt.toml of derived artifacts and imports.
+toml.workspace = true
+# tree.sha256 and the DMG's content address.
+sha2.workspace = true
+# D3DMetal.framework's Info.plist (the GPTK version).
+plist.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

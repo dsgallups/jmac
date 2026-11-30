@@ -1,0 +1,12 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+artifact=component/depotdownloader-3.4.0
+version=3.4.0
+sha256=60e80c7c496f3f9a079cd3c62036b35d088c27bc0149baf38f009eb57a52f6a5
+state=installed
+already_installed=false
+fetched_bytes=32245964
+elapsed_ms=7250

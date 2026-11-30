@@ -1,0 +1,21 @@
+---
+source: crates/wintomac-core/src/services/library/tests.rs
+expression: "all.join(\"\\n---\\n\")"
+---
+game=steam:588430
+prefix=steam-local-67e29fb3
+runtime=runtime/sikarugir-11.0_1
+chain[0]=dxmt-0.80 layer=global
+chain[1]=dxvk-macos-1.10.3+moltenvk-1.4.2 layer=global
+graphics.api=d3d11 origin=scan#unity-stub-default
+graphics.frame_cap=renderer origin=catalog/renderers.toml#renderer
+runtime.needs_steam_client=true origin=recipes/steam/588430.toml#runtime.needs_steam_client
+---
+game=steam:630
+prefix=steam-local-67e29fb3
+runtime=runtime/sikarugir-11.0_1
+chain[0]=wined3d-gl layer=global
+chain[1]=wined3d-vk+moltenvk-1.4.2 layer=global
+graphics.api=d3d9 origin=scan#sibling-dlls:bin/shaderapidx9.dll
+graphics.frame_cap=metal-paced:winemetalgl-3.9.0 origin=catalog/selection.toml#opengl
+runtime.needs_steam_client=true origin=recipes/steam/630.toml#runtime.needs_steam_client

@@ -1,0 +1,15 @@
+# Ghostrunner Demo (1249200), an acceptance title (research 05 §4.1 #4): Unreal 4.26, x64, with
+# both a Direct3D 11 and a Direct3D 12 path (PCGamingWiki, full game 1139900). The Unreal 4 profile
+# applies; the M4 benchmark compares its DX11+DXMT and vkd3d paths. Draft: no run on macOS yet.
+schema = 1
+id = "ghostrunner-demo"
+title = "Ghostrunner Demo"
+license = "CC0-1.0"
+rev = 1
+rating = "untested"
+
+[match]
+steam_appids = [1249200]
+
+[sources]
+protondb = "https://www.protondb.com/app/1249200"

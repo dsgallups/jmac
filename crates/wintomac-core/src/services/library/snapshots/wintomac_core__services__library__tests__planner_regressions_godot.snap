@@ -1,0 +1,32 @@
+---
+source: crates/wintomac-core/src/services/library/tests.rs
+expression: "all.join(\"\\n---\\n\")"
+---
+game=local:<godot>
+prefix=g-godot-4-7-2-benchmarks-67e29fb3
+runtime=runtime/sikarugir-11.0_1
+---
+entry args: --path . --rendering-driver d3d12
+game=local:<godot>
+prefix=g-godot-4-7-2-benchmarks-67e29fb3
+runtime=runtime/sikarugir-11.0_1
+chain[0]=vkd3d-wine+moltenvk-1.4.2 layer=global
+graphics.api=d3d12 origin=entry.args#--rendering-driver
+graphics.frame_cap=renderer origin=catalog/renderers.toml#renderer
+---
+entry args: --path . --rendering-driver vulkan
+game=local:<godot>
+prefix=g-godot-4-7-2-benchmarks-67e29fb3
+runtime=runtime/sikarugir-11.0_1
+chain[0]=winevulkan+moltenvk-1.4.2 layer=global
+graphics.api=vulkan origin=entry.args#--rendering-driver
+graphics.frame_cap=renderer origin=catalog/renderers.toml#renderer
+---
+entry args: --path . --rendering-driver opengl3
+game=local:<godot>
+prefix=g-godot-4-7-2-benchmarks-67e29fb3
+runtime=runtime/sikarugir-11.0_1
+chain[0]=winemetalgl-3.9.0 layer=global
+chain[1]=apple-gl layer=global
+graphics.api=opengl origin=entry.args#--rendering-driver
+graphics.frame_cap=renderer origin=catalog/renderers.toml#renderer

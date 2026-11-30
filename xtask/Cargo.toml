@@ -1,0 +1,28 @@
+[package]
+name = "xtask"
+description = "repo automation: cargo xtask {check, audit, testapps, it, with-lock, locks, bindings, expectations, catalog, recipes, protondb, bench, keyhelper, release}"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+# `cargo xtask protondb` verifies and unpacks the pinned ProtonDB dump and umu-protonfixes archive
+# (WP-4.3, M4 contracts F4).
+flate2.workspace = true
+nix = { workspace = true, features = ["signal"] }
+serde_json.workspace = true
+sha2.workspace = true
+signal-hook.workspace = true
+tar.workspace = true
+toml.workspace = true
+wtm-testkit.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

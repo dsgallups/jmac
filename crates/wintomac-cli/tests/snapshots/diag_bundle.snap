@@ -1,0 +1,9 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+bundle=/Users/fake/Library/Logs/wintomac/diag/wintomac-diag-20261102T090000Z.zip
+size_bytes=3145728
+issue_title=wintomac diagnostics, 2026-11-02 09:00 UTC
+issue=/Users/fake/Library/Logs/wintomac/diag/wintomac-diag-20261102T090000Z.md

@@ -1,0 +1,9 @@
+---
+source: crates/wtm-plan/tests/native_feel.rs
+expression: "shown(&wtm_plan::plan(&d).unwrap())"
+---
+renderer=d3dmetal
+env WINEDLLPATH_D3DMETAL=$DATA/artifacts/imported/d3dmetal/3.0-d3d3d3d3/redist/lib/wine ({"kind":"renderer","renderer":"d3dmetal"})
+env WINEESYNC=1 ({"kind":"renderer","renderer":"d3dmetal"})
+env D3DM_ENABLE_METALFX=1 ({"kind":"config","layer":{"kind":"user"}})
+env D3DM_MAX_FPS=60 ({"kind":"config","layer":{"kind":"recipe","value":{"id":"app","rev":"3"}}})

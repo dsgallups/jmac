@@ -1,0 +1,70 @@
+---
+source: crates/wintomac-core/src/fake/tests.rs
+expression: "serde_json::to_string_pretty(&ac).unwrap()"
+---
+{
+  "summary": {
+    "id": "steam:3000004",
+    "title": "Fake Anti-Cheat Game",
+    "state": "installed",
+    "rating": "silver",
+    "renderer": "dxmt-0.80",
+    "needsSteamClient": true,
+    "macNative": false,
+    "linuxOnly": false,
+    "stale": true,
+    "anticheatSupport": "notSupported",
+    "launcher": "ubisoft-connect"
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arches": [
+        "x86_64"
+      ],
+      "drm": {
+        "kind": "steamworks"
+      }
+    }
+  ],
+  "scan": {
+    "game": "steam:3000004",
+    "api": "d3d11",
+    "bitness": "x64",
+    "engine": "unreal4",
+    "drm": {
+      "kind": "steamworks"
+    },
+    "anticheat": "eac",
+    "launcher": "ubisoft-connect",
+    "redists": [],
+    "manifestOnly": false
+  },
+  "prefix": "steam-5f3c2a10-67e29fb3",
+  "chain": [
+    "dxmt-0.80"
+  ],
+  "gameMode": "on",
+  "cloud": "via-api",
+  "steamLaunch": "direct",
+  "flags": [
+    "anticheat-eac"
+  ],
+  "lastSession": null,
+  "installDir": "fake:install/steam:3000004",
+  "flagViews": [
+    {
+      "flag": "anticheat-eac",
+      "severity": "blocks",
+      "label": "Easy Anti-Cheat",
+      "explanation": "Its anti-cheat refuses to run under Wine.",
+      "source": "anticheat-202610"
+    }
+  ],
+  "staleness": {
+    "badge": "stale",
+    "label": "Rated on an older macOS",
+    "testedOn": "macOS 15.4"
+  },
+  "steamPrefix": true
+}

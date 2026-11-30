@@ -1,0 +1,13 @@
+---
+source: crates/wtm-model/tests/serde_shapes.rs
+expression: keys
+---
+[
+  "global",
+  "lane",
+  "engine:unity",
+  "recipe:fallout-shelter@3",
+  "variant:1",
+  "learned",
+  "user"
+]

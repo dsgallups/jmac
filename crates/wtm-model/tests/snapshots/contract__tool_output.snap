@@ -1,0 +1,10 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: out
+---
+{
+  "code": 0,
+  "log": "/Users/test/Library/Application Support/wintomac-dev/home/logs/tools/wineboot-u.log",
+  "elapsed": 5700,
+  "timed_out": false
+}

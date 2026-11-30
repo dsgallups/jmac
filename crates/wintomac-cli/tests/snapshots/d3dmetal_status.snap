@@ -1,0 +1,7 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+imported=false
+candidate=/Users/fake/Downloads/Evaluation_environment_for_Windows_games_3.0.dmg

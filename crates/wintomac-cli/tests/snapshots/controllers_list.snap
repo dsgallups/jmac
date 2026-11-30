@@ -1,0 +1,12 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+count=1
+pad[0].id=054c:0ce6
+pad[0].name=DualSense Wireless Controller
+pad[0].seen_by_macos=true
+pad[0].seen_by_wine=true
+pad[0].duplicate=false
+pad[0].raw_hid=auto

@@ -1,0 +1,112 @@
+---
+source: crates/wintomac-core/src/fake/tests.rs
+expression: "serde_json::to_string_pretty(&page).unwrap()"
+---
+{
+  "games": [
+    {
+      "id": "steam:588430",
+      "title": "Fallout Shelter",
+      "state": "installed",
+      "rating": "gold",
+      "renderer": "dxmt-0.80",
+      "needsSteamClient": true,
+      "macNative": false,
+      "linuxOnly": false
+    },
+    {
+      "id": "steam:356670",
+      "title": "Spooky's Jump Scare Mansion",
+      "state": "notInstalled",
+      "rating": "silver",
+      "renderer": "wined3d-vk",
+      "needsSteamClient": false,
+      "macNative": false,
+      "linuxOnly": false
+    },
+    {
+      "id": "steam:967460",
+      "title": "Red Eclipse 2",
+      "state": "installed",
+      "rating": "platinum",
+      "renderer": "winemetalgl-3.9.0",
+      "needsSteamClient": false,
+      "macNative": false,
+      "linuxOnly": false
+    },
+    {
+      "id": "steam:3000001",
+      "title": "Fake Linux-only Game",
+      "state": "notInstalled",
+      "rating": "untested",
+      "renderer": null,
+      "needsSteamClient": false,
+      "macNative": false,
+      "linuxOnly": true,
+      "handler": {
+        "kind": "steamac",
+        "available": true
+      }
+    },
+    {
+      "id": "steam:3000002",
+      "title": "Fake Launcher Game",
+      "state": "needsAttention",
+      "rating": "bronze",
+      "renderer": "dxmt-0.80",
+      "needsSteamClient": false,
+      "macNative": false,
+      "linuxOnly": false,
+      "launcher": "ea-app"
+    },
+    {
+      "id": "local:00000000-0000-4000-8000-000000000001",
+      "title": "hello64",
+      "state": "installed",
+      "rating": "untested",
+      "renderer": "dxmt-0.80",
+      "needsSteamClient": false,
+      "macNative": false,
+      "linuxOnly": false
+    },
+    {
+      "id": "steam:3000003",
+      "title": "Fake Exhausted Game",
+      "state": "needsAttention",
+      "rating": "bronze",
+      "renderer": null,
+      "needsSteamClient": false,
+      "macNative": false,
+      "linuxOnly": false
+    },
+    {
+      "id": "steam:3000004",
+      "title": "Fake Anti-Cheat Game",
+      "state": "installed",
+      "rating": "silver",
+      "renderer": "dxmt-0.80",
+      "needsSteamClient": true,
+      "macNative": false,
+      "linuxOnly": false,
+      "stale": true,
+      "anticheatSupport": "notSupported",
+      "launcher": "ubisoft-connect"
+    },
+    {
+      "id": "steam:3000005",
+      "title": "Fake Mac-native Game",
+      "state": "notInstalled",
+      "rating": "untested",
+      "renderer": null,
+      "needsSteamClient": false,
+      "macNative": true,
+      "linuxOnly": false,
+      "handler": {
+        "kind": "nativeSteam",
+        "available": true
+      }
+    }
+  ],
+  "total": 9,
+  "offset": 0
+}

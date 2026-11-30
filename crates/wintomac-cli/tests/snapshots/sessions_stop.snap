@@ -1,0 +1,13 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(&out)
+---
+exit=0
+session=01JC0000000000000000000001
+stopped=true
+mode=force
+outcome=stopped_by_user
+focus=cli
+game_mode=not_eligible
+elapsed_ms=5020
+spawn_ms=212

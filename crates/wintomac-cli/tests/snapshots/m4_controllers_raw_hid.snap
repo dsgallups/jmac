@@ -1,0 +1,7 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+pad=045e:0b13
+raw_hid=on

@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "appid": 3000003,
+  "name": "Fixture EA Game",
+  "oslist": ["windows"],
+  "installdir": "FixtureEA",
+  "buildids": { "public": 200 },
+  "cloud": false,
+  "auto_cloud": false,
+  "windows_exe": "link2ea://launchgame/3000003?platform=steam",
+  "change_number": 2,
+  "fetched_at": 1793000000,
+  "launch": [
+    { "index": 0, "executable": "link2ea://launchgame/3000003?platform=steam", "kind": "default" }
+  ],
+  "depots": [
+    { "depot": 3000031, "oslist": ["windows"], "osarch": 64 }
+  ]
+}

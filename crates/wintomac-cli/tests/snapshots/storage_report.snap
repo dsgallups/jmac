@@ -1,0 +1,32 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+free_bytes=85899345920
+reserve_bytes=5368709120
+artifacts_bytes=1300234240
+archives_bytes=325058560
+caches_bytes=100663296
+logs_bytes=12582912
+games=4
+game[0].id=steam:588430
+game[0].title=Fallout Shelter
+game[0].files_bytes=851443712
+game[0].prefix_bytes=42991616
+game[0].snapshots_bytes=4194304
+game[1].id=steam:967460
+game[1].title=Red Eclipse 2
+game[1].files_bytes=851443712
+game[1].prefix_bytes=42991616
+game[1].snapshots_bytes=4194304
+game[2].id=steam:3000002
+game[2].title=Fake Launcher Game
+game[2].files_bytes=851443712
+game[2].prefix_bytes=42991616
+game[2].snapshots_bytes=4194304
+game[3].id=local:00000000-0000-4000-8000-000000000001
+game[3].title=hello64
+game[3].files_bytes=851443712
+game[3].prefix_bytes=42991616
+game[3].snapshots_bytes=4194304

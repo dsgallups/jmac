@@ -1,0 +1,19 @@
+[package]
+name = "wtm-keyhelper"
+description = "std-only Keychain helper with a frozen source, so its cdhash and the item ACL stay stable"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Not `[lints] workspace = true`: this std-only binary cannot depend on wtm-sys, so it confines its
+# FFI to exactly one reviewed module (`src/ffi.rs`, the only `#[allow(unsafe_code)]`); everything
+# else is denied. `cargo xtask check` asserts this shape.
+[lints.rust]
+unsafe_code = "deny"
+
+[[bin]]
+name = "wtm-keyhelper"
+path = "src/main.rs"
+

@@ -1,0 +1,2 @@
+[2026-11-01 22:18:07] SP DesktopLoginWindow_uid0-'about:blan': WasHidden 1: (0, 0) 700x440
+[2026-11-01 22:18:07] SP DesktopLoginWindow_uid0-'Sign in to': WasHidden 0: (0, 0) 700x440

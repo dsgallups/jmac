@@ -1,0 +1,10 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: all
+---
+[
+  "frontmost",
+  "userActiveElsewhere",
+  "screenLocked",
+  "cli"
+]

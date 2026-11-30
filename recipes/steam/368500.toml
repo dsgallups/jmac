@@ -1,0 +1,30 @@
+# Imported from umu-protonfixes gamefixes-steam/368500.py at 28a02c25 by
+# `cargo xtask recipes import-protonfixes` (BSD-2-Clause, see [sources] notice). Linux
+# and Proton fixes never ran on macOS, so this is a draft: it changes nothing until a
+# run tests it. To promote it, add that run's [[tested]] row and delete `draft = true`
+# (recipes/README.md). A re-import replaces this file only while it is a draft.
+# protonfixes says: Game ships with outdated UPlay launcher, which impedes normal initialization
+# TODO(protonfixes): util.protontricks("ubisoftconnect"): `ubisoftconnect` is not on the macOS allowlist (d3dcompiler_47, openal, physx, vcrun2005, vcrun2008, vcrun2010, vcrun2012, vcrun2013)
+schema = 1
+id = "assassins-creed-syndicate"
+title = "Assassin's Creed: Syndicate"
+license = "CC0-1.0"
+rev = 1
+draft = true
+rating = "untested"
+
+[match]
+steam_appids = [368500]
+
+[dll_overrides]
+nvapi = "disabled"
+nvapi64 = "disabled"
+nvcuda = "disabled"
+nvcuvid = "disabled"
+nvencodeapi = "disabled"
+nvencodeapi64 = "disabled"
+
+[sources]
+protondb = "https://www.protondb.com/app/368500"
+protonfixes = "gamefixes-steam/368500.py@28a02c25e4b895131c9ebdeda411ec3646b38151"
+notice = "Derived from umu-protonfixes (BSD-2-Clause, Copyright (c) 2018, Chris Simons; licence text in docs/design/licences.md)"

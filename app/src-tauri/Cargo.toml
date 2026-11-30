@@ -1,0 +1,63 @@
+# wintomac-app: the Tauri v2 desktop app (ARCHITECTURE §16). Owner: Team UI (WP-0.6, then WP-1.9).
+# Thin async commands over `wintomac_core::CoreApi`; the only crate allowed to depend on Tauri
+# (CLAUDE.md hard rule 4). Not a default member: `cargo build --workspace` builds it, and its
+# `build.rs` writes placeholder sidecars for debug builds so a fresh clone compiles without Node.
+[package]
+name = "wintomac-app"
+description = "the Tauri v2 desktop app: thin async commands over CoreApi, FakeCore mode and UI self-tests"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+default-run = "wintomac-app"
+
+[lints]
+workspace = true
+
+[lib]
+name = "wintomac_app_lib"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "wintomac-app"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+wintomac-core = { workspace = true, features = ["specta"] }
+# The binary is multi-call: `--cli`, or a CLI name (`jmac`, `wintomac`, `wintomac-cli`), runs the
+# CLI (src/main.rs).
+wintomac-cli.workspace = true
+# `macos-private-api`: transparent window for the sidebar vibrancy (ARCHITECTURE §16.1); it must
+# match `app.macOSPrivateApi` in tauri.conf.json.
+tauri = { workspace = true, features = ["macos-private-api"] }
+tauri-specta.workspace = true
+specta.workspace = true
+specta-typescript.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt", "time", "sync"] }
+# Plugins (ARCHITECTURE §16.4): single-instance first (with deep links), then the rest. No shell,
+# fs, http or store plugin. None is granted to JavaScript; Rust calls them behind typed commands.
+tauri-plugin-single-instance = { workspace = true, features = ["deep-link"] }
+tauri-plugin-deep-link.workspace = true
+tauri-plugin-dialog.workspace = true
+# The core logs through `tracing`; with no subscriber in the app, its `log` feature hands the events
+# to tauri-plugin-log (logs/app.log and Settings ▸ "Verbose logs").
+tracing = { workspace = true, features = ["log"] }
+tauri-plugin-opener.workspace = true
+tauri-plugin-notification.workspace = true
+tauri-plugin-window-state.workspace = true
+tauri-plugin-log.workspace = true
+log.workspace = true
+# `errorwords.rs`: the patterns of `src/lib/errorwords.ts`, for native notifications.
+regex.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tauri = { workspace = true, features = ["macos-private-api", "test"] }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "sync", "macros"] }

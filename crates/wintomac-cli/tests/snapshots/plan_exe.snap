@@ -1,0 +1,30 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+exe=/Users/fake/testapps/bin/d3d11tri.exe
+prefix=s-exe-67e29fb3
+runtime=runtime/sikarugir-11.0_1
+lane=cx
+launch_model=direct-shim
+sync=msync
+chain[0]=dxmt-0.80
+chain[0].layer=global
+chain[1]=dxvk-macos-1.10.3
+chain[1].layer=global
+chain[1].vulkan_driver=moltenvk-1.4.2
+chain[2]=wined3d-vk
+chain[2].layer=global
+graphics.chain=dxmt-0.80,dxvk-macos-1.10.3,wined3d-vk
+graphics.chain.layer=global
+graphics.chain.origin=catalog/selection.toml#d3d11
+runtime.id=runtime/sikarugir-11.0_1
+runtime.id.layer=global
+runtime.id.origin=catalog/runtimes.toml#runtime.onboarding
+runtime.sync=msync
+runtime.sync.layer=lane
+runtime.sync.origin=catalog/runtimes.toml#runtime.caps.msync
+rejected[0].renderer=d3dmetal
+rejected[0].reason=not_imported
+inputs_hash=526c8fdc5960921c526c8fdc5960921c526c8fdc5960921c526c8fdc5960921c

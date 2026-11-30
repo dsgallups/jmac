@@ -1,0 +1,9 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+prefix=g-spooky-s-jump-scare-mansion-67e29fb3
+runtime=runtime/sikarugir-11.0_1
+template=tmpl-67e29fb3-r1
+elapsed_ms=180

@@ -1,0 +1,9 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+game=steam:967460
+removed=true
+deleted_files=true
+freed_bytes=851443712

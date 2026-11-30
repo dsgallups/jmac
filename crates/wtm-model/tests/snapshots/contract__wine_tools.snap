@@ -1,0 +1,55 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: tools
+---
+[
+  {
+    "tool": "wineboot",
+    "args": "init"
+  },
+  {
+    "tool": "wineboot",
+    "args": "update"
+  },
+  {
+    "tool": "reg",
+    "args": {
+      "kind": "import",
+      "file": "C:\\windows\\temp\\wintomac-x.reg"
+    }
+  },
+  {
+    "tool": "reg",
+    "args": {
+      "kind": "query",
+      "hive": "user",
+      "key": "Software\\Valve\\Steam\\ActiveProcess",
+      "value": "ActiveUser"
+    }
+  },
+  {
+    "tool": "winetricks",
+    "args": [
+      "vcrun2022"
+    ]
+  },
+  {
+    "tool": "taskkill",
+    "args": "FalloutShelter.exe"
+  },
+  {
+    "tool": "cmd",
+    "args": [
+      "exit"
+    ]
+  },
+  {
+    "tool": "exe",
+    "args": {
+      "program": "C:\\windows\\system32\\notepad.exe",
+      "args": [
+        "/?"
+      ]
+    }
+  }
+]

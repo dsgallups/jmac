@@ -1,0 +1,46 @@
+# vkQuake 1.37.0 (research 05 §4.2), a no-account end-to-end title: WP-3.6 pins its Windows x64
+# zip (`vkQuake-1.37.0_windows_x64.zip`) and LibreQuake's `lite.zip` in catalog/testgames.toml and
+# plays it as a local game (`game add`, `wintomac run`). Native Vulkan, 64-bit, GPL-2.0: the
+# Vulkan row (winevulkan → MoltenVK 1.4.2) applies unchanged; vkQuake's own macOS builds run on
+# MoltenVK too. Matched by its exe name (local games have no store id). The first [[tested]] row
+# is WP-3.6's e2e run (contract-changes "WP-3.6" item 4), an agent's rating; the second, newer
+# one is the user's verdict on the M4 sitting's Plays from the app, and it gives the rating.
+schema = 1
+id = "vkquake"
+title = "vkQuake"
+license = "CC0-1.0"
+rev = 1
+rating = "silver"
+
+[match]
+exe = ["vkQuake.exe"]
+
+[known_issues]
+notes = "Native Vulkan through winevulkan and MoltenVK 1.4.2; the content is LibreQuake (no id Software data needed)."
+
+# WP-3.6's e2e run (2026-11-03, contract-changes "WP-3.6" item 4): first window in 2.1 s,
+# LibreQuake's start map, MoltenVK 1.4.2 by the game's own `Driver:` line, windowed; no timedemo
+# yet, so no frame rates.
+[[tested]]
+date = 2026-11-03
+wintomac = "0.1.0"
+wine = "sikarugir-11.0_1"
+backend = "winevulkan"
+macos = "26.6.2"
+hw = "M4 Max"
+rating = "gold"
+
+# The user's verdict on the M4 sitting's runs (2026-11-22, docs/ATTENDED_QUEUE.md rows 59 and 60):
+# two Plays from the app, on a scratch root (sessions 1795378133743-000 and 1795378153999-000,
+# 15:08:53 and 15:09:13; focus=frontmost, Game Mode paused, clean_exit). M4 exit 8's MoltenVK
+# row: winevulkan with MoltenVK 1.4.2 as the driver, which no row field holds. No frame rates:
+# these Plays measured none. The user's words with the rating: "Silver; The audio seems to
+# overrun for some reason. It always has."
+[[tested]]
+date = 2026-11-22
+wintomac = "0.1.0"
+wine = "sikarugir-11.0_1"
+backend = "winevulkan"
+macos = "26.6.2"
+hw = "M4 Max"
+rating = "silver"

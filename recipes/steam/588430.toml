@@ -1,0 +1,90 @@
+# Fallout Shelter (588430), an acceptance title (research 05 §4.1 #3; ARCHITECTURE Appendix A):
+# Direct3D 11, Unity 5, x64, Steamworks, single-player, 2 GB. The D3D11 x64 row (DXMT FL 11_1 →
+# DXVK-macOS → D3DMetal) and the Unity profile apply; it is the DXMT vs D3DMetal vs DXVK
+# comparison title. M3 exit criterion 3: it plays in the Steam prefix with "Fallout Shelter" in the
+# Dock. Rev 2 (WP-3.4) states the launch Appendix A plans. Nothing about rendering is overridden;
+# the rating is the user's, the verdict of every [[tested]] row below (the M3 sitting on DXMT; the
+# M4 sitting on DXVK-macOS, D3DMetal and DXMT).
+schema = 1
+id = "fallout-shelter"
+title = "Fallout Shelter"
+license = "CC0-1.0"
+rev = 2
+rating = "platinum"
+
+[match]
+steam_appids = [588430]
+exe = ["FalloutShelter.exe"]
+
+[runtime]
+# Steamworks (`steam_api64.dll`): the launch gates on the Windows client in the Steam prefix
+# (§12.2 steps 8 and 10). The scan finds the DLL as well; this keeps the gate if it does not.
+needs_steam_client = true
+
+[steam]
+# The shim is spawned directly in the Steam prefix (Appendix A), so Game Mode and the Dock identity
+# hold. Its saves sync by Auto-Cloud, and Steam ran Auto-Cloud at exit after a direct launch
+# (docs/ATTENDED_QUEUE.md row 40 D1 and its retest, 2026-11-08: `Vault1.sav` and `spd.dat`
+# uploaded, "result OK"), so the direct launch stays (§12.3, row 40 D1).
+launch = "direct"
+
+[known_issues]
+notes = "Steamworks title: launches in the Steam prefix with the Windows client signed in. Steam Cloud: Auto-Cloud uploads its saves at exit after a direct launch (checked 2026-11-08). The game's own vault-slot race: wait until every vault tile is drawn before clicking an empty one, or the vault never saves ('Invalid vault slot')."
+
+# The user's verdict on the M3 sitting's run (2026-11-08, docs/ATTENDED_QUEUE.md row 20).
+# No issues from wintomac. Fallout Shelter's own vault-slot race: wait until all vault tiles are
+# drawn before clicking an empty slot, or the vault never saves (game bug, 'Invalid vault slot').
+# Provisional: short sessions, trackpad and keyboard only.
+[[tested]]
+date = 2026-11-08
+wintomac = "0.1.0"
+wine = "sikarugir-11.0_1"
+backend = "dxmt-0.80"
+macos = "26.6.2"
+hw = "M4 Max"
+rating = "platinum"
+
+# The user's verdict on the M4 sitting's run (2026-11-22, docs/ATTENDED_QUEUE.md rows 57 and 60):
+# the app's Play on DXVK-macOS (session 1795381726027-000, 16:08:46; focus=frontmost, Game Mode
+# on, clean_exit). M4 exit 8's DXVK-macOS row. The user put "Vulkan: DXVK" first in their order
+# rather than disabling DXMT, as MILESTONES' exit 8 table words it (the m4-next-steps exit 8 row).
+# DXVK-macOS ran on MoltenVK 1.4.2, which no row field holds.
+[[tested]]
+date = 2026-11-22
+wintomac = "0.1.0"
+wine = "sikarugir-11.0_1"
+backend = "dxvk-macos-1.10.3"
+macos = "26.6.2"
+hw = "M4 Max"
+rating = "platinum"
+
+# The user's verdict on the M4 sitting's run (2026-11-22, docs/ATTENDED_QUEUE.md row 60): the
+# app's Play with "Metal: D3DMetal" first in the game's order (session 1795381846586-000,
+# 16:10:46; focus=frontmost, Game Mode on, clean_exit). D3DMetal is the user's GPTK import 4.0b3,
+# which no row field holds. Not one of M4 exit 8's titles for D3DMetal.
+[[tested]]
+date = 2026-11-22
+wintomac = "0.1.0"
+wine = "sikarugir-11.0_1"
+backend = "d3dmetal"
+macos = "26.6.2"
+hw = "M4 Max"
+rating = "platinum"
+
+# The user's verdict on the M4 sitting's runs (2026-11-22, docs/ATTENDED_QUEUE.md rows 57 and 60):
+# two of the app's Plays on DXMT (sessions 1795381505468-000 and 1795381549475-000, 16:05:05 and
+# 16:05:49; focus=frontmost, Game Mode on, clean_exit). M4 exit 8's DXMT row. It stays after the
+# DXVK-macOS and D3DMetal rows of the same date: on a tie the later row counts as the newest, the
+# one an "Untested on this build" badge names.
+[[tested]]
+date = 2026-11-22
+wintomac = "0.1.0"
+wine = "sikarugir-11.0_1"
+backend = "dxmt-0.80"
+macos = "26.6.2"
+hw = "M4 Max"
+rating = "platinum"
+
+[sources]
+protondb = "https://www.protondb.com/app/588430"
+pcgamingwiki = "https://www.pcgamingwiki.com/wiki/Fallout_Shelter"

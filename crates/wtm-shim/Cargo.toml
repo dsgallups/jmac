@@ -1,0 +1,25 @@
+[package]
+name = "wtm-shim"
+description = "per-game shim bundle writer: Info.plist, icon, loader clone, ad-hoc codesign, lsregister"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+wtm-model.workspace = true
+wtm-runtime.workspace = true
+wtm-sys.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+plist.workspace = true
+# PNG payloads of AppIcon.icns.
+png.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+wtm-testkit.workspace = true

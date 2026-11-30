@@ -1,0 +1,28 @@
+# Imported from umu-protonfixes gamefixes-steam/287450.py at 28a02c25 by
+# `cargo xtask recipes import-protonfixes` (BSD-2-Clause, see [sources] notice). Linux
+# and Proton fixes never ran on macOS, so this is a draft: it changes nothing until a
+# run tests it. To promote it, add that run's [[tested]] row and delete `draft = true`
+# (recipes/README.md). A re-import replaces this file only while it is a draft.
+# protonfixes says: Installs crypt32 and and bypasses launcher
+# TODO(protonfixes): util.protontricks("crypt32"): `crypt32` is not on the macOS allowlist (d3dcompiler_47, openal, physx, vcrun2005, vcrun2008, vcrun2010, vcrun2012, vcrun2013)
+# TODO(protonfixes): util.protontricks("directmusic"): `directmusic` is not on the macOS allowlist (d3dcompiler_47, openal, physx, vcrun2005, vcrun2008, vcrun2010, vcrun2012, vcrun2013)
+# TODO(protonfixes): util.protontricks("sound=alsa"): `sound=alsa` is not on the macOS allowlist (d3dcompiler_47, openal, physx, vcrun2005, vcrun2008, vcrun2010, vcrun2012, vcrun2013)
+# TODO(protonfixes): util.protontricks("directplay"): `directplay` needs cabextract or 7z, which macOS does not ship and wintomac does not bundle yet
+schema = 1
+id = "rise-of-nations-extended-edition-source-https-github-com-simons"
+title = "Rise of Nations: Extended Edition Source: https://github.com/simons-public/protonfixes/issues/24#issue-372384148"
+license = "CC0-1.0"
+rev = 1
+draft = true
+rating = "untested"
+
+[match]
+steam_appids = [287450]
+
+[launch]
+replace_exe = { "patriots.exe" = "riseofnations.exe" }
+
+[sources]
+protondb = "https://www.protondb.com/app/287450"
+protonfixes = "gamefixes-steam/287450.py@28a02c25e4b895131c9ebdeda411ec3646b38151"
+notice = "Derived from umu-protonfixes (BSD-2-Clause, Copyright (c) 2018, Chris Simons; licence text in docs/design/licences.md)"

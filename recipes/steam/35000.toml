@@ -1,0 +1,24 @@
+# Imported from umu-protonfixes gamefixes-steam/35000.py at 28a02c25 by
+# `cargo xtask recipes import-protonfixes` (BSD-2-Clause, see [sources] notice). Linux
+# and Proton fixes never ran on macOS, so this is a draft: it changes nothing until a
+# run tests it. To promote it, add that run's [[tested]] row and delete `draft = true`
+# (recipes/README.md). A re-import replaces this file only while it is a draft.
+# protonfixes says: Game needs OpenAL library for audio to work, but the game doesn't include it by default, leading to missing audio in-game, even on Windows.
+schema = 1
+id = "mini-ninjas"
+title = "Mini Ninjas"
+license = "CC0-1.0"
+rev = 1
+draft = true
+rating = "untested"
+
+[match]
+steam_appids = [35000]
+
+[winetricks]
+verbs = ["openal"]
+
+[sources]
+protondb = "https://www.protondb.com/app/35000"
+protonfixes = "gamefixes-steam/35000.py@28a02c25e4b895131c9ebdeda411ec3646b38151"
+notice = "Derived from umu-protonfixes (BSD-2-Clause, Copyright (c) 2018, Chris Simons; licence text in docs/design/licences.md)"

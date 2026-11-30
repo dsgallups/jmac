@@ -1,0 +1,11 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+count=1
+library_folder[0].id=default
+library_folder[0].display=/Users/fake/Library/Application Support/wintomac/steam/library
+library_folder[0].drive=s
+library_folder[0].connected=true
+library_folder[0].apps=2

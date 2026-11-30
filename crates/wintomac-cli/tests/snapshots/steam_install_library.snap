@@ -1,0 +1,12 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+appid=356670
+app_356670=installed
+downloader=steamroom
+downloaded_bytes=300941312
+elapsed_ms=41500
+client_restart=none
+library=default

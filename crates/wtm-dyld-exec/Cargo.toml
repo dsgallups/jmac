@@ -1,0 +1,17 @@
+[package]
+name = "wtm-dyld-exec"
+description = "std-only exec wrapper that restores DYLD_FALLBACK_LIBRARY_PATH past SIP for the runtime's wine (winetricks)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Std-only and safe: no dependencies, no `unsafe` (`Command::exec` is safe). `cargo xtask check`
+# asserts both (STD_ONLY, the unsafe policy).
+[lints]
+workspace = true
+
+[[bin]]
+name = "wtm-dyld-exec"
+path = "src/main.rs"

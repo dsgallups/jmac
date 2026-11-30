@@ -1,0 +1,27 @@
+[package]
+name = "wtm-plan"
+description = "pure planner: selection, lane routing, precedence, env assembly, LaunchPlan"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+wtm-model.workspace = true
+wtm-compat.workspace = true
+# The learned results' and probes' types persist (M4 contracts C2, F2).
+serde.workspace = true
+# `PlanProvenance.inputs_hash` is the sha256 of the serialised `PlanInputs` (pure: no I/O).
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+# The catalog under test is the real `catalog/`, read through the testkit's fixture helpers.
+wtm-testkit.workspace = true
+insta = { workspace = true, features = ["json"] }
+proptest.workspace = true

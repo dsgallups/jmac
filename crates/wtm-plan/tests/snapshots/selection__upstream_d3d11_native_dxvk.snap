@@ -1,0 +1,30 @@
+---
+source: crates/wtm-plan/tests/selection.rs
+expression: render(&p)
+---
+runtime=runtime/gcenx-wine-devel-11.21 sync=server
+launch_model=plain program=D:\app.exe args=[]
+chain[0]=dxvk-macos-1.10.3-native why=recipe:app@3 driver=moltenvk-1.4.2 switch=[] prefix-link 6 links, d3d10core,d3d11,dxgi=n,b <- chosen
+rejected dxmt-0.80 lane_caps
+rejected dxvk-macos-1.10.3 no_strategy
+rejected d3dmetal lane_caps
+env HOME=/Users/test
+env USER=test
+env LOGNAME=test
+env TMPDIR=/Users/test/tmp
+env LANG=en_US.UTF-8
+env PATH=$DATA/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486/Wine Devel.app/Contents/Resources/wine/bin:/usr/bin:/bin:/usr/sbin:/sbin
+env WINEPREFIX=$DATA/prefixes/g-app-9909b486/pfx
+env WINESERVER=$DATA/artifacts/runtimes/gcenx-wine-devel-11.21-9909b486/Wine Devel.app/Contents/Resources/wine/bin/wineserver
+env WINEDEBUG=err+all,fixme-all
+env WINEDLLOVERRIDES=d3d10core,d3d11,dxgi=n,b;winedbg.exe,winemenubuilder.exe=d
+env WINEARCH=wow64
+env VK_DRIVER_FILES=$DATA/artifacts/renderers/moltenvk-1.4.2-f95765a6/MoltenVK/MoltenVK/dynamic/dylib/macOS/MoltenVK_icd.json
+env DXVK_STATE_CACHE_PATH=$DATA/prefixes/g-app-9909b486/cache/dxvk
+op {"op":"link","name":"d3d11","arch":"x64","target":"$DATA/artifacts/renderers/dxvk-macos-1.10.3-20230507-f67d99d0/dxvk-macOS-async-v1.10.3-20230507/x64/d3d11.dll","target_sha256":null}
+op {"op":"link","name":"dxgi","arch":"x64","target":"$DATA/artifacts/renderers/dxvk-macos-1.10.3-20230507-f67d99d0/dxvk-macOS-async-v1.10.3-20230507/x64/dxgi.dll","target_sha256":null}
+op {"op":"link","name":"d3d10core","arch":"x64","target":"$DATA/artifacts/renderers/dxvk-macos-1.10.3-20230507-f67d99d0/dxvk-macOS-async-v1.10.3-20230507/x64/d3d10core.dll","target_sha256":null}
+op {"op":"link","name":"d3d11","arch":"x86","target":"$DATA/artifacts/renderers/dxvk-macos-1.10.3-20230507-f67d99d0/dxvk-macOS-async-v1.10.3-20230507/x32/d3d11.dll","target_sha256":null}
+op {"op":"link","name":"dxgi","arch":"x86","target":"$DATA/artifacts/renderers/dxvk-macos-1.10.3-20230507-f67d99d0/dxvk-macOS-async-v1.10.3-20230507/x32/dxgi.dll","target_sha256":null}
+op {"op":"link","name":"d3d10core","arch":"x86","target":"$DATA/artifacts/renderers/dxvk-macos-1.10.3-20230507-f67d99d0/dxvk-macOS-async-v1.10.3-20230507/x32/d3d10core.dll","target_sha256":null}
+probation=true wine_debug=err+all,fixme-all qos=UserInteractive

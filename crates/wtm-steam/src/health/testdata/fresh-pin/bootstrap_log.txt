@@ -1,0 +1,91 @@
+
+
+[2026-11-01 22:17:33] Startup - updater built May 20 2024 14:26:54
+[2026-11-01 22:17:33] Startup - Steam Client launched with: "C:\Program Files (x86)\Steam\steam.exe" -overridepackageurl http://127.0.0.1:49651/ -cef-disable-gpu -cef-disable-gpu-compositing -no-cef-sandbox
+[2026-11-01 22:17:33] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-11-01 22:17:33] Using the following download hosts for Public, Realm steamglobal
+[2026-11-01 22:17:33] 1. http://127.0.0.1:49651, /, Realm 'steamglobal', weight was 999, source = '-overridepackageurl'
+[2026-11-01 22:17:33] 2. https://cdn.steamstatic.com, /client/, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-11-01 22:17:33] Verifying installation...
+[2026-11-01 22:17:33] Unable to read and verify install manifest C:\Program Files (x86)\Steam\package\steam_client_win32.installed
+[2026-11-01 22:17:33] Verification complete
+[2026-11-01 22:17:33] Downloading update...
+[2026-11-01 22:17:33] Checking for available updates...
+[2026-11-01 22:17:33] Downloading manifest: http://127.0.0.1:49651/steam_client_win32
+[2026-11-01 22:17:33] Manifest download: send request
+[2026-11-01 22:17:33] Manifest download: waiting for download to finish
+[2026-11-01 22:17:33] Manifest download: finished
+[2026-11-01 22:17:33] Download failed: http error 404 (127.0.0.1:49651/steam_client_win32)
+[2026-11-01 22:17:33] Downloading manifest: https://cdn.steamstatic.com/client/steam_client_win32
+[2026-11-01 22:17:33] Manifest download: send request
+[2026-11-01 22:17:34] Manifest download: waiting for download to finish
+[2026-11-01 22:17:34] Manifest download: finished
+[2026-11-01 22:17:34] Downloaded new manifest: /client/steam_client_win32 version 1769731672, installed version 0, existing pending version 0
+[2026-11-01 22:17:34] Package file tenfoot_images_all.zip.vz.193cb8c4eb4446698ea2c0a9e8c4e6b6a623dac7_5572671 missing or incorrect size
+[2026-11-01 22:17:34] Package file steamui_websrc_all.zip.vz.3454fedc48870f10019f5c5707aa34b9445f8fce_25053126 missing or incorrect size
+[2026-11-01 22:17:34] Add pending download: https://cdn.steamstatic.com/client/tenfoot_images_all.zip.vz.193cb8c4eb4446698ea2c0a9e8c4e6b6a623dac7_5572671
+[2026-11-01 22:17:34] Manifest download: send request
+[2026-11-01 22:17:34] Add pending download: https://cdn.steamstatic.com/client/steamui_websrc_all.zip.vz.3454fedc48870f10019f5c5707aa34b9445f8fce_25053126
+[2026-11-01 22:17:34] Manifest download: send request
+[2026-11-01 22:17:35] Downloading update (13,418 of 241,937 KB)...
+[2026-11-01 22:17:35] Downloading update (23,683 of 241,937 KB)...
+[2026-11-01 22:17:40] Download complete.
+[2026-11-01 22:17:40] Saving metrics to disk (C:\Program Files (x86)\Steam\package\steam_client_metrics.bin)
+[2026-11-01 22:17:40] uninstalled manifest found in C:\Program Files (x86)\Steam\package\steam_client_win32 (1).
+[2026-11-01 22:17:40] Extracting package...
+[2026-11-01 22:17:46] Installing update...
+[2026-11-01 22:17:48] Committing NTFS transaction (0 non-transactional backup files)
+[2026-11-01 22:17:48] Cleaning up...
+[2026-11-01 22:17:48] Update complete, launching Steam...
+[2026-11-01 22:17:48] Shutdown
+
+
+[2026-11-01 22:17:49] Startup - updater built Jan 29 2026 14:35:32
+[2026-11-01 22:17:49] Startup - Steam Client launched with: "C:\Program Files (x86)\Steam\Steam.exe" -overridepackageurl http://127.0.0.1:49651/ -cef-disable-gpu -cef-disable-gpu-compositing -no-cef-sandbox
+[2026-11-01 22:17:49] Windows 10.0.19045.0, 0, 2, 0, 1, 28 
+[2026-11-01 22:17:49] Loading cached metrics from disk (C:\Program Files (x86)\Steam\package\steam_client_metrics.bin)
+[2026-11-01 22:17:49] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-11-01 22:17:49] Using the following download hosts for Public, Realm steamglobal
+[2026-11-01 22:17:49] 1. http://127.0.0.1:49651, /, Realm 'steamglobal', weight was 999, source = '-overridepackageurl'
+[2026-11-01 22:17:49] 2. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-11-01 22:17:49] Verifying installation...
+[2026-11-01 22:17:49] Verifying file sizes only
+[2026-11-01 22:17:49] Unable to read and verify install manifest C:\Program Files (x86)\Steam\package\steam_client_win64.installed
+[2026-11-01 22:17:49] Verification complete
+[2026-11-01 22:17:49] Downloading update...
+[2026-11-01 22:17:49] Checking for available updates...
+[2026-11-01 22:17:49] Downloading manifest: http://127.0.0.1:49651/steam_client_win64
+[2026-11-01 22:17:49] Manifest download: send request
+[2026-11-01 22:17:49] Manifest download: waiting for download to finish
+[2026-11-01 22:17:49] Manifest download: finished
+[2026-11-01 22:17:49] Downloaded new manifest: /steam_client_win64 version 1791918634, installed version 0, existing pending version 0
+[2026-11-01 22:17:49] Package file steamui_websrc_all.zip.vz.b5e3049b293bba61b67b93fee0fe9eea62a817a9_28679890 missing or incorrect size
+[2026-11-01 22:17:49] Package file resources_all.zip.vz.ef4c575e0ebeda2c391b9e56182d51ce688f222e_3488108 missing or incorrect size
+[2026-11-01 22:17:49] Add pending download: http://127.0.0.1:49651/steamui_websrc_all.zip.vz.b5e3049b293bba61b67b93fee0fe9eea62a817a9_28679890
+[2026-11-01 22:17:49] Manifest download: send request
+[2026-11-01 22:17:49] Add pending download: http://127.0.0.1:49651/resources_all.zip.vz.ef4c575e0ebeda2c391b9e56182d51ce688f222e_3488108
+[2026-11-01 22:17:49] Manifest download: send request
+[2026-11-01 22:17:50] Downloading update (143,640 of 238,534 KB)...
+[2026-11-01 22:17:50] Downloading update (221,035 of 238,534 KB)...
+[2026-11-01 22:17:51] Download complete.
+[2026-11-01 22:17:51] Saving metrics to disk (C:\Program Files (x86)\Steam\package\steam_client_metrics.bin)
+[2026-11-01 22:17:51] uninstalled manifest found in C:\Program Files (x86)\Steam\package\steam_client_win64 (1).
+[2026-11-01 22:17:51] Extracting package...
+[2026-11-01 22:17:57] Installing update...
+[2026-11-01 22:18:01] Committing NTFS transaction (0 non-transactional backup files)
+[2026-11-01 22:18:01] Cleaning up...
+[2026-11-01 22:18:01] Update complete, launching Steam...
+[2026-11-01 22:18:02] Shutdown
+
+
+[2026-11-01 22:18:02] Startup - updater built Oct 13 2026 11:45:33
+[2026-11-01 22:18:02] Startup - Steam Client launched with: "C:\Program Files (x86)\Steam\steam.exe" -overridepackageurl http://127.0.0.1:49651/ -cef-disable-gpu -cef-disable-gpu-compositing -no-cef-sandbox
+[2026-11-01 22:18:02] Windows 10.0.19045.0, 0, 2, 0, 1, 28 
+[2026-11-01 22:18:02] Loading cached metrics from disk (C:\Program Files (x86)\Steam\package\steam_client_metrics.bin)
+[2026-11-01 22:18:02] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-11-01 22:18:02] Using the following download hosts for Public, Realm steamglobal
+[2026-11-01 22:18:02] 1. http://127.0.0.1:49651, /, Realm 'steamglobal', weight was 999, source = '-overridepackageurl'
+[2026-11-01 22:18:02] 2. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-11-01 22:18:02] Verifying installation...
+[2026-11-01 22:18:02] Verifying file sizes only
+[2026-11-01 22:18:02] Verification complete

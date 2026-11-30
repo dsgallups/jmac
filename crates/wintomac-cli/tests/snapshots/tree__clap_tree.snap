@@ -1,0 +1,80 @@
+---
+source: crates/wintomac-cli/tests/tree.rs
+expression: "tree().join(\"\\n\")"
+---
+jmac --json
+jmac doctor --leaks --kill-leaks --reindex
+jmac artifacts
+jmac artifacts list
+jmac artifacts install <id> --refetch
+jmac artifacts import-local <dir>
+jmac artifacts verify <id> --all
+jmac artifacts uninstall <id> --preview
+jmac onboard
+jmac template
+jmac template build <runtime> --rebuild
+jmac prefix
+jmac prefix create <game> --scratch --runtime
+jmac prefix list
+jmac prefix snapshot <id>
+jmac prefix snapshots <id>
+jmac prefix rollback <id> <snap>
+jmac prefix reset <id> --keep-saves
+jmac prefix delete <id> --keep-saves
+jmac game
+jmac game add <exe> --title
+jmac game install-from <installer> --title --interactive
+jmac game list
+jmac game scan <id>
+jmac game explain <id>
+jmac game remove <id> --delete-files
+jmac game warm <id>
+jmac game reset-learned <id>
+jmac plan <game> --exe --renderer
+jmac run <game> --exe --prefix --renderer --diagnostics --timeout <args>
+jmac sessions
+jmac sessions stop <session> --force
+jmac canary --matrix --runtime --renderer --fullscreen --game
+jmac controllers
+jmac controllers list
+jmac controllers test --seconds
+jmac controllers raw-hid <pad> <value>=on|off|auto
+jmac steam
+jmac steam qr-probe
+jmac steam signin --timeout
+jmac steam signout --delete-client-prefix
+jmac steam status
+jmac steam library --refresh --count --filter=installed|linux-only|needs-launcher|needs-steam-client|mac-native --compare-client
+jmac steam install <appid> --downloader=steamroom|depotdownloader|client --dlc --language --branch --library
+jmac steam uninstall <appid> --delete-files --library
+jmac steam verify <appid>
+jmac steam adopt <dir>
+jmac steam open <appid>
+jmac steam scan <appid> --manifest-only
+jmac steam client <action>=provision|start|show|stop|status|repair|rebuild --timeout --pin --scratch --show
+jmac storage
+jmac storage report
+jmac storage purge <targets>=archives|snapshots|caches|logs
+jmac library-folder
+jmac library-folder add <dir>
+jmac library-folder list
+jmac library-folder remove <id>
+jmac update
+jmac update check
+jmac uninstall --keep-games --keep-exports --yes
+jmac d3dmetal
+jmac d3dmetal import <dmg>
+jmac d3dmetal status
+jmac recipe
+jmac recipe lint <path>
+jmac recipe explain <id>
+jmac recipe share <game> --rating=platinum|gold|silver|bronze|borked
+jmac recipe hint <appid>
+jmac export <game> --mode=standalone|linked --dest --no-game-files
+jmac export-prepare --game --emit
+jmac bench
+jmac bench run <game> --suite --runs
+jmac bench compare <baseline>
+jmac replay <plan>
+jmac diag
+jmac diag bundle --game

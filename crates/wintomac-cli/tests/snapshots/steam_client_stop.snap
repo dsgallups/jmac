@@ -1,0 +1,10 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(& out)
+---
+exit=0
+action=stop
+client_state=stopped
+prefix=steam-5f3c2a10-67e29fb3
+build=1792618285
+scratch=false

@@ -1,0 +1,106 @@
+# cargo-deny (ARCHITECTURE §3.1, §17). `cargo xtask check` runs `cargo deny check licenses bans`
+# offline; `cargo xtask audit` runs `advisories` (needs the network) before every merge into main.
+
+[graph]
+targets = ["aarch64-apple-darwin"]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+# Advisories accepted by Core at M1 integration (contract-changes "WP-1.10" item 11), each on
+# third-party pins with no fixed release that the pin can take. Every entry names why it cannot
+# reach wintomac; the reasons were read in the pinned sources and checked by an independent
+# review. Re-check them whenever `steamroom` (`=0.3.0`), `steamroom-client` (0.3.0 in Cargo.lock)
+# or the specta triple moves (Cargo.toml says so beside those pins); cargo-deny warns when an
+# entry stops matching. The merge of M1 into main waits for the user, who may drop any entry.
+ignore = [
+    # zip 8.6.0, through steamroom 0.3.0 and steamroom-client 0.3.0 (fixed only in zip 9; no
+    # steamroom release uses it). All four are in `ZipArchive::extract`/`ZipStreamReader::extract`
+    # (writing entries to disk); steamroom only inflates one in-memory entry
+    # (`ZipArchive::new(Cursor)`, `by_index(0)`, `read_to_end`: depot/chunk.rs, manifest.rs).
+    # wintomac's own zip use is zip 9.2.1 (wtm-fetch, wtm-diag), which is fixed.
+    { id = "RUSTSEC-2026-0367", reason = "zip extract() keeps SUID/SGID bits; steamroom never extracts to disk, it inflates one in-memory entry" },
+    { id = "RUSTSEC-2026-0368", reason = "zip extract() symlinks outside the destination; steamroom never extracts to disk, it inflates one in-memory entry" },
+    { id = "RUSTSEC-2026-0369", reason = "zip extract() permissions through symlinks; steamroom never extracts to disk, it inflates one in-memory entry" },
+    { id = "RUSTSEC-2026-0429", reason = "zip extract() aborts on a large symlink entry; steamroom never extracts to disk, it inflates one in-memory entry" },
+    # zip 8.6.0 again, four more advisories, accepted by Core at M4 (contract-changes "M4: the
+    # dependency audit of the final suite", 2026-11-25; the user may drop any of them before the
+    # merge into main). Fixed only in zip 9 (>= 9.0.0; -0548 >= 9.0.5); every steamroom and
+    # steamroom-client release asks for zip ^8. Both build zip 8 with `default-features = false,
+    # features = ["deflate"]` (no `aes-crypto`, no `legacy-zip`; Cargo.lock's zip 8.6.0 has no
+    # aes/hmac/bitstream-io), and their only calls are `ZipArchive::new(Cursor)`, `by_index(0)`,
+    # `read_to_end` into a Vec: steamroom src/depot/chunk.rs 153-166 (a depot chunk after the
+    # depot key's AES-CBC, then checked by size, Adler-32 and the chunk id's SHA-1) and
+    # steamroom-client src/manifest.rs 65-84 (the CDN manifest). No extract(), no
+    # ZipStreamReader, no password: zip 8's `by_index` refuses an encrypted entry, and an AES one
+    # without a password (src/read/zip_archive.rs 564-568, src/read/readers.rs 236-259).
+    { id = "RUSTSEC-2026-0545", reason = "zip AES entries' HMAC left unchecked; zip 8 is built without aes-crypto and steamroom reads entry 0 with by_index and no password, which refuses encrypted entries" },
+    { id = "RUSTSEC-2026-0546", reason = "zip extract() writes through chained symlinks; steamroom never extracts to disk, it inflates one in-memory entry" },
+    { id = "RUSTSEC-2026-0547", reason = "zip legacy Shrink/Reduce/Implode decoders preallocate; zip 8 is built without legacy-zip, so steamroom gets those methods refused as unsupported" },
+    { id = "RUSTSEC-2026-0548", reason = "ZipStreamReader trusts local-header names; steamroom never streams, it opens entry 0 by the central directory with ZipArchive" },
+    # rsa 0.9.10, through steamroom 0.3.0 (no fixed rsa release exists). Marvin is a timing side
+    # channel in private-key decryption; steamroom only encrypts with Valve's public key
+    # (crypto/rsa.rs `encrypt_with_steam_public_key`, OAEP and PKCS#1 v1.5) and holds no private
+    # key (WP-1.8a's request, contract-changes "WP-1.8a" item 5).
+    { id = "RUSTSEC-2023-0071", reason = "Marvin attacks private-key decryption; steamroom only encrypts with Valve's public key and holds no private key" },
+    # Unmaintained notices, no vulnerability: adler 1.0.2 (steamroom's Steam-checksum helper; the
+    # successor is adler2) and paste 1.0.15 (a proc macro, compile time only, of specta and
+    # tauri-specta =2.0.0-rc.26, which move only together). Both are still in the graph, but
+    # cargo-deny 0.22.0 reports `unmaintained` only for the workspace's direct dependencies (its new
+    # default scope), so it warns advisory-not-detected for these two. They stay while both crates
+    # are in the graph: `unmaintained = "all"` or an older cargo-deny reports them again.
+    { id = "RUSTSEC-2025-0056", reason = "unmaintained notice only; adler is steamroom's checksum dependency, no fixed release to move to" },
+    { id = "RUSTSEC-2024-0436", reason = "unmaintained notice only; paste is a compile-time proc macro of the pinned specta triple" },
+]
+
+# Licences compatible with distributing wintomac under GPL-3.0-or-later.
+# Not allowed: OpenSSL/SSLeay (advertising clause), AGPL (VKD3D-Proton-MacOS is never bundled),
+# anything proprietary. The list was checked against the whole pinned stack of
+# [workspace.dependencies] (759 crates, 2026-11-01): only these licences occur.
+[licenses]
+version = 2
+confidence-threshold = 0.93
+# Allowances the current graph does not use yet are expected (the stack grows WP by WP).
+unused-allowed-license = "allow"
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "bzip2-1.0.6",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+    "GPL-3.0-or-later",
+    "ISC",
+    "LGPL-2.1-or-later",
+    "LGPL-3.0-or-later",
+    "MIT",
+    "MIT-0",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+
+[licenses.private]
+# Our own crates are publish = false and GPL-3.0-or-later.
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+highlight = "all"
+deny = [
+    # GPL-incompatible licence, and the stack uses rustls.
+    { name = "openssl-sys", reason = "OpenSSL licence is GPL-incompatible; use rustls" },
+    { name = "openssl", reason = "OpenSSL licence is GPL-incompatible; use rustls" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

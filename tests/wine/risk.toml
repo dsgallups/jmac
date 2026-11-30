@@ -1,0 +1,310 @@
+# The risk and regression cases of the canary matrix (MILESTONES WP-1.7 tasks 1, 5 and 6), and the
+# verdicts measured for generated rows. Owner: Team Quality (WP-1.7). Hand-maintained.
+#
+# - [[graphics]]: renderer rows that are not spike rows (D3D8 shader paths, the D3D9 readback app),
+#   in the shape of a `tests/wine/expectations.toml` case without `chain_step`.
+#   `cargo xtask expectations` merges them into expectations.toml (status `new`, chain step from
+#   the selection table) and refuses a renderer that is not in the API's chain on this runtime.
+# - [[verdict]]: a measured verdict for a generated row (spike or `new`). It replaces the row's
+#   `expect` and is appended to its `note`. An unexpected PASS fails a run like an unexpected FAIL
+#   until a verdict here records it (ARCHITECTURE §19 T3).
+# - [[program]]: cases that are not a renderer row (Media Foundation, .NET, audio, input). Read by
+#   `wtm-diag` (`wintomac canary --matrix`) and `cargo xtask it -- -E 'test(canary_)'` directly.
+#
+# Evidence for every `expect` is in tests/wine/README.md ("Verdicts").
+
+schema = 1
+runtime = "runtime/sikarugir-11.0_1"
+
+# ---------------------------------------------------------------------------------------------
+# D3D8 vertex/pixel shader paths and the D3D9 readback app on wined3d-GL and wined3d-VK (task 5,
+# CCR-0R.2-2). The plain fixed-function d3d8tri rows are generated (`new-sik-d3d8-*`).
+
+[[graphics]]
+id = "risk-sik-d3d8-vs-wined3d-gl"
+status = "new"
+api = "d3d8"
+bitness = "x64"
+renderer = "wined3d-gl"
+app = "d3d8tri.exe"
+args = ["--frames", "60", "--width", "640", "--height", "360", "--vs"]
+mode = "windowed"
+expect = "pass"
+note = "R7/CCR-0R.2-2: vs.1.1 on wined3d-GL"
+
+[[graphics]]
+id = "risk-sik-d3d8-vs-wined3d-gl-32"
+status = "new"
+api = "d3d8"
+bitness = "x86"
+renderer = "wined3d-gl"
+app = "d3d8tri32.exe"
+args = ["--frames", "60", "--width", "640", "--height", "360", "--vs"]
+mode = "windowed"
+expect = "pass"
+note = "R7/CCR-0R.2-2: vs.1.1 on wined3d-GL"
+
+[[graphics]]
+id = "risk-sik-d3d8-vs-wined3d-vk"
+status = "new"
+api = "d3d8"
+bitness = "x64"
+renderer = "wined3d-vk"
+vulkan_driver = "moltenvk-1.4.2"
+app = "d3d8tri.exe"
+args = ["--frames", "60", "--width", "640", "--height", "360", "--vs"]
+mode = "windowed"
+expect = "fail"
+note = "CCR-0R.2-2: vkd3d-shader E9022, every draw dropped (M0-R r3 d3d8tri-vs FAIL)"
+
+[[graphics]]
+id = "risk-sik-d3d8-vs-wined3d-vk-32"
+status = "new"
+api = "d3d8"
+bitness = "x86"
+renderer = "wined3d-vk"
+vulkan_driver = "moltenvk-1.4.2"
+app = "d3d8tri32.exe"
+args = ["--frames", "60", "--width", "640", "--height", "360", "--vs"]
+mode = "windowed"
+expect = "fail"
+note = "CCR-0R.2-2: vkd3d-shader E9022, every draw dropped"
+
+[[graphics]]
+id = "risk-sik-d3d8-vsps-wined3d-gl"
+status = "new"
+api = "d3d8"
+bitness = "x64"
+renderer = "wined3d-gl"
+app = "d3d8tri.exe"
+args = ["--frames", "60", "--width", "640", "--height", "360", "--vs", "--ps"]
+mode = "windowed"
+expect = "pass"
+note = "CCR-0R.2-2: vs.1.1 + ps.1.1 on wined3d-GL (M0-R r3 d3d8tri-vsps-gl PASS)"
+
+[[graphics]]
+id = "risk-sik-d3d8-vsps-wined3d-gl-32"
+status = "new"
+api = "d3d8"
+bitness = "x86"
+renderer = "wined3d-gl"
+app = "d3d8tri32.exe"
+args = ["--frames", "60", "--width", "640", "--height", "360", "--vs", "--ps"]
+mode = "windowed"
+expect = "pass"
+note = "CCR-0R.2-2: vs.1.1 + ps.1.1 on wined3d-GL (M0-R r3 d3d8tri32-vsps-gl PASS)"
+
+[[graphics]]
+id = "risk-sik-d3d8-vsps-wined3d-vk"
+status = "new"
+api = "d3d8"
+bitness = "x64"
+renderer = "wined3d-vk"
+vulkan_driver = "moltenvk-1.4.2"
+app = "d3d8tri.exe"
+args = ["--frames", "60", "--width", "640", "--height", "360", "--vs", "--ps"]
+mode = "windowed"
+expect = "fail"
+note = "CCR-0R.2-2: the vs.1.1 half never compiles (M0-R r3 d3d8tri-vsps FAIL)"
+
+[[graphics]]
+id = "risk-sik-d3d8-vsps-wined3d-vk-32"
+status = "new"
+api = "d3d8"
+bitness = "x86"
+renderer = "wined3d-vk"
+vulkan_driver = "moltenvk-1.4.2"
+app = "d3d8tri32.exe"
+args = ["--frames", "60", "--width", "640", "--height", "360", "--vs", "--ps"]
+mode = "windowed"
+expect = "fail"
+note = "CCR-0R.2-2: the vs.1.1 half never compiles (M0-R r3 d3d8tri32-vsps FAIL)"
+
+[[graphics]]
+id = "risk-sik-d3d9rb-wined3d-gl"
+status = "new"
+api = "d3d9"
+bitness = "x64"
+renderer = "wined3d-gl"
+app = "d3d9rb.exe"
+args = ["--frames", "60", "--width", "640", "--height", "360"]
+mode = "windowed"
+expect = "pass"
+note = "CCR-0R.2-2: D3D9 vs_2_0 with readback (M0-R r3 d3d9rb-gl PASS)"
+
+[[graphics]]
+id = "risk-sik-d3d9rb-wined3d-gl-32"
+status = "new"
+api = "d3d9"
+bitness = "x86"
+renderer = "wined3d-gl"
+app = "d3d9rb32.exe"
+args = ["--frames", "60", "--width", "640", "--height", "360"]
+mode = "windowed"
+expect = "pass"
+note = "CCR-0R.2-2: D3D9 vs_2_0 with readback, x86 (first run: WP-1.7 wp17-direct-2, readback ok x2)"
+
+[[graphics]]
+id = "risk-sik-d3d9rb-wined3d-vk"
+status = "new"
+api = "d3d9"
+bitness = "x64"
+renderer = "wined3d-vk"
+vulkan_driver = "moltenvk-1.4.2"
+app = "d3d9rb.exe"
+args = ["--frames", "60", "--width", "640", "--height", "360"]
+mode = "windowed"
+expect = "fail"
+note = "CCR-0R.2-2: vkd3d-shader E2007 m4x4, nothing drawn (M0-R r3 d3d9rb FAIL)"
+
+[[graphics]]
+id = "risk-sik-d3d9rb-wined3d-vk-32"
+status = "new"
+api = "d3d9"
+bitness = "x86"
+renderer = "wined3d-vk"
+vulkan_driver = "moltenvk-1.4.2"
+app = "d3d9rb32.exe"
+args = ["--frames", "60", "--width", "640", "--height", "360"]
+mode = "windowed"
+expect = "fail"
+note = "CCR-0R.2-2: vkd3d-shader E2007 m4x4, nothing drawn (M0-R r3 d3d9rb32 FAIL)"
+
+# `--offscreen` (task 1): a non-activating window outside the visible frame still renders and
+# reads back (the media pre-warm and background canaries use it).
+[[graphics]]
+id = "risk-sik-d3d11-dxmt-offscreen"
+status = "new"
+api = "d3d11"
+bitness = "x64"
+renderer = "dxmt-0.80"
+app = "d3d11tri.exe"
+args = ["--frames", "60", "--offscreen"]
+mode = "windowed"
+expect = "pass"
+note = "--offscreen on DXMT (WP-1.7 wp17-direct-4: window at x=1792 beyond the 1728-wide desktop, readback ok x2)"
+
+[[graphics]]
+id = "risk-sik-vk-mvk142-offscreen"
+status = "new"
+api = "vulkan"
+bitness = "x64"
+renderer = "winevulkan"
+vulkan_driver = "moltenvk-1.4.2"
+app = "vktri.exe"
+args = ["--frames", "60", "--offscreen"]
+mode = "windowed"
+expect = "pass"
+note = "--offscreen on winevulkan + MoltenVK 1.4.2 (WP-1.7 wp17-direct-4: window at x=1792 beyond the 1728-wide desktop, readback ok x2)"
+
+[[graphics]]
+id = "risk-sik-d3d9-wined3d-gl-offscreen"
+status = "new"
+api = "d3d9"
+bitness = "x64"
+renderer = "wined3d-gl"
+app = "d3d9tri.exe"
+args = ["--frames", "60", "--offscreen"]
+mode = "windowed"
+expect = "pass"
+note = "--offscreen on wined3d-GL (WP-1.7 wp17-direct-4: window at x=1792 beyond the 1728-wide desktop, readback ok x2)"
+
+# ---------------------------------------------------------------------------------------------
+# Programs that are not a renderer row.
+
+# R7 (CCR-0R.2-1): Media Foundation on Sikarugir with the provider's GStreamer subpath on the
+# dylib path and GST_REGISTRY under the data root. `--mode all` runs both MF paths (source reader,
+# then media session) in one process; `reader_verdict=` and `session_verdict=` say which failed.
+# `requires_env`: the case passes `--require-env GST_REGISTRY` and mfplay checks the environment
+# it really got, stopping before Media Foundation with `FAIL mf not run: ...` when it is missing
+# (the product's runtime env sets it once WP-1.2's runtime facts are wired, through PrefixEnv; the
+# direct runner sets it itself), so the scan never writes $HOME/.cache and the verdict is R7's.
+[[program]]
+id = "risk-sik-mf-mp4"
+app = "mfplay.exe"
+args = ["--clip", "clip.mp4", "--mode", "all", "--timeout", "50"]
+expect = "pass"
+timeout_s = 90
+measure = ["reader_create_ms", "session_topology_ms", "reader_video_runs", "session_video_runs"]
+requires_env = ["GST_REGISTRY"]
+note = "R7: H.264/AAC MP4, both MF modes"
+
+[[program]]
+id = "risk-sik-mf-wmv"
+app = "mfplay.exe"
+args = ["--clip", "clip.wmv", "--mode", "all", "--timeout", "50"]
+expect = "pass"
+timeout_s = 90
+measure = ["reader_create_ms", "session_topology_ms", "reader_video_runs", "session_video_runs"]
+requires_env = ["GST_REGISTRY"]
+note = "R7: WMV8/WMA2 ASF, both MF modes"
+
+# R22 (task 6): .NET Framework 4 console + WinForms on the template's wine-mono. No addon dialog
+# may appear: nethello FAILs on any new top-level window title other than its own.
+[[program]]
+id = "risk-sik-net-hello"
+app = "nethello.exe"
+args = ["--timeout", "50"]
+expect = "pass"
+timeout_s = 90
+measure = ["clr_version", "runtime_version", "new_windows"]
+note = "R22: wine-mono console + WinForms"
+
+# WASAPI shared-mode render (task 1): a short, silent run in the matrix; the 60 s tone with an
+# unlocked screen is attended (docs/ATTENDED_QUEUE.md).
+[[program]]
+id = "risk-sik-audio-wasapi"
+app = "audiotest.exe"
+args = ["--seconds", "5", "--volume", "0", "--timeout", "40"]
+expect = "pass"
+timeout_s = 70
+measure = ["mix_format", "latency_ms", "underruns", "played_ms"]
+note = "WASAPI shared, event-driven; latency and underruns are recorded, not judged"
+
+# ---------------------------------------------------------------------------------------------
+# Measured verdicts of generated rows (filled from the runs in tests/wine/README.md "Verdicts").
+
+[[verdict]]
+id = "sik-d3d9-wined3dvk"
+expect = "fail"
+evidence = "WP-1.7 2026-11-02 (wp17-direct-2): d3d9tri now reads back; vs_2_0 draws nothing on wined3d-VK, readback = clear colour x2 (CCR-0R.2-2; the spike checked API success only)"
+
+[[verdict]]
+id = "sik-d3d9-wined3dvk-32"
+expect = "fail"
+evidence = "WP-1.7 2026-11-02 (wp17-direct-2): readback = clear colour x2, as x64 (CCR-0R.2-2)"
+
+[[verdict]]
+id = "fs-sik-d3d9-wined3dvk"
+expect = "fail"
+evidence = "inferred from the windowed rows (same vs_2_0 path, readback = clear colour); confirm in the attended run (docs/ATTENDED_QUEUE.md row 8)"
+
+[[verdict]]
+id = "new-sik-d3d8-wined3d-gl"
+expect = "pass"
+evidence = "WP-1.7 2026-11-02 (wp17-direct-2): fixed-function D3D8, readback ok x2, ~1,656 fps windowed (vsync not honoured, R30)"
+
+[[verdict]]
+id = "new-sik-d3d8-wined3d-gl-32"
+expect = "pass"
+evidence = "WP-1.7 2026-11-02 (wp17-direct-2): readback ok x2, ~1,775 fps windowed (R30)"
+
+[[verdict]]
+id = "new-sik-d3d8-wined3d-vk"
+expect = "pass"
+evidence = "WP-1.7 2026-11-02 (wp17-direct-2): fixed-function D3D8 draws on wined3d-VK, readback ok x2, 121 fps (as WP-0R.2)"
+
+[[verdict]]
+id = "new-sik-d3d8-wined3d-vk-32"
+expect = "pass"
+evidence = "WP-1.7 2026-11-02 (wp17-direct-2): readback ok x2, 121 fps"
+
+[[verdict]]
+id = "new-sik-d3d12-vkd3d-wine-32"
+expect = "pass"
+evidence = "WP-1.7 2026-11-02 (wp17-direct-2): 32-bit vkd3d on MoltenVK 1.4.2 draws, readback ok x2, 112 fps"
+
+[[verdict]]
+id = "new-sik-opengl-apple-gl-32"
+expect = "fail"
+evidence = "WP-1.7 2026-11-02 (wp17-direct-2): wglCreateContextAttribsARB(3.3 core) failed (err 0x2095), as sik-gl on x64; Apple GL needs a forward-compatible context on Sikarugir (gl_core_requires_forward_compat)"

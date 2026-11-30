@@ -1,0 +1,65 @@
+# Steam (ARCHITECTURE §9.6, §12, §23). Owner after M0: Steam team (WP-0.5 seeded it).
+schema = 1
+# Game files live in $DATA/steam/library, outside the Steam prefix; "prefix" is the fallback if the
+# client rejects an outside library folder [I: checked in M2] (§9.6).
+library_location = "shared"
+
+# The Windows Steam client in the Steam prefix, pinned (§12.2 steps 9–11).
+[client]
+policy = "pinned"
+build = 1792618285
+# Required on dappermint (the webhelper hangs without them), kept on Sikarugir: they save a GPU
+# process, a window re-creation and about 4 s [M S03 Q1]. They do not make Valve's window draw:
+# it stays black on these flags and on none, and draws only with `--in-process-gpu`, which the
+# runtime appends to the alias `C:\Tools\Launcher.exe` (`caps.webhelper_in_process_gpu`, so on
+# Sikarugir 11.0_1 only) [M M2 sitting 2026-11-04]. Never `-cef-enable-debugging` on a logged-in
+# client (an unauthenticated DevTools port; validation refuses it).
+cef_flags = ["-cef-disable-gpu", "-cef-disable-gpu-compositing", "-no-cef-sandbox"]
+env = { LC_ALL = "en_US.UTF-8" }
+# Stop the client after 10 min with no Steamworks session (T10, §11.1).
+idle_stop_minutes = 10
+
+# Valve's text manifests (`steam_client_win64`), byte for byte, under catalog/steam-client/<build>/.
+# wintomac ships only these; the packages come from Valve on the user's Mac, checked against each
+# package's `sha2`/`sha2vz` (§12.2 step 9).
+[[client_build]]
+build = 1792618285
+manifest = "steam-client/1792618285/steam_client_win64.manifest"
+live = true
+note = "the live build on 2026-11-01 (win64-live.vdf), built 2026-10-21; the build NotProton pins [M S03 Q1]; sha256 0b12d307…caab8"
+
+[[client_build]]
+build = 1791918634
+manifest = "steam-client/1791918634/steam_client_win64.manifest"
+live = false
+note = "non-live build (2026-10-14) that proves the fresh-install pin [M WP-0R.4]; sha256 af872daa…a7fe3"
+
+[downloader]
+# steamroom-client with our QR token: no extra scan (§12.2).
+default = "steamroom"
+
+[steam_prefix]
+# Scoped since 2026-11-08 (§9.4, R20): `c:`, one letter per library folder and `y:`, and no `z:`,
+# so neither Valve's window nor a game in the Steam prefix has a `Z:\` onto the Mac's disk
+# (`\\?\unix\` still bypasses drives, §17). Set from the M3 sitting's rows 27 and 39 (the rerun
+# signed the client on with `drives=c:,s:,y:`, and the user confirmed what each title drew) and the
+# user's decision that day (DECISIONS 2026-11-08). An existing Steam prefix takes it the next time
+# wintomac looks at the client while no wineserver serves that prefix (`steam status` included);
+# "open" here, with the next rev, reverts it.
+drives = "scoped"
+
+[cloud]
+# Steamworks titles sync through the running client when spawned directly [I: checked in M2,
+# WP-2.3] (§12.3).
+default = "via-api"
+
+[components]
+setup = "component/steamsetup-20240520"
+depotdownloader = "component/depotdownloader-3.4.0"
+
+[handoff]
+# The Mac apps a title is handed to (§12.3, §13; M4 contracts G2, research 4.6-R). WP-4.6 owns it.
+# Bundle ids only: steamac ("FX Steam Launcher") claims no `steam://` and takes no app id by argv,
+# URL or AppleEvent, so it is opened as an app; how a title is chosen there is a later contract.
+native_steam_bundle_id = "com.valvesoftware.steam"
+steamac_bundle_id = "es.fxgam.steamac"

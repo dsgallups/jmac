@@ -1,0 +1,28 @@
+[package]
+name = "wtm-pe"
+description = "pure PE scan: imports, side files, engine, DRM, anti-cheat, icons"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+wtm-model.workspace = true
+# PE headers, sections and import tables (research 07 §11). Delay imports, resources and icons are
+# read here on top of goblin's section map.
+goblin.workspace = true
+# PNG-compressed RT_ICON entries (the 256² icons).
+png.workspace = true
+# BuildFingerprint::exe_sha256.
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+# migration_0030: the model types the library stores as JSON.
+serde.workspace = true
+serde_json.workspace = true

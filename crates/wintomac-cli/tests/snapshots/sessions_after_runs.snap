@@ -1,0 +1,15 @@
+---
+source: crates/wintomac-cli/tests/commands.rs
+expression: render(&out)
+---
+exit=0
+count=2
+session[0].id=01JC0000000000000000000001
+session[0].title=hello64
+session[0].state=exited
+session[0].renderer=dxmt-0.80
+session[1].id=01JC0000000000000000000002
+session[1].game=steam:967460
+session[1].title=Red Eclipse 2
+session[1].state=exited
+session[1].renderer=winemetalgl-3.9.0

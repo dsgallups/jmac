@@ -1,0 +1,12 @@
+---
+source: crates/wtm-model/tests/contract.rs
+expression: d
+---
+{
+  "first_window": 60000,
+  "early_exit": 20000,
+  "exit_grace": 10000,
+  "stop_graceful": 5000,
+  "stop_term": 3000,
+  "tool_default": 120000
+}
